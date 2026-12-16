@@ -1,7 +1,12 @@
 import copy
 import unittest
 
-from agentspec_core import validate_event_task_reference
+from agentspec_core import (
+    BLACKBOARD_GENESIS_HASH,
+    canonical_blackboard_event_hash,
+    validate_blackboard_hash_chain,
+    validate_event_task_reference,
+)
 
 
 class EventTaskReferenceTests(unittest.TestCase):
@@ -18,6 +23,19 @@ class EventTaskReferenceTests(unittest.TestCase):
 
     def test_null_task_is_allowed(self):
         self.assertIsNone(validate_event_task_reference(dict(self.event, task=None), {}))
+
+    def test_automation_events_preserve_task_reference_checks(self):
+        for kind in ("trigger", "assess", "decision", "deliver", "followup"):
+            with self.subTest(kind=kind):
+                event = dict(self.event, type=kind)
+                index = {"T-0001": self.task}
+                before = copy.deepcopy((event, index))
+                self.assertIsNone(validate_event_task_reference(event, index))
+                with self.assertRaises(ValueError):
+                    validate_event_task_reference(event, {})
+                self.assertIsNone(validate_event_task_reference(
+                    dict(event, task=None), {}))
+                self.assertEqual((event, index), before)
 
     def test_missing_wrong_identity_or_invalid_task_rejected(self):
         for index in ({}, {"T-0001": []},
@@ -42,3 +60,25 @@ class EventTaskReferenceTests(unittest.TestCase):
         before = copy.deepcopy((self.event, index))
         validate_event_task_reference(self.event, index)
         self.assertEqual((self.event, index), before)
+
+    def test_valid_delivery_chain_does_not_prove_current_task_reference(self):
+        events = []
+        head = BLACKBOARD_GENESIS_HASH
+        for kind in ("deliver", "followup"):
+            event = dict(self.event, type=kind, prev_hash=head)
+            head = canonical_blackboard_event_hash(event)
+            event["hash"] = head
+            events.append(event)
+        valid_index = {self.task["id"]: self.task}
+        for event in events:
+            self.assertIsNone(validate_event_task_reference(event, valid_index))
+        # 任务卡独立持久化；黑板链未变并不能证明当前任务卡仍存在且有效。
+        for index in ({}, {self.task["id"]: dict(self.task, id="T-0002")},
+                      {self.task["id"]: dict(self.task, acceptance=[{"cmd": ""}])}):
+            before = copy.deepcopy((events, index))
+            with self.subTest(index=index):
+                self.assertIsNone(validate_blackboard_hash_chain(events, head))
+                for event in events:
+                    with self.assertRaises(ValueError):
+                        validate_event_task_reference(event, index)
+                self.assertEqual((events, index), before)

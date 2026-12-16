@@ -4,6 +4,12 @@ from agentspec_core import validate_passing_test_evidence
 
 
 class PassingTestEvidenceTests(unittest.TestCase):
+    def test_command_with_embedded_nul_is_not_valid_evidence(self):
+        for command in ("\x00check", "python3\x00 check.py", "check\x00"):
+            with self.subTest(command=command):
+                with self.assertRaisesRegex(ValueError, "NUL"):
+                    validate_passing_test_evidence(command, 0)
+
     def test_successful_test_commands(self):
         for command in ("python3 -m unittest discover -s tests", "python3 check.py"):
             with self.subTest(command=command):

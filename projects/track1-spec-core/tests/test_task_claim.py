@@ -1,10 +1,38 @@
 import copy
 import unittest
 
-from agentspec_core import validate_task_claim
+from agentspec_core import validate_claim_dependencies, validate_session_domain, validate_task_claim
 
 
 class TaskClaimTests(unittest.TestCase):
+    def test_level1_claim_requires_main_goal(self):
+        task = dict(self.task, level=1, owner="一级-开发", parent="G-0001", deps=[])
+        index = {"G-0001": {"id": "G-0001", "level": 0, "owner": "主会话"}}
+        self.assertIsNone(validate_task_claim(task, index))
+        with self.assertRaises(ValueError):
+            validate_task_claim(task, {})
+
+    def test_level1_claim_requires_both_valid_goal_and_completed_dependencies(self):
+        task = dict(self.task, level=1, owner="一级-开发", parent="G-0001")
+        goal = {"id": "G-0001", "level": 0, "owner": "主会话"}
+        dependency = {"id": "T-0001", "status": "done"}
+        cases = (
+            ({"G-0001": goal, "T-0001": dependency}, True),
+            ({"G-0001": goal, "T-0001": dict(dependency, status="review")}, False),
+            ({"G-0001": goal}, False),
+            ({"T-0001": dependency}, False),
+            ({"G-0001": dict(goal, owner="一级-开发"), "T-0001": dependency}, False),
+        )
+        for index, (tasks, allowed) in enumerate(cases):
+            before = copy.deepcopy((task, tasks))
+            with self.subTest(case=index):
+                if allowed:
+                    self.assertIsNone(validate_task_claim(task, tasks))
+                else:
+                    with self.assertRaises(ValueError):
+                        validate_task_claim(task, tasks)
+                self.assertEqual((task, tasks), before)
+
     def setUp(self):
         self.task = dict(id="T-0003", title="实现自动化任务", level=2, domain="开发",
                          owner="二级-开发-01", parent="T-0000", deps=["T-0001"],
@@ -22,6 +50,24 @@ class TaskClaimTests(unittest.TestCase):
         tasks["T-0002"]["status"] = "done"
         self.assertIsNone(validate_task_claim(
             dict(self.task, deps=["T-0001", "T-0002"]), tasks))
+
+    def test_parent_relationship_does_not_imply_dependency_completion(self):
+        child = dict(self.task, deps=[])
+        dependent_child = dict(child, deps=[child["parent"]])
+        for status in ("doing", "review", "done"):
+            parent = dict(self.tasks[child["parent"]], status=status)
+            index = {parent["id"]: parent}
+            before = copy.deepcopy((child, dependent_child, index))
+            with self.subTest(parent_status=status):
+                # 一级任务执行中可分派二级原子任务，父子关系本身不要求父任务完成。
+                self.assertIsNone(validate_task_claim(child, index))
+                if status == "done":
+                    self.assertIsNone(validate_task_claim(dependent_child, index))
+                else:
+                    # 显式列入 deps 后，同一父记录仍须满足依赖完成门。
+                    with self.assertRaisesRegex(ValueError, "尚未 done"):
+                        validate_task_claim(dependent_child, index)
+                self.assertEqual((child, dependent_child, index), before)
 
     def test_schema_failure_blocks_claim(self):
         incomplete = self.task.copy()
@@ -70,6 +116,24 @@ class TaskClaimTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_task_claim(self.task, None)
 
+    def test_retry_uses_current_dependency_snapshot_without_caching(self):
+        task = dict(self.task, deps=["T-0001", "T-0002"])
+        tasks = copy.deepcopy(self.tasks)
+        # 同一索引对象依次更新，模拟等待依赖完成后自动重试及后续快照变化。
+        for status in ("doing", "review", "done", "blocked", "done"):
+            tasks["T-0002"]["status"] = status
+            before = copy.deepcopy((task, tasks))
+            with self.subTest(status=status):
+                if status == "done":
+                    self.assertIsNone(validate_claim_dependencies(task["deps"], tasks))
+                    self.assertIsNone(validate_task_claim(task, tasks))
+                else:
+                    with self.assertRaisesRegex(ValueError, "尚未 done"):
+                        validate_claim_dependencies(task["deps"], tasks)
+                    with self.assertRaisesRegex(ValueError, "尚未 done"):
+                        validate_task_claim(task, tasks)
+                self.assertEqual((task, tasks), before)
+
     def test_self_dependency_rejected_even_with_stale_done_snapshot(self):
         task = dict(self.task, deps=[self.task["id"]])
         tasks = {task["id"]: {"id": task["id"], "status": "done"}}
@@ -96,3 +160,36 @@ class TaskClaimTests(unittest.TestCase):
                 else:
                     validate_task_claim(task, self.tasks)
                 self.assertEqual((task, self.tasks), before)
+
+    def test_claim_rejects_unregistered_domain_and_accepts_explicit_extension(self):
+        task = dict(self.task, domain="数据", owner="二级-数据-01")
+        with self.assertRaisesRegex(ValueError, "尚未登记"):
+            validate_task_claim(task, self.tasks)
+        self.assertIsNone(validate_task_claim(
+            task, self.tasks, registered_domains=["数据"]))
+
+    def test_claim_extension_registry_includes_builtins(self):
+        self.assertIsNone(validate_task_claim(
+            self.task, self.tasks, registered_domains=["数据"]))
+
+    def test_custom_domain_registration_supports_both_assignment_levels(self):
+        domains = ["数据"]
+        goal = dict(id="G-0001", level=0, owner="主会话")
+        parent = dict(self.task, id="T-0004", level=1, domain="数据",
+                      owner="一级-数据", parent="G-0001", deps=[])
+        worker = dict(parent, id="T-0005", level=2, owner="二级-数据-01", parent="T-0004")
+        index = {goal["id"]: goal, parent["id"]: parent}
+        before = copy.deepcopy((domains, parent, worker, index))
+        for task in (parent, worker):
+            with self.subTest(level=task["level"]):
+                self.assertIsNone(validate_session_domain(
+                    task["owner"], registered_domains=domains))
+                self.assertIsNone(validate_task_claim(task, index, registered_domains=domains))
+                with self.assertRaisesRegex(ValueError, "尚未登记"):
+                    validate_task_claim(task, index, registered_domains=[])
+                # 默认领域始终登记，但不能接管其他已登记领域的任务。
+                other_owner = "一级-测试" if task["level"] == 1 else "二级-测试-01"
+                with self.assertRaisesRegex(ValueError, "不一致"):
+                    validate_task_claim(dict(task, owner=other_owner), index,
+                                        registered_domains=domains)
+        self.assertEqual((domains, parent, worker, index), before)
