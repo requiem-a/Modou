@@ -1,0 +1,55 @@
+# PROGRESS
+
+- 状态：进行中。
+- 已完成：新增 AGENTS.md、CLAUDE.md、Cursor 规则和通用 README 入口模板；均引用 `.agent/spec.md` 并要求会话命名及黑板登记。新增模板一致性单测。
+- 测试：`python3 -m unittest discover -s tests`，1 项通过。
+- 已完成（本轮）：按 AUTOMATION.md 优先补四种入口的常驻 Router、observe 默认行为、auto 预授权示例及执行至跟进闭环；automation_guidance.py 提供同源正文和入口校验，拒绝缺少引用/登记、正文缺失/重复及默认模式漂移。
+- 测试（本轮）：`python3 -B -m unittest discover -s tests`，4 项通过（含正反例）；项目写权限已恢复。
+- 已完成（安装基础）：install.py 支持 `python3 install.py <目标目录> [--dry-run]`，安装四种入口；已有文件仅追加规范引用、保留原字节及换行；重复安装幂等；Cursor 安装到 `.cursor/rules/agent.mdc` 并始终启用。先预检所有模板和目标，拒绝目录冲突及符号链接。
+- 测试（安装基础）：`python3 -B -m unittest discover -s tests`，10 项通过；新增真实临时项目、合并、幂等、dry-run 零写入、目录冲突和符号链接反例及 CLI 预览验证。测试产物保留在项目内 `.test-runs/`，不删文件。
+- 已完成（安装边界）：补真实项目测试，确认 dry-run 对已有入口只预览合并且零写入；`.cursor` 父路径为文件时整批拒绝；已有入口含非法 UTF-8 时，实际安装及预览均以退出码 1 报错、无 traceback/成功输出，且不提前合并其他入口。
+- 测试（安装边界）：`python3 -B -m unittest discover -s tests`，13 项通过；当前预检代码通过新增边界验证，无需修改生产逻辑。
+- 已完成（引用边界）：安装器改用完整路径 token 识别规范引用，避免 `.agent/spec.md.bak`、`.agent/spec.mdx`、前缀拼接及子路径误判为已安装；保留反引号/括号引用。新增真实项目正反例，预览均保持原文件字节。
+- 测试（引用边界）：`python3 -B -m unittest discover -s tests`，14 项通过。
+- 已完成（引用安装回归）：除 dry-run 识别边界外，新增实际安装用例；`.agent/spec.md.backup` 会保留且追加完整引用，第二次安装报告 unchanged、字节不变。将边界判断放在 Unicode 文本上，避免中文相邻字符被当成路径分隔符。
+- 测试（引用安装回归）：`python3 -B -m unittest discover -s tests`，15 项通过。
+- 已完成（模板同源生成）：新增 `template_sync.py --check/--write`，从 `automation_guidance.py` 唯一正文重建四个入口模板；检查模式只读并以漂移退出码 1 提示，同步先预检再写，重复同步幂等。README 模板规范了末尾换行。
+- 测试（模板同步）：`python3 -B -m unittest discover -s tests`，19 项通过；`python3 -B template_sync.py --check` 通过。新增缺失模板生成、幂等、漂移检测/修复和末项冲突零写入测试。
+- 已完成（端到端安装验证）：新增单测串联源模板 `--check`、目标目录 dry-run、真实安装及重复安装；验证四种生成模板原样部署，Cursor frontmatter 正确，observe 默认指引恰好一份，预览不创建目标、重装全部 unchanged。
+- 测试（端到端）：`python3 -B -m unittest discover -s tests`，20 项通过；`python3 -B template_sync.py --check` 通过。
+- 已完成（本地内容端到端合并）：串联模板源检查、dry-run、已有 AGENTS.md 合并和重复安装；确认本地原文及 CRLF 保留，只追加规范引用，重装 unchanged 且字节不变。按安装契约验证已有文件仅合并引用，不将整段入口模板并入本地文件。
+- 测试（本地内容端到端）：`python3 -B -m unittest discover -s tests`，21 项通过；`python3 -B template_sync.py --check` 通过。
+- 已完成（共享入口引用校验）：automation_guidance.py 暴露完整 spec 路径 token 检测，validate_entry 与 install.py 共用同一规则；新增有效标点边界、相似路径及中文相邻字符反例，避免 validator 将 `.agent/spec.md.bak` 等误当规范引用。
+- 测试（共享引用校验）：`python3 -B -m unittest discover -s tests`，23 项通过；`python3 -B template_sync.py --check` 通过。
+- 已完成（安装源模板门）：install_entries 在任何目标读取/写入前调用同源检查；源模板缺失或漂移即拒绝安装与 dry-run，不修改模板或目标项目，并给出 `template_sync.py --write` 修复指引。
+- 测试（安装源模板门）：`python3 -B -m unittest discover -s tests`，24 项通过；`python3 -B template_sync.py --check` 通过。新增漂移时预览和安装均失败且目标未创建的测试。
+- 已完成（CLI 错误路径）：源模板末项为目录或符号链接时，安装/dry-run 和同步 check/write 均以退出码 1 拒绝，目标未创建、源文件未改变；参数缺失、未知或互斥时以退出码 2 在执行前拒绝。两个 CLI 禁用参数缩写，避免误将 `--dry`、`--che` 等不完整参数作为有效指令。
+- 测试（CLI 错误路径）：`python3 -B -m unittest discover -s tests`，26 项通过；`python3 -B template_sync.py --check` 通过。错误路径均验证无成功输出、无 traceback。
+- 已完成（适配层使用文档）：新增 README.md，说明源模板检查→dry-run→安装→测试的无人值守调用顺序、逐步检查退出码、授权模式、安装映射、已有入口只合并引用、源模板同步覆盖语义、预检和磁盘错误边界，以及当前未分发 spec/CLI 和未执行共享 check 的交付限制。新增文档与安装映射契约测试。
+- 测试（使用文档）：`python3 -B -m unittest discover -s tests`，28 项通过；`python3 -B template_sync.py --check` 通过。
+- 已完成（写入故障定位与恢复）：安装器为写入阶段 OSError 添加失败相对路径和部分产物提示；新增创建/合并打开失败的故障注入，验证 CLI 退出 1、无成功输出/traceback，已完成文件重试不改字节或 mtime，故障解除后其余入口正常完成。README 区分打开前失败可重试与写入/关闭失败需审查部分文件，明确引用检测不证明完整模板已写入。
+- 测试（写入故障）：`python3 -B -m unittest discover -s tests`，29 项通过；`python3 -B template_sync.py --check` 通过。
+- 已完成（部分写入/关闭故障注入）：模拟 CLAUDE.md 写入部分 UTF-8 字节后失败，确认 CLI 停止后续入口、退出 1 并标出文件；重试因非法 UTF-8 在预检阶段拒绝，目标快照保持不变。另模拟完整写入后 close 报错，确认后续入口未写，重试将完整文件识别为 unchanged 并继续部署。
+- 测试（部分写入/关闭故障）：`python3 -B -m unittest discover -s tests`，31 项通过；`python3 -B template_sync.py --check` 通过。
+- 已完成（恢复说明验证）：README 增加四类故障恢复表及测试对应关系；文档断言固定预检零写入、非事务、非法 UTF-8 重试拒绝及关闭错误不代表完整等限制。新增合法 UTF-8 截断但含规范引用的真实文件回归，确认预览/安装均可能 unchanged、原字节和 mtime 不变，防止将引用检测误当完整性验证。
+- 测试（恢复说明）：`python3 -B -m unittest discover -s tests`，33 项通过；`python3 -B template_sync.py --check` 通过。
+- 已完成（Cursor 规范链接可达性）：Cursor 同源规则明确 `.agent/spec.md` 相对项目根目录，添加从 `.cursor/rules/agent.mdc` 可解析的 `../../.agent/spec.md` 链接；已有无引用规则首次合并时只追加引用行和该链接。新增实际文件系统测试覆盖新建/已有 Cursor 规则、目标路径真实解析及重装幂等，README 固定链接说明。
+- 测试（Cursor 链接）：`python3 -B -m unittest discover -s tests`，34 项通过；`python3 -B template_sync.py --check` 通过。文档断言初次使用了不同措辞导致一次失败，已按 README 实际文本修正并复跑通过。
+- 已完成（既有 README 保护）：确认 README 片段映射到目标 README.md 时，已有文件走仅追加引用分支，不覆盖产品文档或注入整段模板；新增真实项目回归覆盖 dry-run 零写入、原文和 CRLF 保留、重装 unchanged。无需调整映射或生产逻辑。
+- 测试（README 保护）：`python3 -B -m unittest discover -s tests`，35 项通过；`python3 -B template_sync.py --check` 通过。
+- 已完成（只读更新提示）：install.py 新增 `--check-updates`，复用预检并逐项输出 current/different/missing；全部一致退出 0，差异或缺失退出 1，与 dry-run 互斥。按字节比较当前源模板，保留所有既有文件及 mtime，不将本地定制武断判为旧版本；README 明确该边界及手工审查合并流程。
+- 测试（更新提示）：`python3 -B -m unittest discover -s tests`，38 项通过；`python3 -B template_sync.py --check` 通过。新增当前模板、定制 README、目标缺失零创建及互斥参数正反例。
+- 已完成（更新检查错误路径）：新增 `--check-updates` 源模板漂移拒绝和目标目录非法 UTF-8、入口目录、父路径文件、符号链接故障回归；均退出 1、无 stdout/traceback，目标与源快照字节/mtime 不变，缺失目标不创建。
+- 测试（更新检查错误路径）：`python3 -B -m unittest discover -s tests`，40 项通过；`python3 -B template_sync.py --check` 通过。
+- 已完成（P0 规范首读/哈希登记说明）：automation_guidance.py 增加同源首读门，要求先阅读 spec、记录版本及原始字节 SHA-256 并通过共享 CLI 登记；未登记/不匹配须拒绝执行，接口未提供时停止且不得自创 schema。补充 observe/auto 可逆本地操作与不可逆操作升级授权示例；四种模板经 template_sync.py 同步，已有文件安装会合并首读/登记说明。
+- 测试（首读登记模板）：`python3 -B -m unittest discover -s tests`，41 项通过；`python3 -B template_sync.py --check` 通过。正反例验证必需门禁文本、漂移拒绝和合并引用数量。
+- 已完成（P1 验证工作流模板）：新增 `verification_template.py`，提供 Launch/Doctor/Drive/Evidence/Cleanup 五门检查清单，覆盖断点恢复、授权/observe、Watchdog/故障、失败重试升级、不可逆操作授权和 acceptance 证据；附 feature map 表映射验收→实现→测试→退出码→证据。校验器和正反例测试保证必需章节不漂移。
+- 测试（验证模板）：`python3 -B -m unittest discover -s tests`，43 项通过。
+- 下一步：把验证清单作为独立可复制模板文件和安装映射前，等待上级确认目标项目路径及安装接口；同时继续等待首读登记字段、版本来源、哈希规范与共享 CLI 调用接口。
+
+## 契约疑问
+
+- AUTOMATION.md 要求新增黑板事件类型，但 CONTRACT.md 枚举尚未同步；本轨仅补入口说明，不改共享接口。
+- 分发 spec/CLI 的来源路径及 check 调用参数尚未约定；授权示例采用说明性文字，不擅自定义其他轨配置 schema。
+- AUTOMATION.md 新增首读版本/哈希登记门，但共享登记字段、版本来源及 CLI 调用接口未定义；本轨不自行扩展会话 schema，等待上级明确。
+- 哈希登记所用字节需否包括 BOM/换行转换、版本标识来源及 CLI 的 register/verify 命令名和参数均未定义；模板明确采用所读取的原始字节 SHA-256，并将具体登记委托共享 CLI，需上级统一接口后才可机器校验。

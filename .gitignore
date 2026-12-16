@@ -1,0 +1,7 @@
+logs/
+state/
+archive/
+__pycache__/
+*.pyc
+projects/*/.codex-home/
+projects/*/.session-started
