@@ -1,6 +1,6 @@
 import unittest
 
-from agentspec_core import validate_session_name
+from agentspec_core import validate_session_domain, validate_session_name
 
 
 class SessionNameTests(unittest.TestCase):
@@ -64,3 +64,24 @@ class SessionNameTests(unittest.TestCase):
         validate_session_name("二级-开发-０１")
         with self.assertRaises(ValueError):
             validate_session_name("二级-开发-①②")
+
+    def test_invalid_name_collection_has_validation_error_at_both_entries(self):
+        for existing in (None, 1, True, "", "一级-测试", b"", bytearray()):
+            for validator in (validate_session_name, validate_session_domain):
+                with self.subTest(existing=existing, validator=validator.__name__):
+                    with self.assertRaisesRegex(ValueError, "名称集合"):
+                        validator("一级-开发", existing)
+
+    def test_collections_preserve_exact_duplicate_membership(self):
+        mapping = {"一级-开发扩展": {"goal": "existing"}}
+        for existing in (["一级-开发扩展"], ("一级-开发扩展",),
+                         {"一级-开发扩展"}, frozenset(("一级-开发扩展",)),
+                         mapping, mapping.keys()):
+            for validator in (validate_session_name, validate_session_domain):
+                with self.subTest(existing=type(existing).__name__,
+                                  validator=validator.__name__):
+                    before = list(existing)
+                    self.assertIsNone(validator("一级-开发", existing))
+                    with self.assertRaisesRegex(ValueError, "已登记"):
+                        validator("一级-开发扩展", existing)
+                    self.assertEqual(list(existing), before)

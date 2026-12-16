@@ -38,9 +38,31 @@ class TaskParentTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     validate_task_parent_relation(dict(self.child, id=task_id), self.index)
 
-    def test_level1_parent_representation_is_not_assumed(self):
-        self.assertIsNone(validate_task_parent_relation(
-            {"id": "T-0001", "level": 1, "parent": None}, {}))
+    def test_level1_requires_matching_main_goal(self):
+        task = {"id": "T-0001", "level": 1, "parent": "G-0001"}
+        index = {"G-0001": {"id": "G-0001", "level": 0, "owner": "主会话"}}
+        before = copy.deepcopy((task, index))
+        self.assertIsNone(validate_task_parent_relation(task, index))
+        self.assertEqual((task, index), before)
+
+    def test_level1_rejects_missing_or_malformed_goal_reference(self):
+        for parent in (None, "T-0001", "G-001", "G-0001\n", [], "G-9999"):
+            with self.subTest(parent=parent):
+                with self.assertRaises(ValueError):
+                    validate_task_parent_relation(
+                        {"id": "T-0001", "level": 1, "parent": parent}, {})
+
+    def test_level1_rejects_wrong_goal_identity_level_or_owner(self):
+        task = {"id": "T-0001", "level": 1, "parent": "G-0001"}
+        goal = {"id": "G-0001", "level": 0, "owner": "主会话"}
+        for record in (None, {}, dict(goal, id="G-0002"), dict(goal, level=1),
+                       dict(goal, level=False), dict(goal, owner="一级-开发")):
+            with self.subTest(record=record):
+                index = {"G-0001": record}
+                before = copy.deepcopy((task, index))
+                with self.assertRaises(ValueError):
+                    validate_task_parent_relation(task, index)
+                self.assertEqual((task, index), before)
 
     def test_invalid_task_or_index_rejected(self):
         for task, index in ((None, self.index), ({"level": "2"}, self.index),

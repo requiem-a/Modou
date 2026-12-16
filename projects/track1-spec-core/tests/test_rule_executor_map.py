@@ -4,6 +4,7 @@ from agentspec_core import (
     CORE_REQUIRED_RULES,
     CORE_RULE_EXECUTORS,
     validate_rule_executor_map,
+    validate_blackboard_hash_chain,
 )
 
 
@@ -17,6 +18,15 @@ class RuleExecutorMapTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing_rule"):
             validate_rule_executor_map(
                 ["session_name", "missing_rule"], {"session_name": lambda: None})
+
+    def test_hash_chain_executor_is_required(self):
+        self.assertIn("blackboard_hash_chain", CORE_REQUIRED_RULES)
+        self.assertIs(CORE_RULE_EXECUTORS["blackboard_hash_chain"],
+                      validate_blackboard_hash_chain)
+        mapping = {rule: executor for rule, executor in CORE_RULE_EXECUTORS.items()
+                   if rule != "blackboard_hash_chain"}
+        with self.assertRaisesRegex(ValueError, "blackboard_hash_chain"):
+            validate_rule_executor_map(list(CORE_REQUIRED_RULES), mapping)
 
     def test_invalid_required_rules_rejected(self):
         for rules in (None, [], "session_name", [" "], [None]):
