@@ -1,0 +1,119 @@
+{
+  "files": [
+    {
+      "source": "track1-spec-core/spec.md",
+      "snapshot": "core/spec.md",
+      "sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+      "size": 29274
+    },
+    {
+      "source": "track1-spec-core/agentspec_core.py",
+      "snapshot": "core/agentspec_core.py",
+      "sha256": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252",
+      "size": 39674
+    },
+    {
+      "source": "track2-cli-enforce/agentspec.py",
+      "snapshot": "cli/agentspec.py",
+      "sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+      "size": 100060
+    },
+    {
+      "source": "track4-blackboard-gate/blackboard.py",
+      "snapshot": "blackboard/blackboard.py",
+      "sha256": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+      "size": 13696
+    },
+    {
+      "source": "track4-blackboard-gate/gate.py",
+      "snapshot": "blackboard/gate.py",
+      "sha256": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+      "size": 15567
+    },
+    {
+      "source": "track3-adapters/install.py",
+      "snapshot": "adapters/install.py",
+      "sha256": "46789196cc63a15ec40c220d1810a4602da6e4903affbadeee1df9e925ce3e7b",
+      "size": 9201
+    },
+    {
+      "source": "track3-adapters/automation_guidance.py",
+      "snapshot": "adapters/automation_guidance.py",
+      "sha256": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+      "size": 2615
+    },
+    {
+      "source": "track3-adapters/role_mapping_template.py",
+      "snapshot": "adapters/role_mapping_template.py",
+      "sha256": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+      "size": 5176
+    },
+    {
+      "source": "track3-adapters/verification_template.py",
+      "snapshot": "adapters/verification_template.py",
+      "sha256": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+      "size": 6814
+    },
+    {
+      "source": "track3-adapters/template_sync.py",
+      "snapshot": "adapters/template_sync.py",
+      "sha256": "75280b182887961aef555e521fbc8e96df18106c60bbab98c06ee6e55cb2255d",
+      "size": 6938
+    },
+    {
+      "source": "track3-adapters/templates/AGENTS.md",
+      "snapshot": "adapters/templates/AGENTS.md",
+      "sha256": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+      "size": 1671
+    },
+    {
+      "source": "track3-adapters/templates/CLAUDE.md",
+      "snapshot": "adapters/templates/CLAUDE.md",
+      "sha256": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+      "size": 1677
+    },
+    {
+      "source": "track3-adapters/templates/GEMINI.md",
+      "snapshot": "adapters/templates/GEMINI.md",
+      "sha256": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+      "size": 1676
+    },
+    {
+      "source": "track3-adapters/templates/copilot-instructions.md",
+      "snapshot": "adapters/templates/copilot-instructions.md",
+      "sha256": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+      "size": 1680
+    },
+    {
+      "source": "track3-adapters/templates/cursor-rules.md",
+      "snapshot": "adapters/templates/cursor-rules.md",
+      "sha256": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+      "size": 1818
+    },
+    {
+      "source": "track3-adapters/templates/README-片段.md",
+      "snapshot": "adapters/templates/README-片段.md",
+      "sha256": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+      "size": 1679
+    },
+    {
+      "source": "track3-adapters/templates/VERIFY.md",
+      "snapshot": "adapters/templates/VERIFY.md",
+      "sha256": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+      "size": 1927
+    },
+    {
+      "source": "track3-adapters/templates/ROLE-MAP.md",
+      "snapshot": "adapters/templates/ROLE-MAP.md",
+      "sha256": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+      "size": 1511
+    },
+    {
+      "source": "track9-package/component_probe.py",
+      "snapshot": "local/component_probe.py",
+      "sha256": "e7b5679704ad1c6087cc50ae791461f2e87dbbda3e004a49c1c3a7c5a32df15d",
+      "size": 2237
+    }
+  ],
+  "copied_without_changes": true
+}

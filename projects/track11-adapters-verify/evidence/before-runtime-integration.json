@@ -1,0 +1,391 @@
+{
+  "source_sha256": {
+    "track3_snapshot/automation_guidance.py": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+    "track3_snapshot/install.py": "46789196cc63a15ec40c220d1810a4602da6e4903affbadeee1df9e925ce3e7b",
+    "track3_snapshot/role_mapping_template.py": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+    "track3_snapshot/template_sync.py": "75280b182887961aef555e521fbc8e96df18106c60bbab98c06ee6e55cb2255d",
+    "track3_snapshot/verification_template.py": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+    "track3_snapshot/templates/AGENTS.md": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+    "track3_snapshot/templates/CLAUDE.md": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+    "track3_snapshot/templates/GEMINI.md": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+    "track3_snapshot/templates/README-片段.md": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+    "track3_snapshot/templates/ROLE-MAP.md": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+    "track3_snapshot/templates/VERIFY.md": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+    "track3_snapshot/templates/copilot-instructions.md": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+    "track3_snapshot/templates/cursor-rules.md": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+    "runtime_snapshot/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001"
+  },
+  "adapters": [
+    {
+      "adapter": "claude-code",
+      "entry": "CLAUDE.md",
+      "installer": {
+        "adapter": "claude-code",
+        "target": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/claude-code-i1urpbsm/project",
+        "steps": [
+          {
+            "stage": "dry_run",
+            "exit_code": 0,
+            "stdout_tail": "create: AGENTS.md\ncreate: CLAUDE.md\ncreate: GEMINI.md\ncreate: .github/copilot-instructions.md\ncreate: .cursor/rules/agent.mdc\ncreate: README.md\ncreate: .agent/verify/VERIFY.md\ncreate: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          },
+          {
+            "stage": "install",
+            "exit_code": 0,
+            "stdout_tail": "create: AGENTS.md\ncreate: CLAUDE.md\ncreate: GEMINI.md\ncreate: .github/copilot-instructions.md\ncreate: .cursor/rules/agent.mdc\ncreate: README.md\ncreate: .agent/verify/VERIFY.md\ncreate: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          },
+          {
+            "stage": "reinstall",
+            "exit_code": 0,
+            "stdout_tail": "unchanged: AGENTS.md\nunchanged: CLAUDE.md\nunchanged: GEMINI.md\nunchanged: .github/copilot-instructions.md\nunchanged: .cursor/rules/agent.mdc\nunchanged: README.md\nunchanged: .agent/verify/VERIFY.md\nunchanged: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          },
+          {
+            "stage": "dry_run_installed",
+            "exit_code": 0,
+            "stdout_tail": "unchanged: AGENTS.md\nunchanged: CLAUDE.md\nunchanged: GEMINI.md\nunchanged: .github/copilot-instructions.md\nunchanged: .cursor/rules/agent.mdc\nunchanged: README.md\nunchanged: .agent/verify/VERIFY.md\nunchanged: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          },
+          {
+            "stage": "check",
+            "exit_code": 0,
+            "stdout_tail": "current: AGENTS.md\ncurrent: CLAUDE.md\ncurrent: GEMINI.md\ncurrent: .github/copilot-instructions.md\ncurrent: .cursor/rules/agent.mdc\ncurrent: README.md\ncurrent: .agent/verify/VERIFY.md\ncurrent: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          }
+        ],
+        "errors": [],
+        "ok": true,
+        "evidence": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/claude-code-i1urpbsm/result.json"
+      },
+      "standalone_has_spec": false,
+      "standalone_check": {
+        "cmd": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/home/ziro-loop/projects/track11-adapters-verify/runtime_snapshot/agentspec.py",
+          "check"
+        ],
+        "cwd": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/claude-code-i1urpbsm/project",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "error: cannot open project lock: [Errno 2] No such file or directory: '.agentspec.lock'\n"
+      },
+      "assemble_runtime": {
+        "cmd": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/home/ziro-loop/projects/track11-adapters-verify/runtime_snapshot/agentspec.py",
+          "init"
+        ],
+        "cwd": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/claude-code-i1urpbsm/project",
+        "exit_code": 0,
+        "stdout": "Initialized .agent layout.\n",
+        "stderr": ""
+      },
+      "assembled_check": {
+        "cmd": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/home/ziro-loop/projects/track11-adapters-verify/runtime_snapshot/agentspec.py",
+          "check"
+        ],
+        "cwd": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/claude-code-i1urpbsm/project",
+        "exit_code": 0,
+        "stdout": "Project check passed (0 sessions, 0 cards, 0 events)\n",
+        "stderr": ""
+      },
+      "assembled_report": {
+        "cmd": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/home/ziro-loop/projects/track11-adapters-verify/runtime_snapshot/agentspec.py",
+          "report"
+        ],
+        "cwd": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/claude-code-i1urpbsm/project",
+        "exit_code": 0,
+        "stdout": "{\n  \"task_count\": 0,\n  \"task_status_counts\": {\n    \"pending\": 0,\n    \"claimed\": 0,\n    \"doing\": 0,\n    \"review\": 0,\n    \"done\": 0,\n    \"blocked\": 0\n  },\n  \"tasks\": [],\n  \"blackboard_event_count\": 0,\n  \"recent_events\": []\n}\n",
+        "stderr": ""
+      }
+    },
+    {
+      "adapter": "codex",
+      "entry": "AGENTS.md",
+      "installer": {
+        "adapter": "codex",
+        "target": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/codex-hfvjvqg_/project",
+        "steps": [
+          {
+            "stage": "dry_run",
+            "exit_code": 0,
+            "stdout_tail": "create: AGENTS.md\ncreate: CLAUDE.md\ncreate: GEMINI.md\ncreate: .github/copilot-instructions.md\ncreate: .cursor/rules/agent.mdc\ncreate: README.md\ncreate: .agent/verify/VERIFY.md\ncreate: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          },
+          {
+            "stage": "install",
+            "exit_code": 0,
+            "stdout_tail": "create: AGENTS.md\ncreate: CLAUDE.md\ncreate: GEMINI.md\ncreate: .github/copilot-instructions.md\ncreate: .cursor/rules/agent.mdc\ncreate: README.md\ncreate: .agent/verify/VERIFY.md\ncreate: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          },
+          {
+            "stage": "reinstall",
+            "exit_code": 0,
+            "stdout_tail": "unchanged: AGENTS.md\nunchanged: CLAUDE.md\nunchanged: GEMINI.md\nunchanged: .github/copilot-instructions.md\nunchanged: .cursor/rules/agent.mdc\nunchanged: README.md\nunchanged: .agent/verify/VERIFY.md\nunchanged: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          },
+          {
+            "stage": "dry_run_installed",
+            "exit_code": 0,
+            "stdout_tail": "unchanged: AGENTS.md\nunchanged: CLAUDE.md\nunchanged: GEMINI.md\nunchanged: .github/copilot-instructions.md\nunchanged: .cursor/rules/agent.mdc\nunchanged: README.md\nunchanged: .agent/verify/VERIFY.md\nunchanged: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          },
+          {
+            "stage": "check",
+            "exit_code": 0,
+            "stdout_tail": "current: AGENTS.md\ncurrent: CLAUDE.md\ncurrent: GEMINI.md\ncurrent: .github/copilot-instructions.md\ncurrent: .cursor/rules/agent.mdc\ncurrent: README.md\ncurrent: .agent/verify/VERIFY.md\ncurrent: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          }
+        ],
+        "errors": [],
+        "ok": true,
+        "evidence": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/codex-hfvjvqg_/result.json"
+      },
+      "standalone_has_spec": false,
+      "standalone_check": {
+        "cmd": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/home/ziro-loop/projects/track11-adapters-verify/runtime_snapshot/agentspec.py",
+          "check"
+        ],
+        "cwd": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/codex-hfvjvqg_/project",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "error: cannot open project lock: [Errno 2] No such file or directory: '.agentspec.lock'\n"
+      },
+      "assemble_runtime": {
+        "cmd": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/home/ziro-loop/projects/track11-adapters-verify/runtime_snapshot/agentspec.py",
+          "init"
+        ],
+        "cwd": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/codex-hfvjvqg_/project",
+        "exit_code": 0,
+        "stdout": "Initialized .agent layout.\n",
+        "stderr": ""
+      },
+      "assembled_check": {
+        "cmd": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/home/ziro-loop/projects/track11-adapters-verify/runtime_snapshot/agentspec.py",
+          "check"
+        ],
+        "cwd": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/codex-hfvjvqg_/project",
+        "exit_code": 0,
+        "stdout": "Project check passed (0 sessions, 0 cards, 0 events)\n",
+        "stderr": ""
+      },
+      "assembled_report": {
+        "cmd": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/home/ziro-loop/projects/track11-adapters-verify/runtime_snapshot/agentspec.py",
+          "report"
+        ],
+        "cwd": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/codex-hfvjvqg_/project",
+        "exit_code": 0,
+        "stdout": "{\n  \"task_count\": 0,\n  \"task_status_counts\": {\n    \"pending\": 0,\n    \"claimed\": 0,\n    \"doing\": 0,\n    \"review\": 0,\n    \"done\": 0,\n    \"blocked\": 0\n  },\n  \"tasks\": [],\n  \"blackboard_event_count\": 0,\n  \"recent_events\": []\n}\n",
+        "stderr": ""
+      }
+    },
+    {
+      "adapter": "pi",
+      "entry": "AGENTS.md",
+      "installer": {
+        "adapter": "pi",
+        "target": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/pi-bsr8jts2/project",
+        "steps": [
+          {
+            "stage": "dry_run",
+            "exit_code": 0,
+            "stdout_tail": "create: AGENTS.md\ncreate: CLAUDE.md\ncreate: GEMINI.md\ncreate: .github/copilot-instructions.md\ncreate: .cursor/rules/agent.mdc\ncreate: README.md\ncreate: .agent/verify/VERIFY.md\ncreate: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          },
+          {
+            "stage": "install",
+            "exit_code": 0,
+            "stdout_tail": "create: AGENTS.md\ncreate: CLAUDE.md\ncreate: GEMINI.md\ncreate: .github/copilot-instructions.md\ncreate: .cursor/rules/agent.mdc\ncreate: README.md\ncreate: .agent/verify/VERIFY.md\ncreate: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          },
+          {
+            "stage": "reinstall",
+            "exit_code": 0,
+            "stdout_tail": "unchanged: AGENTS.md\nunchanged: CLAUDE.md\nunchanged: GEMINI.md\nunchanged: .github/copilot-instructions.md\nunchanged: .cursor/rules/agent.mdc\nunchanged: README.md\nunchanged: .agent/verify/VERIFY.md\nunchanged: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          },
+          {
+            "stage": "dry_run_installed",
+            "exit_code": 0,
+            "stdout_tail": "unchanged: AGENTS.md\nunchanged: CLAUDE.md\nunchanged: GEMINI.md\nunchanged: .github/copilot-instructions.md\nunchanged: .cursor/rules/agent.mdc\nunchanged: README.md\nunchanged: .agent/verify/VERIFY.md\nunchanged: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          },
+          {
+            "stage": "check",
+            "exit_code": 0,
+            "stdout_tail": "current: AGENTS.md\ncurrent: CLAUDE.md\ncurrent: GEMINI.md\ncurrent: .github/copilot-instructions.md\ncurrent: .cursor/rules/agent.mdc\ncurrent: README.md\ncurrent: .agent/verify/VERIFY.md\ncurrent: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          }
+        ],
+        "errors": [],
+        "ok": true,
+        "evidence": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/pi-bsr8jts2/result.json"
+      },
+      "standalone_has_spec": false,
+      "standalone_check": {
+        "cmd": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/home/ziro-loop/projects/track11-adapters-verify/runtime_snapshot/agentspec.py",
+          "check"
+        ],
+        "cwd": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/pi-bsr8jts2/project",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "error: cannot open project lock: [Errno 2] No such file or directory: '.agentspec.lock'\n"
+      },
+      "assemble_runtime": {
+        "cmd": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/home/ziro-loop/projects/track11-adapters-verify/runtime_snapshot/agentspec.py",
+          "init"
+        ],
+        "cwd": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/pi-bsr8jts2/project",
+        "exit_code": 0,
+        "stdout": "Initialized .agent layout.\n",
+        "stderr": ""
+      },
+      "assembled_check": {
+        "cmd": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/home/ziro-loop/projects/track11-adapters-verify/runtime_snapshot/agentspec.py",
+          "check"
+        ],
+        "cwd": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/pi-bsr8jts2/project",
+        "exit_code": 0,
+        "stdout": "Project check passed (0 sessions, 0 cards, 0 events)\n",
+        "stderr": ""
+      },
+      "assembled_report": {
+        "cmd": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/home/ziro-loop/projects/track11-adapters-verify/runtime_snapshot/agentspec.py",
+          "report"
+        ],
+        "cwd": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/pi-bsr8jts2/project",
+        "exit_code": 0,
+        "stdout": "{\n  \"task_count\": 0,\n  \"task_status_counts\": {\n    \"pending\": 0,\n    \"claimed\": 0,\n    \"doing\": 0,\n    \"review\": 0,\n    \"done\": 0,\n    \"blocked\": 0\n  },\n  \"tasks\": [],\n  \"blackboard_event_count\": 0,\n  \"recent_events\": []\n}\n",
+        "stderr": ""
+      }
+    },
+    {
+      "adapter": "cursor",
+      "entry": ".cursor/rules/agent.mdc",
+      "installer": {
+        "adapter": "cursor",
+        "target": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/cursor-8wkql7zg/project",
+        "steps": [
+          {
+            "stage": "dry_run",
+            "exit_code": 0,
+            "stdout_tail": "create: AGENTS.md\ncreate: CLAUDE.md\ncreate: GEMINI.md\ncreate: .github/copilot-instructions.md\ncreate: .cursor/rules/agent.mdc\ncreate: README.md\ncreate: .agent/verify/VERIFY.md\ncreate: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          },
+          {
+            "stage": "install",
+            "exit_code": 0,
+            "stdout_tail": "create: AGENTS.md\ncreate: CLAUDE.md\ncreate: GEMINI.md\ncreate: .github/copilot-instructions.md\ncreate: .cursor/rules/agent.mdc\ncreate: README.md\ncreate: .agent/verify/VERIFY.md\ncreate: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          },
+          {
+            "stage": "reinstall",
+            "exit_code": 0,
+            "stdout_tail": "unchanged: AGENTS.md\nunchanged: CLAUDE.md\nunchanged: GEMINI.md\nunchanged: .github/copilot-instructions.md\nunchanged: .cursor/rules/agent.mdc\nunchanged: README.md\nunchanged: .agent/verify/VERIFY.md\nunchanged: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          },
+          {
+            "stage": "dry_run_installed",
+            "exit_code": 0,
+            "stdout_tail": "unchanged: AGENTS.md\nunchanged: CLAUDE.md\nunchanged: GEMINI.md\nunchanged: .github/copilot-instructions.md\nunchanged: .cursor/rules/agent.mdc\nunchanged: README.md\nunchanged: .agent/verify/VERIFY.md\nunchanged: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          },
+          {
+            "stage": "check",
+            "exit_code": 0,
+            "stdout_tail": "current: AGENTS.md\ncurrent: CLAUDE.md\ncurrent: GEMINI.md\ncurrent: .github/copilot-instructions.md\ncurrent: .cursor/rules/agent.mdc\ncurrent: README.md\ncurrent: .agent/verify/VERIFY.md\ncurrent: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          }
+        ],
+        "errors": [],
+        "ok": true,
+        "evidence": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/cursor-8wkql7zg/result.json"
+      },
+      "standalone_has_spec": false,
+      "standalone_check": {
+        "cmd": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/home/ziro-loop/projects/track11-adapters-verify/runtime_snapshot/agentspec.py",
+          "check"
+        ],
+        "cwd": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/cursor-8wkql7zg/project",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "error: cannot open project lock: [Errno 2] No such file or directory: '.agentspec.lock'\n"
+      },
+      "assemble_runtime": {
+        "cmd": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/home/ziro-loop/projects/track11-adapters-verify/runtime_snapshot/agentspec.py",
+          "init"
+        ],
+        "cwd": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/cursor-8wkql7zg/project",
+        "exit_code": 0,
+        "stdout": "Initialized .agent layout.\n",
+        "stderr": ""
+      },
+      "assembled_check": {
+        "cmd": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/home/ziro-loop/projects/track11-adapters-verify/runtime_snapshot/agentspec.py",
+          "check"
+        ],
+        "cwd": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/cursor-8wkql7zg/project",
+        "exit_code": 0,
+        "stdout": "Project check passed (0 sessions, 0 cards, 0 events)\n",
+        "stderr": ""
+      },
+      "assembled_report": {
+        "cmd": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/home/ziro-loop/projects/track11-adapters-verify/runtime_snapshot/agentspec.py",
+          "report"
+        ],
+        "cwd": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/cursor-8wkql7zg/project",
+        "exit_code": 0,
+        "stdout": "{\n  \"task_count\": 0,\n  \"task_status_counts\": {\n    \"pending\": 0,\n    \"claimed\": 0,\n    \"doing\": 0,\n    \"review\": 0,\n    \"done\": 0,\n    \"blocked\": 0\n  },\n  \"tasks\": [],\n  \"blackboard_event_count\": 0,\n  \"recent_events\": []\n}\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "installer_ok": true,
+  "standalone_ready": false,
+  "assembled_ok": true
+}

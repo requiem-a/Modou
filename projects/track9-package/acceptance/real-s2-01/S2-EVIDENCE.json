@@ -1,0 +1,144 @@
+{
+  "passed": true,
+  "project": "/home/hatch/workspace/ziro-loop/projects/track9-package/acceptance/real-s2-01",
+  "runtime": "/home/hatch/workspace/ziro-loop/projects/track9-package/acceptance/real-s2-01/.agent/tools/modou",
+  "source_files": 19,
+  "steps": [
+    {
+      "name": "install",
+      "argv": [
+        "/usr/bin/python3",
+        "-E",
+        "-s",
+        "-B",
+        "/home/hatch/workspace/ziro-loop/projects/track9-package/acceptance/real-s2-01/.agent/tools/modou/install.py",
+        "/home/hatch/workspace/ziro-loop/projects/track9-package/acceptance/real-s2-01"
+      ],
+      "exit_code": 0,
+      "stdout": "create: AGENTS.md\ncreate: CLAUDE.md\ncreate: GEMINI.md\ncreate: .github/copilot-instructions.md\ncreate: .cursor/rules/agent.mdc\ncreate: README.md\ncreate: .agent/verify/VERIFY.md\ncreate: .agent/ROLE-MAP.md\n",
+      "stderr": "",
+      "seconds": 0.070045
+    },
+    {
+      "name": "init",
+      "argv": [
+        "/usr/bin/python3",
+        "-E",
+        "-s",
+        "-B",
+        "/home/hatch/workspace/ziro-loop/projects/track9-package/acceptance/real-s2-01/.agent/tools/modou/agentspec.py",
+        "init"
+      ],
+      "exit_code": 0,
+      "stdout": "Initialized .agent layout.\n",
+      "stderr": "",
+      "seconds": 0.194288
+    },
+    {
+      "name": "register",
+      "argv": [
+        "/usr/bin/python3",
+        "-E",
+        "-s",
+        "-B",
+        "/home/hatch/workspace/ziro-loop/projects/track9-package/acceptance/real-s2-01/.agent/tools/modou/agentspec.py",
+        "session",
+        "register",
+        "主会话",
+        "--goal",
+        "G-0001",
+        "--dir",
+        "."
+      ],
+      "exit_code": 0,
+      "stdout": "Registered session 主会话\n",
+      "stderr": "",
+      "seconds": 0.150547
+    },
+    {
+      "name": "check-before-components",
+      "argv": [
+        "/usr/bin/python3",
+        "-E",
+        "-s",
+        "-B",
+        "/home/hatch/workspace/ziro-loop/projects/track9-package/acceptance/real-s2-01/.agent/tools/modou/agentspec.py",
+        "check",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"session_count\": 1, \"task_count\": 0, \"blackboard_event_count\": 1}\n",
+      "stderr": "",
+      "seconds": 0.10468
+    },
+    {
+      "name": "real-components",
+      "argv": [
+        "/usr/bin/python3",
+        "-E",
+        "-s",
+        "-B",
+        "/home/hatch/workspace/ziro-loop/projects/track9-package/acceptance/real-s2-01/.agent/tools/modou/component_probe.py",
+        "/home/hatch/workspace/ziro-loop/projects/track9-package/acceptance/real-s2-01/S2-CHECK.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"modules\": {\"agentspec\": \"/home/hatch/workspace/ziro-loop/projects/track9-package/acceptance/real-s2-01/.agent/tools/modou/agentspec.py\", \"agentspec_core\": \"/home/hatch/workspace/ziro-loop/projects/track9-package/acceptance/real-s2-01/.agent/tools/modou/agentspec_core.py\", \"blackboard\": \"/home/hatch/workspace/ziro-loop/projects/track9-package/acceptance/real-s2-01/.agent/tools/modou/blackboard.py\", \"gate\": \"/home/hatch/workspace/ziro-loop/projects/track9-package/acceptance/real-s2-01/.agent/tools/modou/gate.py\"}, \"core_checked_sessions\": 1, \"gate\": {\"passed\": true, \"reasons\": []}, \"gate_uses_installed_blackboard\": true, \"blackboard_event_count\": 2}\n",
+      "stderr": "",
+      "seconds": 0.145636
+    },
+    {
+      "name": "check",
+      "argv": [
+        "/usr/bin/python3",
+        "-E",
+        "-s",
+        "-B",
+        "/home/hatch/workspace/ziro-loop/projects/track9-package/acceptance/real-s2-01/.agent/tools/modou/agentspec.py",
+        "check",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"session_count\": 1, \"task_count\": 0, \"blackboard_event_count\": 2}\n",
+      "stderr": "",
+      "seconds": 0.096974
+    },
+    {
+      "name": "report",
+      "argv": [
+        "/usr/bin/python3",
+        "-E",
+        "-s",
+        "-B",
+        "/home/hatch/workspace/ziro-loop/projects/track9-package/acceptance/real-s2-01/.agent/tools/modou/agentspec.py",
+        "report"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"task_count\": 0,\n  \"task_status_counts\": {\n    \"pending\": 0,\n    \"claimed\": 0,\n    \"doing\": 0,\n    \"review\": 0,\n    \"done\": 0,\n    \"blocked\": 0\n  },\n  \"tasks\": [],\n  \"blackboard_event_count\": 2,\n  \"recent_events\": [\n    {\n      \"ts\": \"2026-12-21T06:36:48.778891Z\",\n      \"session\": \"主会话\",\n      \"type\": \"register\",\n      \"task\": null,\n      \"msg\": \"{\\\"registration\\\": {\\\"parent\\\": null, \\\"goal\\\": \\\"G-0001\\\", \\\"dir\\\": \\\".\\\", \\\"registered_at\\\": \\\"2026-12-21T06:36:48.778891Z\\\", \\\"spec_hash\\\": \\\"6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152\\\"}}\"\n    },\n    {\n      \"ts\": \"2026-12-21T06:36:49.056232Z\",\n      \"session\": \"主会话\",\n      \"type\": \"note\",\n      \"task\": null,\n      \"msg\": \"Modou real distribution: core and gate accepted CLI check evidence\"\n    }\n  ]\n}\n",
+      "stderr": "",
+      "seconds": 0.118456
+    }
+  ],
+  "components": {
+    "modules": {
+      "agentspec": "/home/hatch/workspace/ziro-loop/projects/track9-package/acceptance/real-s2-01/.agent/tools/modou/agentspec.py",
+      "agentspec_core": "/home/hatch/workspace/ziro-loop/projects/track9-package/acceptance/real-s2-01/.agent/tools/modou/agentspec_core.py",
+      "blackboard": "/home/hatch/workspace/ziro-loop/projects/track9-package/acceptance/real-s2-01/.agent/tools/modou/blackboard.py",
+      "gate": "/home/hatch/workspace/ziro-loop/projects/track9-package/acceptance/real-s2-01/.agent/tools/modou/gate.py"
+    },
+    "core_checked_sessions": 1,
+    "gate": {
+      "passed": true,
+      "reasons": []
+    },
+    "gate_uses_installed_blackboard": true,
+    "blackboard_event_count": 2
+  },
+  "counts": {
+    "session_count": 1,
+    "task_count": 0,
+    "blackboard_event_count": 2
+  },
+  "report_path": "/home/hatch/workspace/ziro-loop/projects/track9-package/acceptance/real-s2-01/.agent/reports/project-20261221-063649.json",
+  "report_matches_stdout": true,
+  "spec_matches_upstream": true
+}

@@ -1,0 +1,1 @@
+{"cmd": "/usr/bin/python3 -E -s -B /home/hatch/workspace/ziro-loop/projects/track9-package/acceptance/real-s2-01/.agent/tools/modou/agentspec.py check --json", "exit": 0, "output_tail": "{\"session_count\": 1, \"task_count\": 0, \"blackboard_event_count\": 1}\n"}
