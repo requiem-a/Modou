@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import Mock
 
 from agentspec_core import (
     CORE_REQUIRED_RULES,
@@ -44,3 +45,18 @@ class RuleExecutorMapTests(unittest.TestCase):
     def test_extra_valid_executor_is_allowed(self):
         mapping = dict(CORE_RULE_EXECUTORS, extension=lambda: None)
         self.assertIsNone(validate_rule_executor_map(list(CORE_RULE_EXECUTORS), mapping))
+
+    def test_preflight_does_not_call_executors_or_mutate_inputs(self):
+        executor = Mock(side_effect=AssertionError("预检不得调用执行者"))
+        required = ["required"]
+        for extension, allowed in ((executor, True), (None, False)):
+            mapping = {"required": executor, "extension": extension}
+            before = (required[:], mapping.copy())
+            with self.subTest(valid_extension=allowed):
+                if allowed:
+                    self.assertIsNone(validate_rule_executor_map(required, mapping))
+                else:
+                    with self.assertRaisesRegex(ValueError, "可调用"):
+                        validate_rule_executor_map(required, mapping)
+                executor.assert_not_called()
+                self.assertEqual((required, mapping), before)

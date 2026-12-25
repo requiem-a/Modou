@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 from datetime import datetime
+from decimal import Context, Decimal, MAX_EMAX, MIN_EMIN, ROUND_FLOOR, localcontext
 from typing import Collection
 
 
@@ -458,10 +459,36 @@ BLACKBOARD_EVENT_TYPES = frozenset((
 BLACKBOARD_GENESIS_HASH = "0" * 64
 
 
-def _parse_event_time(value: object) -> datetime:
+def _parse_event_time(value: object) -> tuple:
     if not isinstance(value, str) or not value.strip():
         raise ValueError("事件 ts 须为非空 ISO 时间字符串")
-    text = value.strip()
+    text = value
+    if "\x00" in text:
+        raise ValueError("事件 ts 不是有效 ISO 时间")
+    # fromisoformat 接受任意单字符日期/时间分隔符；此处只接受标准 T 或空格。
+    separator_index = None
+    if len(text) > 4 and text[:4].isascii() and text[:4].isdigit():
+        if text[4:6] == "-W":  # ISO 扩展周日期 YYYY-Www[-D]
+            separator_index = 10 if text[8:9] == "-" else 8
+        elif text[4:5] == "-" and text[7:8] == "-":  # 扩展日历日期 YYYY-MM-DD
+            separator_index = 10
+        elif text[4:5] == "W":  # 基本周日期 YYYYWww[D]
+            separator_index = 8 if text[7:8].isdigit() else 7
+        elif len(text) > 8 and text[:8].isdigit():  # 基本日历日期 YYYYMMDD
+            if not text[:8].isascii():
+                raise ValueError("事件 ts 不是有效 ISO 时间")
+            separator_index = 8
+    if (separator_index is not None and len(text) > separator_index
+            and text[separator_index] not in ("T", " ")):
+        raise ValueError("事件 ts 不是有效 ISO 时间")
+    if re.search(r"[+-]\d{2}(?::?\d{2})?[.,]\d+$", text):
+        raise ValueError("事件 ts 时区偏移小数必须跟随秒分量")
+    offset_match = re.search(
+        r"([+-])(\d{2})(?::?(\d{2}))?(?::?(\d{2})(?:[.,](\d+))?)?$", text)
+    if offset_match is not None:
+        if ((offset_match[3] is not None and int(offset_match[3]) > 59)
+                or (offset_match[4] is not None and int(offset_match[4]) > 59)):
+            raise ValueError("事件 ts 时区偏移分量超出范围")
     if text.endswith("Z"):
         text = text[:-1] + "+00:00"
     try:
@@ -470,7 +497,36 @@ def _parse_event_time(value: object) -> datetime:
         raise ValueError("事件 ts 不是有效 ISO 时间") from exc
     if parsed.tzinfo is None:
         raise ValueError("事件 ts 必须带时区")
-    return parsed
+
+    # datetime 仅保留微秒；按精确秒数排序，同时保留时间与偏移中的长小数。
+    # 省略秒的既有接受路径沿用 fromisoformat 的秒小数解释，仅补回精度。
+    local_fraction_match = re.search(
+        r"[Tt ]\d{2}(?::?\d{2}){0,2}[.,](\d+)", text)
+    offset_match = re.search(
+        r"([+-])(\d{2})(?::?(\d{2}))?(?::?(\d{2})(?:[.,](\d+))?)?$", text)
+    local_digits = local_fraction_match[1] if local_fraction_match else ""
+    offset_digits = (offset_match[5] or "") if offset_match else ""
+    precision = max(len(local_digits), len(offset_digits), 16) + 16
+    with localcontext(Context(prec=precision, Emax=MAX_EMAX, Emin=MIN_EMIN)) as context:
+        local_fraction = (Decimal("0." + local_digits) if local_digits
+                          else Decimal(parsed.microsecond).scaleb(-6))
+        if offset_match:
+            sign = 1 if offset_match[1] == "+" else -1
+            offset_whole = (int(offset_match[2]) * 3600
+                            + int(offset_match[3] or 0) * 60
+                            + int(offset_match[4] or 0))
+            offset = Decimal(sign * offset_whole)
+            if offset_digits:
+                offset += sign * Decimal("0." + offset_digits)
+        else:
+            delta = parsed.utcoffset()
+            offset = Decimal(delta.days * 86400 + delta.seconds)
+            offset += Decimal(delta.microseconds).scaleb(-6)
+        local_whole = (parsed.date().toordinal() * 86400 + parsed.hour * 3600
+                       + parsed.minute * 60 + parsed.second)
+        instant = Decimal(local_whole) + local_fraction - offset
+        whole_seconds = int(instant.to_integral_value(rounding=ROUND_FLOOR))
+        return whole_seconds, instant - whole_seconds
 
 
 def validate_blackboard_event(event: dict) -> None:
@@ -512,6 +568,19 @@ def canonical_blackboard_event_hash(event: dict) -> str:
     validate_blackboard_event(event)
     payload = {key: value for key, value in event.items() if key != "hash"}
     try:
+        # JSON 编码会把数字等对象键转为字符串；先拒绝以免不同输入共享摘要。
+        pending, seen = [payload], set()
+        while pending:
+            node = pending.pop()
+            if not isinstance(node, (dict, list, tuple)) or id(node) in seen:
+                continue
+            seen.add(id(node))
+            if isinstance(node, dict):
+                if any(not isinstance(key, str) for key in node):
+                    raise ValueError("JSON 对象键须为字符串")
+                pending.extend(node.values())
+            else:
+                pending.extend(node)
         encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"),
                              ensure_ascii=False, allow_nan=False).encode("utf-8")
     except (TypeError, ValueError, UnicodeError, RecursionError) as exc:
@@ -635,12 +704,142 @@ def validate_rule_executor_documentation(spec_text: str) -> None:
     """校验规范中的规则表与核心代码映射一致；不读取文件或执行函数。"""
     if not isinstance(spec_text, str):
         raise ValueError("规范文本须为字符串")
-    heading = "## 规则与执行者完整性"
-    sections = spec_text.split(heading)
+    visible = []
+    fence = None
+    in_pre = False
+    pre_close_pending = False
+    in_comment = False
+
+    def closes_pre(line: str) -> bool:
+        nonlocal pre_close_pending
+        if pre_close_pending:
+            line = "</pre" + line
+        # 仅 HTML 空白能连接结束标签；Unicode 空白仍是标签文本。
+        closing = re.search(r"</pre[ \t\f]*>", line, re.IGNORECASE)
+        if closing is not None:
+            pre_close_pending = False
+            # 结束标签后的注释属于块外内容，其状态须传递到下一行。
+            remove_comments(line[closing.end():])
+            return True
+        # 仅保留待续标记，结束标签之间的空白不累积。
+        pre_close_pending = re.search(r"</pre[ \t\f]*$", line, re.IGNORECASE) is not None
+        return False
+
+    def find_comment_opening(line: str) -> int:
+        cursor = 0
+        while True:
+            marker = re.search(r"<!--|`+", line[cursor:])
+            if marker is None:
+                return -1
+            start = cursor + marker.start()
+            token = marker[0]
+            cursor += marker.end()
+            escaped = False
+            slash = start - 1
+            while slash >= 0 and line[slash] == "\\":
+                escaped = not escaped
+                slash -= 1
+            if token == "<!--":
+                if not escaped:
+                    return start
+                continue
+            if escaped:
+                token = token[1:]
+            if not token:
+                continue
+            # 行内代码仅由长度相同的完整反引号串闭合。
+            closing = re.search(rf"(?<!`){re.escape(token)}(?!`)", line[cursor:])
+            if closing is not None:
+                cursor += closing.end()
+
+    def remove_comments(line: str) -> str:
+        nonlocal in_comment
+        fragments = []
+        while True:
+            if in_comment:
+                closing = line.find("-->")
+                if closing < 0:
+                    return "".join(fragments)
+                line = line[closing + 3:]
+                in_comment = False
+            opening = find_comment_opening(line)
+            if opening < 0:
+                return "".join(fragments) + line
+            fragments.append(line[:opening])
+            closing = line.find("-->", opening + 4)
+            if closing < 0:
+                in_comment = True
+                return "".join(fragments)
+            # 已处理前文只在返回时拼接，避免跨注释合成新的代码界定符。
+            line = line[closing + 3:]
+
+    # Markdown 物理换行仅为 CR、LF 或 CRLF；其他分隔符保留为行内文本。
+    for line in re.split(r"\r\n?|\n", spec_text):
+        if in_pre:
+            visible.append("")
+            if closes_pre(line):
+                in_pre = False
+            continue
+        if fence is not None:
+            marker, length = fence
+            if re.fullmatch(rf" {{0,3}}{re.escape(marker)}{{{length},}}[ \t]*", line):
+                fence = None
+            continue
+        # 缩进代码中的标记是字面量；已开启注释仍须读取缩进闭合行。
+        if not in_comment and re.match(r"(?: {4}| {0,3}\t)", line):
+            visible.append("")
+            continue
+        raw_heading = not in_comment and re.match(r" {0,3}#{1,2}(?:[ \t]+|$)", line)
+        raw_row = not in_comment and re.match(r" {0,3}\|", line)
+        raw_pre = not in_comment and re.match(r" {0,3}<pre(?:[ \t\f>]|$)", line, re.IGNORECASE)
+        # 围栏起始标记及反引号信息串须在原文中成立。
+        raw_opening = None if in_comment else re.match(r" {0,3}(`{3,}|~{3,})", line)
+        invalid_backtick_fence = (
+            raw_opening is not None and raw_opening[1][0] == "`"
+            and "`" in line[raw_opening.end():])
+        # 代码块起始行的信息串/属性不参与 HTML 注释解析；已有注释仍优先。
+        if in_comment or re.match(
+                r" {0,3}(?:`{3,}[^`]*$|~{3,}|<pre(?:[ \t\f>]|$))", line, re.IGNORECASE) is None:
+            line = remove_comments(line)
+        if not line:
+            visible.append("")
+            continue
+        # 标题标记须在原文中成立，不能由注释删除生成。
+        if not raw_heading and re.match(r" {0,3}#{1,2}(?:[ \t]+|$)", line):
+            visible.append("")
+            continue
+        # 注释之前没有行首竖线的文本不能变成规则表行。
+        if not raw_row and re.match(r" {0,3}\|", line):
+            visible.append("")
+            continue
+        # 标签名不能由注释删除拼接生成。
+        if raw_pre:
+            visible.append("")
+            in_pre = not closes_pre(line)
+            continue
+        if raw_opening is not None and not invalid_backtick_fence:
+            fence = (raw_opening[1][0], len(raw_opening[1]))
+            visible.append("")  # 保留代码块边界，避免两侧表格行被拼接。
+            continue
+        visible.append(line)
+    if fence is not None:
+        raise ValueError("规范代码围栏未闭合")
+    spec_text = "\n".join(visible)
+    heading = "规则与执行者完整性"
+    sections = re.split(
+        rf"(?m)^ {{0,3}}##[ \t]+{re.escape(heading)}(?:[ \t]+#+)?[ \t]*\r?$", spec_text)
     if len(sections) != 2:
         raise ValueError("规则表章节须存在且唯一")
-    section = sections[1].split("\n## ", 1)[0]
-    rows = [line.strip() for line in section.splitlines() if line.strip().startswith("|")]
+    section = re.split(r"(?m)^ {0,3}#{1,2}(?:[ \t]+|$)", sections[1], maxsplit=1)[0]
+    rows = []
+    table_ended = False
+    for line in section.split("\n"):
+        if re.match(r" {0,3}\|", line):
+            if table_ended:
+                raise ValueError("规范规则表与代码映射不一致：规则表行须连续，不能跨块拼接")
+            rows.append(line.strip())
+        elif rows:
+            table_ended = True
     if rows[:2] != ["| 规则 | 代码执行者 |", "| --- | --- |"]:
         raise ValueError("规则表表头无效")
     documented = {}

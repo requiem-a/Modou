@@ -61,6 +61,23 @@ class EventTaskReferenceTests(unittest.TestCase):
         validate_event_task_reference(self.event, index)
         self.assertEqual((self.event, index), before)
 
+    def test_retry_uses_current_task_index_snapshot_without_caching(self):
+        index = {"T-0001": self.task}
+        for replacement in (self.task, None, dict(self.task, id="T-0002"),
+                            dict(self.task, acceptance=[]), self.task):
+            if replacement is None:
+                index.pop("T-0001", None)
+            else:
+                index["T-0001"] = replacement
+            before = copy.deepcopy((self.event, index))
+            with self.subTest(replacement=replacement):
+                if replacement is self.task:
+                    self.assertIsNone(validate_event_task_reference(self.event, index))
+                else:
+                    with self.assertRaises(ValueError):
+                        validate_event_task_reference(self.event, index)
+                self.assertEqual((self.event, index), before)
+
     def test_valid_delivery_chain_does_not_prove_current_task_reference(self):
         events = []
         head = BLACKBOARD_GENESIS_HASH

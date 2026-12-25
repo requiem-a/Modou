@@ -1,4 +1,5 @@
 import copy
+from decimal import Context, Inexact, Overflow, localcontext
 import hashlib
 import json
 import math
@@ -404,3 +405,334 @@ class BlackboardEventTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "head"):
             validate_blackboard_hash_chain(rewritten, trusted_head)
         self.assertEqual(rewritten, before)
+
+    def test_canonical_hash_rejects_non_string_nested_object_keys(self):
+        for key in (1, -2, 0.5, True, None):
+            for shape in ("object", "list", "tuple"):
+                extra = {key: "已交付"}
+                if shape != "object":
+                    extra = [extra] if shape == "list" else (extra,)
+                event = dict(self.event, prev_hash=BLACKBOARD_GENESIS_HASH, extra=extra)
+                before = copy.deepcopy(event)
+                with self.subTest(key=repr(key), shape=shape):
+                    with self.assertRaisesRegex(ValueError, "canonical JSON"):
+                        canonical_blackboard_event_hash(event)
+                    self.assertEqual(event, before)
+
+    def test_saved_head_cannot_authenticate_coerced_nested_object_keys(self):
+        for key, label in ((1, "1"), (-2, "-2"), (0.5, "0.5"),
+                           (True, "true"), (None, "null")):
+            for shape in ("object", "list", "tuple"):
+                valid_extra, invalid_extra = {label: "已交付"}, {key: "已交付"}
+                if shape != "object":
+                    valid_extra = [valid_extra] if shape == "list" else (valid_extra,)
+                    invalid_extra = [invalid_extra] if shape == "list" else (invalid_extra,)
+                event = dict(self.event, prev_hash=BLACKBOARD_GENESIS_HASH, extra=valid_extra)
+                altered = dict(event, extra=invalid_extra)
+                before = copy.deepcopy(altered)
+                with self.subTest(key=repr(key), shape=shape):
+                    encoded = json.dumps(event, sort_keys=True, separators=(",", ":"),
+                                         ensure_ascii=False).encode("utf-8")
+                    head = hashlib.sha256(encoded).hexdigest()
+                    self.assertEqual(canonical_blackboard_event_hash(event), head)
+                    self.assertIsNone(validate_blackboard_hash_chain([event], head))
+                    with self.assertRaisesRegex(ValueError, "canonical JSON"):
+                        validate_blackboard_hash_chain([altered], head)
+                    self.assertEqual(altered, before)
+
+    def test_iso_datetime_separator_is_not_arbitrary_unicode(self):
+        for separator in ("T", " "):
+            with self.subTest(separator=repr(separator)):
+                self.assertIsNone(validate_blackboard_event(dict(
+                    self.event, ts=f"2026-12-16{separator}00:00:00Z")))
+        for separator in ("X", "_", "\t", "\n", "🐍", "\u2028"):
+            with self.subTest(separator=repr(separator)):
+                with self.assertRaisesRegex(ValueError, "ISO 时间"):
+                    validate_blackboard_event(dict(
+                        self.event, ts=f"2026-12-16{separator}00:00:00Z"))
+
+    def test_basic_iso_datetime_separator_is_not_arbitrary_unicode(self):
+        for separator in ("T", " "):
+            with self.subTest(separator=repr(separator)):
+                self.assertIsNone(validate_blackboard_event(dict(
+                    self.event, ts=f"20261216{separator}000000Z")))
+        for separator in ("X", "_", "🐍", "١", "²", "３"):
+            with self.subTest(separator=repr(separator)):
+                with self.assertRaisesRegex(ValueError, "ISO 时间"):
+                    validate_blackboard_event(dict(
+                        self.event, ts=f"20261216{separator}000000Z"))
+
+    def test_basic_iso_ascii_digit_separator_rejected_at_all_event_entries(self):
+        for separator in "T 0123456789":
+            for time in ("000000Z", "00:00:00+00:00"):
+                event = dict(self.event, ts=f"20261216{separator}{time}",
+                             prev_hash=BLACKBOARD_GENESIS_HASH)
+                # 直接计算摘要，保证链入口不能用正确摘要绕过时间格式校验。
+                encoded = json.dumps(event, sort_keys=True, separators=(",", ":"),
+                                     ensure_ascii=False).encode("utf-8")
+                event["hash"] = hashlib.sha256(encoded).hexdigest()
+                before = copy.deepcopy(event)
+                for validator, value in ((validate_blackboard_event, event),
+                                         (validate_blackboard_events, [event]),
+                                         (validate_blackboard_hash_chain, [event])):
+                    with self.subTest(separator=separator, time=time,
+                                      validator=validator.__name__):
+                        if separator in ("T", " "):
+                            self.assertIsNone(validator(value))
+                        else:
+                            with self.assertRaisesRegex(ValueError, "ISO 时间"):
+                                validator(value)
+                        self.assertEqual(event, before)
+
+    def test_iso_week_datetime_rejects_nonstandard_separator_at_all_entries(self):
+        for date in ("2026-W51-3", "2026W513"):
+            for separator in ("T", " ", "X", "0", "🐍"):
+                event = dict(self.event, ts=f"{date}{separator}00:00:00Z",
+                             prev_hash=BLACKBOARD_GENESIS_HASH)
+                encoded = json.dumps(event, sort_keys=True, separators=(",", ":"),
+                                     ensure_ascii=False).encode("utf-8")
+                event["hash"] = hashlib.sha256(encoded).hexdigest()
+                before = copy.deepcopy(event)
+                for validator, value in ((validate_blackboard_event, event),
+                                         (validate_blackboard_events, [event]),
+                                         (validate_blackboard_hash_chain, [event])):
+                    with self.subTest(date=date, separator=separator,
+                                      validator=validator.__name__):
+                        if separator in ("T", " "):
+                            self.assertIsNone(validator(value))
+                        else:
+                            with self.assertRaisesRegex(ValueError, "ISO 时间"):
+                                validator(value)
+                        self.assertEqual(event, before)
+
+    def test_iso_week_datetime_without_day_rejects_nonstandard_separator(self):
+        for date in ("2026-W51", "2026W51"):
+            for time in ("00:00:00Z", "000000+00:00"):
+                for separator in ("T", " ", "X", "0", "🐍"):
+                    event = dict(self.event, ts=f"{date}{separator}{time}",
+                                 prev_hash=BLACKBOARD_GENESIS_HASH)
+                    encoded = json.dumps(event, sort_keys=True, separators=(",", ":"),
+                                         ensure_ascii=False).encode("utf-8")
+                    event["hash"] = hashlib.sha256(encoded).hexdigest()
+                    before = copy.deepcopy(event)
+                    for validator, value in ((validate_blackboard_event, event),
+                                             (validate_blackboard_events, [event]),
+                                             (validate_blackboard_hash_chain, [event])):
+                        with self.subTest(date=date, time=time, separator=separator,
+                                          validator=validator.__name__):
+                            if separator in ("T", " "):
+                                self.assertIsNone(validator(value))
+                            else:
+                                with self.assertRaisesRegex(ValueError, "ISO 时间"):
+                                    validator(value)
+                            self.assertEqual(event, before)
+
+    def test_timestamp_outer_whitespace_is_rejected_at_all_entries(self):
+        for ts in ("2026-12-16T00:00:00Z", " 2026-12-16T00:00:00Z",
+                   "2026-12-16T00:00:00Z ", "\t2026-12-16T00:00:00Z\n"):
+            event = dict(self.event, ts=ts, prev_hash=BLACKBOARD_GENESIS_HASH)
+            encoded = json.dumps(event, sort_keys=True, separators=(",", ":"),
+                                 ensure_ascii=False).encode("utf-8")
+            event["hash"] = hashlib.sha256(encoded).hexdigest()
+            before = copy.deepcopy(event)
+            for validator, value in ((validate_blackboard_event, event),
+                                     (validate_blackboard_events, [event]),
+                                     (validate_blackboard_hash_chain, [event])):
+                with self.subTest(ts=repr(ts), validator=validator.__name__):
+                    if ts == "2026-12-16T00:00:00Z":
+                        self.assertIsNone(validator(value))
+                    else:
+                        with self.assertRaisesRegex(ValueError, "ISO 时间"):
+                            validator(value)
+                    self.assertEqual(event, before)
+
+    def test_timestamp_nul_is_rejected_at_all_entries(self):
+        for offset in ("Z", "+00:00", "+05:30", "-05:30"):
+            for tail in ("", "\x00", "\x00junk", "\x00+01:00"):
+                event = dict(self.event, ts=f"2026-12-16T00:00:00{offset}{tail}",
+                             prev_hash=BLACKBOARD_GENESIS_HASH)
+                encoded = json.dumps(event, sort_keys=True, separators=(",", ":"),
+                                     ensure_ascii=False).encode("utf-8")
+                event["hash"] = hashlib.sha256(encoded).hexdigest()
+                before = copy.deepcopy(event)
+                for validator, value in ((validate_blackboard_event, event),
+                                         (validate_blackboard_events, [event]),
+                                         (validate_blackboard_hash_chain, [event])):
+                    with self.subTest(offset=offset, tail=repr(tail),
+                                      validator=validator.__name__):
+                        if tail:
+                            with self.assertRaisesRegex(ValueError, "ISO 时间"):
+                                validator(value)
+                        else:
+                            self.assertIsNone(validator(value))
+                        self.assertEqual(event, before)
+
+    def test_timezone_offset_minute_and_second_ranges_are_checked_at_all_entries(self):
+        valid = ("+00:00", "-05:30", "+0530", "+05:30:59", "+053059")
+        invalid = ("+00:60", "-00:60", "+00:00:60", "+0060", "-000060",
+                   "+00:61", "+00:00:61")
+        for offset in valid + invalid:
+            event = dict(self.event, ts="2026-12-16T00:00:00" + offset,
+                         prev_hash=BLACKBOARD_GENESIS_HASH)
+            encoded = json.dumps(event, sort_keys=True, separators=(",", ":"),
+                                 ensure_ascii=False).encode("utf-8")
+            event["hash"] = hashlib.sha256(encoded).hexdigest()
+            before = copy.deepcopy(event)
+            for validator, argument in ((validate_blackboard_event, event),
+                                        (validate_blackboard_events, [event]),
+                                        (validate_blackboard_hash_chain, [event])):
+                with self.subTest(offset=offset, validator=validator.__name__):
+                    if offset in valid:
+                        self.assertIsNone(validator(argument))
+                    else:
+                        with self.assertRaisesRegex(ValueError, "时区偏移"):
+                            validator(argument)
+                    self.assertEqual(event, before)
+
+    def test_fractional_timezone_seconds_obey_the_same_range(self):
+        valid = ("+00:00:00.5", "+00:00:59.9999999", "+000059,5")
+        invalid = ("+00:00:60.1", "+000060,1")
+        for offset in valid + invalid:
+            event = dict(self.event, ts="2026-12-16T00:00:00" + offset,
+                         prev_hash=BLACKBOARD_GENESIS_HASH)
+            event["hash"] = hashlib.sha256(json.dumps(
+                event, sort_keys=True, separators=(",", ":"),
+                ensure_ascii=False).encode("utf-8")).hexdigest()
+            before = copy.deepcopy(event)
+            for validator, argument in ((validate_blackboard_event, event),
+                                        (validate_blackboard_events, [event]),
+                                        (validate_blackboard_hash_chain, [event])):
+                with self.subTest(offset=offset, validator=validator.__name__):
+                    if offset in valid:
+                        self.assertIsNone(validator(argument))
+                    else:
+                        with self.assertRaises(ValueError):
+                            validator(argument)
+                    self.assertEqual(event, before)
+
+    def test_fractional_offset_requires_seconds_component(self):
+        for offset in ("+00:59.0000009", "+0059,0000009", "-0530.5",
+                       "+05.5", "-05,0000009", "+00.0000009"):
+            event = dict(self.event, ts="2026-12-16T00:00:00" + offset,
+                         prev_hash=BLACKBOARD_GENESIS_HASH)
+            event["hash"] = hashlib.sha256(json.dumps(
+                event, sort_keys=True, separators=(",", ":"),
+                ensure_ascii=False).encode("utf-8")).hexdigest()
+            before = copy.deepcopy(event)
+            for validator, argument in ((validate_blackboard_event, event),
+                                        (validate_blackboard_events, [event]),
+                                        (validate_blackboard_hash_chain, [event])):
+                with self.subTest(offset=offset, validator=validator.__name__):
+                    with self.assertRaisesRegex(ValueError, "时区偏移小数" ):
+                        validator(argument)
+                    self.assertEqual(event, before)
+
+    def test_event_order_preserves_submicrosecond_timestamp_precision(self):
+        cases = (
+            ("2026-12-16T00:00:00.0000001Z", "2026-12-16T00:00:00.0000009Z", True),
+            ("2026-12-16T00:00:00.0000009Z", "2026-12-16T00:00:00.0000001Z", False),
+            ("2026-12-16T00:00:00.0000009Z", "2026-12-16T01:00:00.0000009+01:00", True),
+            ("2026-12-16T00:00:00.0000009Z",
+             "2026-12-16T00:00:00.0000001-00:00:00.0000009", True),
+            ("2026-12-16T00:00:00.0000009Z",
+             "2026-12-16T00:00:00.0000001+00:00:00.0000009", False),
+            # 本地年份合法；UTC 越出 datetime 年界时仍须保留精度和等时语义。
+            ("0001-01-01T00:00:00.0000001+01:00",
+             "0001-01-01T00:00:00.0000009+01:00", True),
+            ("0001-01-01T00:00:00.0000009+01:00",
+             "0001-01-01T00:00:00.0000001+01:00", False),
+            ("0001-01-01T00:00:00.0000009+01:00",
+             "0001-01-01T01:00:00.0000009+02:00", True),
+            ("9999-12-31T23:59:59.9999991-01:00",
+             "9999-12-31T23:59:59.9999999-01:00", True),
+            ("9999-12-31T23:59:59.9999999-01:00",
+             "9999-12-31T23:59:59.9999991-01:00", False),
+            ("9999-12-31T23:59:59.9999999-01:00",
+             "9999-12-31T22:59:59.9999999-02:00", True),
+        )
+        # 既有省略秒路径也须保留完整小数；81 位小数的末位差异不能被舍入。
+        cases += tuple(
+            (f"2026-12-16T{clock}{mark}{padding}{first}Z",
+             f"2026-12-16T{clock}{mark}{padding}{second}Z", allowed)
+            for clock in ("12", "1230", "12:30") for mark in (".", ",")
+            for padding in ("000000", "1234567890" * 8)
+            for first, second, allowed in (("1", "9", True), ("9", "1", False)))
+        for first_time, second_time, allowed in cases:
+            first = dict(self.event, ts=first_time, prev_hash=BLACKBOARD_GENESIS_HASH)
+            first["hash"] = canonical_blackboard_event_hash(first)
+            second = dict(self.event, ts=second_time, prev_hash=first["hash"])
+            second["hash"] = canonical_blackboard_event_hash(second)
+            events = [first, second]
+            before = copy.deepcopy(events)
+            for validator in (validate_blackboard_events, validate_blackboard_hash_chain):
+                with self.subTest(first=first_time, second=second_time,
+                                  validator=validator.__name__):
+                    if allowed:
+                        self.assertIsNone(validator(events))
+                    else:
+                        with self.assertRaisesRegex(ValueError, "单调不减"):
+                            validator(events)
+                    self.assertEqual(events, before)
+
+    def test_shortened_long_fraction_order_with_restricted_decimal_context(self):
+        padding = "1234567890" * 8
+        with localcontext(Context(prec=2, Emax=2, Emin=-2)) as caller:
+            caller.traps[Inexact] = True
+            caller.traps[Overflow] = True
+            for digits, allowed in (("19", True), ("91", False)):
+                events = []
+                previous = BLACKBOARD_GENESIS_HASH
+                for digit in digits:
+                    event = dict(self.event, prev_hash=previous,
+                                 ts=f"2026-12-16T12:30,{padding}{digit}-00:00:00.0000009")
+                    event["hash"] = canonical_blackboard_event_hash(event)
+                    previous = event["hash"]
+                    events.append(event)
+                before = copy.deepcopy(events)
+                for validator in (validate_blackboard_events, validate_blackboard_hash_chain):
+                    with self.subTest(digits=digits, validator=validator.__name__):
+                        if allowed:
+                            self.assertIsNone(validator(events))
+                        else:
+                            with self.assertRaisesRegex(ValueError, "单调不减"):
+                                validator(events)
+                        self.assertEqual(events, before)
+
+    def test_timestamp_validation_is_independent_of_caller_decimal_context(self):
+        timestamps = ("2026-12-16T00:00:00.123456789Z",
+                     "2026-12-16T00:00:00.123456790Z")
+        events = []
+        previous = BLACKBOARD_GENESIS_HASH
+        for ts in timestamps:
+            event = dict(self.event, ts=ts, prev_hash=previous)
+            event["hash"] = canonical_blackboard_event_hash(event)
+            previous = event["hash"]
+            events.append(event)
+        before = copy.deepcopy(events)
+        contexts = (Context(prec=2, Emax=2, Emin=-2),
+                    Context(prec=6, Emax=6, Emin=-6))
+        contexts[0].flags[Inexact] = True
+        contexts[1].traps[Inexact] = True
+        contexts[1].traps[Overflow] = True
+
+        def snapshot(context):
+            settings = ("prec", "rounding", "Emin", "Emax", "capitals", "clamp")
+            return (tuple(getattr(context, name) for name in settings),
+                    context.flags.copy(), context.traps.copy())
+
+        for context in contexts:
+            with self.subTest(prec=context.prec, Emax=context.Emax):
+                with localcontext(context) as caller:
+                    original = snapshot(caller)
+                    for validator, argument in ((validate_blackboard_event, events[0]),
+                                                 (validate_blackboard_events, events),
+                                                 (validate_blackboard_hash_chain, events)):
+                        with self.subTest(validator=validator.__name__):
+                            self.assertIsNone(validator(argument))
+                            self.assertEqual(snapshot(caller), original)
+                    for validator in (validate_blackboard_events, validate_blackboard_hash_chain):
+                        with self.subTest(validator=validator.__name__, reversed=True):
+                            with self.assertRaisesRegex(ValueError, "单调不减"):
+                                validator(events[::-1])
+                            self.assertEqual(snapshot(caller), original)
+                self.assertEqual(events, before)

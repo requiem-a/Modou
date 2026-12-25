@@ -31,7 +31,10 @@ class InitTests(unittest.TestCase):
             json.loads((self.root / ".agent/sessions.json").read_text()),
             {"sessions": {}},
         )
+        self.assertEqual(json.loads((self.root / ".agent/domains.json").read_text()),
+                         {"domains": []})
         self.assertEqual((self.root / ".agent/blackboard.jsonl").read_bytes(), b"")
+        self.assertEqual((self.root / ".agent/blackboard.head").read_text(), "0" * 64 + "\n")
         self.assertEqual(json.loads((self.root / ".agent/control.json").read_text()),
                          {"stopped": False, "reason": None})
         self.assertTrue((self.root / ".agent/spec.md").read_text(encoding="utf-8"))
@@ -42,6 +45,7 @@ class InitTests(unittest.TestCase):
         self.assertEqual(self.run_cli("init").returncode, 0)
         (self.root / ".agent/blackboard.jsonl").write_text('{"existing": true}\n')
         (self.root / ".agent/spec.md").write_text("Custom specification\n")
+        (self.root / ".agent/domains.json").write_text('{"domains":["数据"]}')
         before = {p.relative_to(self.root): p.read_bytes()
                   for p in self.root.rglob("*") if p.is_file()}
         result = self.run_cli("init")
@@ -63,8 +67,8 @@ class InitTests(unittest.TestCase):
     def test_path_conflicts_are_rejected_before_writes(self):
         for name in (".agent", ".agent/tasks", ".agent/reports",
                      ".agent/spec.md", ".agent/sessions.json",
-                     ".agent/blackboard.jsonl", ".agent/control.json",
-                     ".agent/.agentspec.lock",
+                     ".agent/blackboard.jsonl", ".agent/blackboard.head", ".agent/control.json",
+                     ".agent/.agentspec.lock", ".agent/domains.json",
                      "AGENTS.md", "CLAUDE.md"):
             with self.subTest(path=name), tempfile.TemporaryDirectory(dir=self.root) as tmp:
                 project = Path(tmp)

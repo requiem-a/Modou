@@ -134,6 +134,34 @@ class TaskClaimTests(unittest.TestCase):
                         validate_task_claim(task, tasks)
                 self.assertEqual((task, tasks), before)
 
+    def test_retry_uses_current_parent_snapshot_at_both_levels(self):
+        tasks = (dict(self.task),
+                 dict(self.task, level=1, owner="一级-开发", parent="G-0001"))
+        for task in tasks:
+            parent_id = task["parent"]
+            valid_parent = dict(id=parent_id, level=task["level"] - 1)
+            if task["level"] == 1:
+                valid_parent["owner"] = "主会话"
+            parent = {}
+            index = {"T-0001": {"id": "T-0001", "status": "done"}}
+            for changes in ({}, None, {}, {"id": "T-9999"}, {}, {"level": 3}, {}):
+                # 重试复用同一索引和父记录，恢复后也须重新校验。
+                parent.clear()
+                parent.update(valid_parent)
+                if changes is None:
+                    index.pop(parent_id)
+                else:
+                    parent.update(changes)
+                    index[parent_id] = parent
+                before = copy.deepcopy((task, index))
+                with self.subTest(level=task["level"], changes=changes):
+                    if changes == {}:
+                        self.assertIsNone(validate_task_claim(task, index))
+                    else:
+                        with self.assertRaises(ValueError):
+                            validate_task_claim(task, index)
+                    self.assertEqual((task, index), before)
+
     def test_self_dependency_rejected_even_with_stale_done_snapshot(self):
         task = dict(self.task, deps=[self.task["id"]])
         tasks = {task["id"]: {"id": task["id"], "status": "done"}}
@@ -193,3 +221,24 @@ class TaskClaimTests(unittest.TestCase):
                     validate_task_claim(dict(task, owner=other_owner), index,
                                         registered_domains=domains)
         self.assertEqual((domains, parent, worker, index), before)
+
+    def test_retry_uses_current_custom_domain_registry(self):
+        domains = set()
+        task = dict(self.task, domain="数据", owner="二级-数据-01")
+        for registered in (False, True, False, True):
+            # 同一登记表就地更新，重试须跟随登记、撤销和恢复。
+            domains.clear()
+            if registered:
+                domains.add("数据")
+            before = copy.deepcopy((task, self.task, self.tasks, domains))
+            with self.subTest(registered=registered):
+                if registered:
+                    self.assertIsNone(validate_task_claim(
+                        task, self.tasks, registered_domains=domains))
+                else:
+                    with self.assertRaisesRegex(ValueError, "尚未登记"):
+                        validate_task_claim(task, self.tasks, registered_domains=domains)
+                # 自定义领域撤销后，内置领域仍然可以领取任务。
+                self.assertIsNone(validate_task_claim(
+                    self.task, self.tasks, registered_domains=domains))
+                self.assertEqual((task, self.task, self.tasks, domains), before)
