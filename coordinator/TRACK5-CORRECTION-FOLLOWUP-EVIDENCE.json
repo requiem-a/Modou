@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-24",
+  "recorded_at_utc": "2026-12-24T17:00:18.781470+00:00",
+  "start_head": "77a0fdd24b3e50e2ddb9af2a7b4cd9d1330562ee",
+  "scope": "One static follow-up of track5 existing G-goal interoperability correction after queue rotation; no unchanged failure or stage acceptance rerun.",
+  "step0": {
+    "status_commit_references": [
+      "0755bfb",
+      "160c0aa",
+      "209004f",
+      "241fb6a",
+      "2d7b32b",
+      "3100fdf",
+      "336141f",
+      "33cc9f9",
+      "39dcb4b",
+      "408eb66",
+      "490d1b7",
+      "604f732",
+      "6990710",
+      "6d6e00a",
+      "7297c03",
+      "72bca1b",
+      "74f01e6",
+      "7510a82",
+      "7f2dbc4",
+      "8faa7e1",
+      "90fa3e2",
+      "9142136",
+      "9f11197",
+      "a1e8200",
+      "ac6d129",
+      "ae133b1",
+      "af93634",
+      "c46cafd",
+      "ca054c3",
+      "cf4663f",
+      "dd06ab4",
+      "f155c6f",
+      "f3b2ca8",
+      "f5a04ca",
+      "f6bc3c7",
+      "f737456",
+      "f804fa8",
+      "ff43fcf"
+    ],
+    "reference_count": 38,
+    "all_in_head": true,
+    "initial_index_empty": true,
+    "accepted_stage_awaiting_commit": false
+  },
+  "required_reading": [
+    "coordinator/STATUS.md",
+    "coordinator/ROUNDS.md final four records",
+    "DECISIONS.md rulings 9-12",
+    "PLAN.md stage definitions",
+    "all thirteen projects/*/PROGRESS.md top sections",
+    "supervisor.py:90-129 TRACK_OVERRIDES and frozen roster"
+  ],
+  "queue_source_comparisons": {
+    "track5": {
+      "baseline": "coordinator/TRACK10-QUEUE-ROTATION-EVIDENCE.json queue_source_comparisons.track5.source_sha256",
+      "file_count": 15,
+      "changed_paths": [],
+      "source_sha256": {
+        "projects/track5-integration/package/__init__.py": "eb06b190e5699071e778d954033b074468a10e37cf9127c72067728939eafe36",
+        "projects/track5-integration/package/__main__.py": "8c4d5127f3a4992f8b196f4d56b71fae7ae93063a211ae9dd4a4a74128c51dbe",
+        "projects/track5-integration/package/agentspec.py": "1925761977554dae8bc8bfe377df3c091d08e3c90275dca5df2b1e17f8fb4b61",
+        "projects/track5-integration/package/build_real.py": "b3815e589eff67aba47ad12f4bd5bf54d16155711790366dca8bcab5b5d532e5",
+        "projects/track5-integration/tests/test_component_loader.py": "413b76608bcbece1e7c7dc89ddc8ca6a8b9bba94037cff7e940a152c9b44c33e",
+        "projects/track5-integration/tests/test_component_transaction.py": "d34ba737268c7bfdf6ecee1be854892fe0038c374e16047adc7a443801aba3b9",
+        "projects/track5-integration/tests/test_distribution_copy.py": "5847ee6a58c3d6097f2be9cd344daf85f8352975878ac83926645fa32a5b4753",
+        "projects/track5-integration/tests/test_dynamic_entrypoint.py": "11eb241926833f17ae8339bd53842dd1da509ecf90fdd6be606044f6e3df2670",
+        "projects/track5-integration/tests/test_executable_entry.py": "f7f02e2986d4c19a60eb4d9e0960b83ffa124da3482de6d5a4f3fbd495590592",
+        "projects/track5-integration/tests/test_package_entry.py": "079305b733360c03b2f9afb9df231767c21a64734e29a6c8afcc526dee75ddf0",
+        "projects/track5-integration/tests/test_real_distribution.py": "55319d84d47dab51ef9fb6b789844203c478512e224ebf7b0ef4fc62fcd12e15",
+        "projects/track5-integration/tests/test_workflow_integration.py": "dc6de06b2d0f144d3fe0a1842efcf26d8c4527ece30ba71d2cc5b251fb6344f2",
+        "projects/track2-cli-enforce/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "projects/track4-blackboard-gate/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "projects/track4-blackboard-gate/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+      }
+    },
+    "track6": {
+      "baseline": "coordinator/TRACK10-QUEUE-ROTATION-EVIDENCE.json queue_source_comparisons.track6.source_sha256",
+      "file_count": 10,
+      "changed_paths": [],
+      "source_sha256": {
+        "projects/track6-demo/demo/probe_s2_hierarchy.py": "316a6c7b7eccd160fbbf5ce5d06d6a33ef702bcf0f869a8d1be49a6b1226eac6",
+        "projects/track6-demo/tests/test_s2_probe_authorization.py": "87ef95fc92d7547629727faa575faea737bdb626a9042c9a1c02b41d3303ccfa",
+        "projects/track6-demo/PROGRESS.md": "e90380a4663af802ba9267497c10abaa1b7dd091acf004e30b4e38df7c2243f9",
+        "projects/track6-demo/DEMO.md": "5ed6f2cf564462b84f14b3253e73b9031dac0e9bd22030f35370c79de40d4ab9",
+        "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/__init__.py": "06174c352587b13669f16fbe7fac133158511f71d7fd3972526acab16e08d8a4",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+        "projects/track6-demo/tests/test_demo_docs.py": "9974d9369c7e2948a1df0e6b379cd345e9c2e3c31049c9840ee26c6f19b27110",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/agentspec_core.py": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252"
+      }
+    },
+    "track10": {
+      "baseline": "coordinator/TRACK10-QUEUE-ROTATION-EVIDENCE.json queue_source_comparisons.track10.source_sha256",
+      "file_count": 7,
+      "changed_paths": [],
+      "source_sha256": {
+        "projects/track10-bootstrap/bootstrap.py": "c6e2cf82651ebabd56ff343b350daf43b1c11e34ecf78279e6bec20bef81bf9c",
+        "projects/track10-bootstrap/tests/test_bootstrap.py": "ca2a6c1be655e22023328d65ff756452688325969d9b6ebecb9576f45f247efa",
+        "projects/track10-bootstrap/BOOTSTRAP.md": "55270f8104c99a33790f23d652f8ce90a792d730a6c8cfadc46f908dd0206cb1",
+        "projects/track10-bootstrap/DELIVERY.md": "4ea093d3240d964141175f2244bdbfcdbdda251053ddb853bbf4dfa3e4805cff",
+        "projects/track10-bootstrap/SPEC.md": "b786eb98f24ab42bcd8c89a55bab44a2035bfb814a2bcc6a2ad020936a19270d",
+        "projects/track10-bootstrap/CONTRACT.md": "2a6c2757fd19f9f3c69b5cf3208a5ee6ca687a5d3dfdea799a1145f3ab39f693",
+        "projects/track10-bootstrap/DECISIONS.md": "715ad9e82d831f61e0cce9306edcc44fb0efea45582d5eaafdb03279748e38d2"
+      }
+    },
+    "track12_monitor_only": {
+      "baseline": "coordinator/TRACK10-QUEUE-ROTATION-EVIDENCE.json queue_source_comparisons.track12_monitor_only.source_sha256",
+      "file_count": 10,
+      "changed_paths": [],
+      "source_sha256": {
+        "projects/track12-e2e-tests/AUTOMATION.md": "2309f3318ec66952211f0558964e1a1cbb230f656fdf78081252cf1cd842c832",
+        "projects/track12-e2e-tests/CLEANUP-DELIVERY.md": "4ed309b5e6d1156902e1016ec8173eef9cece5928eec5f34ede3685c938cbd6f",
+        "projects/track12-e2e-tests/PROGRESS.md": "231b1056a6c06540d02573c83bb5eb6512c38a9690d0c778cb6e5af1c4f0f009",
+        "projects/track12-e2e-tests/cleanup-delivery.json": "fc29bf290f9fa9e5984767df0e8a64520b7b844f4684c17f56e38f4ec11f6777",
+        "projects/track12-e2e-tests/cleanup_evidence.py": "102b89e157ede211e37500f540db7a0c72b397cc36ebedcaef0d363d0ad9d2ea",
+        "projects/track12-e2e-tests/tests/test_cleanup_evidence.py": "3978e937ab7b783df06f1225ea34ff133118dab7d6b95e13cb6814732c874458",
+        "projects/track12-e2e-tests/track3-cleanup-manifest.json": "5740a2f064951786030f3f7a07d67730dd307ba681b63f0f325021bc3df86a61",
+        "projects/track3-adapters/tests/test_progress.py": "58e78c12687808855d148a64aa44fd38f4309943a493ed732ea18d4c291dfd28",
+        "projects/track3-adapters/tests/test_readme.py": "dee82adecb65aa3d5f3da81794ede311785915f4a480427d46887a89a24e79c0",
+        "projects/track3-adapters/tests/test_templates.py": "70367c1ddc0951219e9f117086b8b237c09833b7ab163a8819721717165a7447"
+      }
+    }
+  },
+  "accepted_tracks_tracked_diffs": {
+    "track7-control-plane": [
+      "projects/track7-control-plane/PROGRESS.md"
+    ],
+    "track13-release": [
+      "projects/track13-release/PROGRESS.md"
+    ],
+    "track9-package": [],
+    "track11-adapters-verify": []
+  },
+  "track3_target_tests_diff": [],
+  "root_instance_monitor_only": {
+    "baseline": "coordinator/TRACK10-QUEUE-ROTATION-EVIDENCE.json root_instance.sha256",
+    "file_count": 9,
+    "changed_paths": [],
+    "shared_lock_exists": false
+  },
+  "track6_project_modules_exist": false,
+  "track5_documents": {
+    "all_match_HEAD": true,
+    "source_sha256": {
+      "projects/track5-integration/PROGRESS.md": "c31b136703f65415b02536b3f242e67681f40d86e956d9ee1bf327cecf0fff34",
+      "projects/track5-integration/DELIVERY.md": "7d73aaa43bf8f862d6038d350707f8245c955e22c57a2b3fe42762e7f76a0442",
+      "projects/track5-integration/INTEGRATION-TESTS.md": "1a3e56c878c104045025f3e1ab2d258c570a0abcc828529740f00d6c1e884132",
+      "projects/track5-integration/AUTOMATION.md": "8324f550ee57a581e4a4f56108b933c520d501c837325043ed004e70e21fd848"
+    }
+  },
+  "findings": [
+    {
+      "path": "projects/track5-integration/PROGRESS.md",
+      "line": 3,
+      "text": "状态：S2-READY（2026-12-24，真实分发与最小跨模块闭环，主智能体验收通过）。"
+    },
+    {
+      "path": "projects/track5-integration/PROGRESS.md",
+      "line": 5,
+      "text": "- 主智能体验收通过（2026-12-24）：从 HEAD `241fb6a` 导出 20 份已提交上游公开源（含 track3 分发提交 `33cc9f9`），与本轨 28 份候选实现/测试/fixture 组成隔离交付；亲跑真实闭环及缺 blackboard 拒绝共 2 tests，通过，unittest 1.011s、墙钟 1.055225s。22 文件分发清单与 20 份上游源摘要核对通过；成功任务 done、失败任务留在 review 并保留 exit=5 evidence，缺依赖 init 返回 1 且不创建 .agent；复制项目真实 check/report 均返回 0，报告 stdout 与新增落盘 JSON 逐字节一致。48 项源快照与上轮主验收前唯一一次全量 140 tests（12.631s，墙钟 12.706898s）完全一致，本轮未重复全量。证据见 coordinator/TRACK5-S2-EVIDENCE.json；保持 S2-READY，范围限真实分发与最小本地闭环，S3 真实产物自举及父级逐层验收仍待验证。"
+    },
+    {
+      "path": "projects/track5-integration/PROGRESS.md",
+      "line": 15,
+      "text": "- 下一步：主体完成，停止扩展，等待主会话验收；下方历史阶段不作为当前状态。"
+    },
+    {
+      "path": "projects/track5-integration/DELIVERY.md",
+      "line": 3,
+      "text": "状态：S2-READY（2026-12-24）；本轮验收范围是四轨真实源码的本地分发与最小跨模块闭环。"
+    },
+    {
+      "path": "projects/track5-integration/DELIVERY.md",
+      "line": 5,
+      "text": "- 分发入口：`python3 package/build_real.py <已存在的新项目目录>`；构建器只读 track1/2/3/4 源码，在目标内生成独立 `modou/` 包和 `BUILD-MANIFEST.json`。gate 导入时临时绑定同包 blackboard，复制包不依赖兄弟轨 `sys.path`。"
+    },
+    {
+      "path": "projects/track5-integration/DELIVERY.md",
+      "line": 11,
+      "text": "- 全量验证：`python3 -m unittest discover -s tests`，140 项通过，exit=0，15.806 秒（进程总耗时 15.920 秒）；原始输出与摘要见 `real-s2-acceptance-20261224/full-suite.log`、`full-suite.json`。"
+    },
+    {
+      "path": "projects/track5-integration/INTEGRATION-TESTS.md",
+      "line": 3,
+      "text": "状态：S2-READY（2026-12-24）；当前验收范围为 track1/2/3/4 真实源码分发与本地最小闭环。"
+    },
+    {
+      "path": "projects/track5-integration/INTEGRATION-TESTS.md",
+      "line": 5,
+      "text": "- 复现真实正反例：`python3 -m unittest discover -s tests -p test_real_distribution.py -v`；保留证据时增加 `MODOU_REAL_OUTPUT=<尚不存在的本轨目录>`，缺依赖副本写入同名加 `-missing-blackboard` 的目录。"
+    },
+    {
+      "path": "projects/track5-integration/INTEGRATION-TESTS.md",
+      "line": 9,
+      "text": "- 全量：`python3 -m unittest discover -s tests`，140 项通过，exit=0，15.806 秒；进程总耗时 15.920 秒。原始日志与摘要位于 `real-s2-acceptance-20261224/full-suite.log`、`full-suite.json`。"
+    },
+    {
+      "path": "projects/track5-integration/AUTOMATION.md",
+      "line": 84,
+      "text": "## 【主智能体指令 2026-12-24】G 主目标事件的真实集成兼容性纠偏"
+    },
+    {
+      "path": "projects/track5-integration/AUTOMATION.md",
+      "line": 88,
+      "text": "1. 由本轨在自己的集成/分发适配层解决既有 `G-####` 主目标事件与 `T-####` 任务事件的互操作，让复制后的真实 CLI 和同包 blackboard/gate 对合法主目标事件一致接受，保留上游来源可追溯。不得修改任何兄弟轨、CONTRACT.md、track6 的现场或既有交接快照；不得把 G 改写为 T/null、丢弃事件、关闭校验或绕过哈希链/head、时序、decision/supersede 的既有约束。track4 保持冻结，不向它派活。"
+    },
+    {
+      "path": "projects/track5-integration/AUTOMATION.md",
+      "line": 89,
+      "text": "2. 只复用/调整当前两项真实分发测试与本轮同包命令，覆盖真实 CLI 领取 G 主目标后同一黑板可读、真实 check/report 通过，非法任务 ID 仍拒绝，并保留原失败 evidence/缺 blackboard 拒绝证据；不增加测试数量，不扩展边界矩阵或旧 fixture。分发到新目录后复现并记录真实模块路径、命令、退出码、源码/产物摘要；未通过时记录第一项真实诊断并停止，不重复无变化的失败命令。"
+    },
+    {
+      "path": "projects/track5-integration/AUTOMATION.md",
+      "line": 90,
+      "text": "3. PROGRESS.md 顶部、DELIVERY.md、INTEGRATION-TESTS.md 将当前补验状态统一为 S2-BLOCKED（G 主目标互操作），保留既有 `ca054c3` 最小闭环通过记录及范围；修复并有真实证据后再交主会话验收。先做上述定向验证，仅在准备重新标 READY 时完整运行一次本轨剩余套件并记录测试数与耗时。交付只包含本轨可重建的兼容入口及清单；主会话验收后再交接 track6，不以修改其工作树代替本轨交付。"
+    },
+    {
+      "path": "projects/track5-integration/AUTOMATION.md",
+      "line": 92,
+      "text": "禁止新增功能、重构及清单外边界/微观/静态测试；不向 track1/2/4/7/8/13 派新活，不碰 track3 等集成代码；不联网、不装依赖、不删文件、不碰密钥。主会话只验收、指令与 commit，不代改本轨实现或测试。"
+    }
+  ],
+  "historical_failure_reference": {
+    "path": "coordinator/TRACK5-GOAL-INTEROP-EVIDENCE.json",
+    "result": "Real CLI G-0001 claim and check succeeded; same-package blackboard rejected the legal goal event with invalid task id.",
+    "reexecuted_this_round": false
+  },
+  "conclusion": {
+    "track5_status": "S2-BLOCKED (G-goal interoperability reacceptance)",
+    "compatibility_delivery_changed": false,
+    "stage_record_correction_delivered": false,
+    "historical_acceptance_preserved": "ca054c3",
+    "new_stage_acceptance": false,
+    "stage_acceptance_commit": null
+  },
+  "instruction_deduplication": {
+    "path": "projects/track5-integration/AUTOMATION.md",
+    "lines": "84-92",
+    "new_instruction_appended": false,
+    "reason": "The existing instruction already covers the compatibility fix, existing two real tests/commands, current-stage correction, and no unchanged failure rerun."
+  },
+  "coordinator_unittest_count": 0,
+  "full_suite_runs": 0,
+  "old_failure_reexecuted": false,
+  "coordinator_edited_track_code_tests_progress_automation_or_contract": false,
+  "new_work_assigned_to_frozen_tracks": false,
+  "changed_files": [
+    "coordinator/STATUS.md",
+    "coordinator/TRACK5-CORRECTION-FOLLOWUP-EVIDENCE.json"
+  ],
+  "excluded_from_commit": [
+    "coordinator/ROUNDS.md (Muse owned)",
+    "all existing track modifications and untracked deliveries",
+    "root .agent runtime",
+    "logs/",
+    "state/",
+    ".codex-home/",
+    ".session-started",
+    "secrets",
+    "temporary and acceptance directories"
+  ],
+  "next_action": "Step 0, then choose a materially changed queue delivery only. If all remain unchanged, record one short monitoring update; do not rerun old failures, duplicate instructions, or accept frozen stages again.",
+  "coordination_commit": "a9b34e7"
+}

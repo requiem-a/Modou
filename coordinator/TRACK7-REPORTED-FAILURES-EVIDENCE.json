@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-24",
+  "recorded_at_utc": "2026-12-24T16:27:28.364594+00:00",
+  "start_head": "dd06ab4e3880b0147cea738ac65edcfe859c8438",
+  "scope": "One targeted verification of two newly reported track7 required-path symlink failures; frozen track, no implementation/test changes or new work assigned.",
+  "source_sha256_before": {
+    "projects/track7-control-plane/adaptive_concurrency.py": "f4c35375fa45d0ed97346538730d4b23173903df469e3270fde9fdc9c1432494",
+    "projects/track7-control-plane/error_classifier.py": "a97ca4fb50e9d73ac814b279bf045672290c652c9a2fddb12bd44d66157bed28",
+    "projects/track7-control-plane/healthcheck.py": "dc3e7d4037771f41c2dd04f873878b45e737dc340f61f10f5d9251eb7f6035f1",
+    "projects/track7-control-plane/metrics_alert.py": "b7332058c1bf18d003881359bbad268e3694c9efee278b60739d573fdfedce92",
+    "projects/track7-control-plane/tests/test_adaptive_concurrency.py": "01f500ac7d0ad115474e0f2d65e52409f033f3cfcf95b8d8b82f2c4966c760b5",
+    "projects/track7-control-plane/tests/test_control_plane_flow.py": "038557aeb4b9b4d05c33da53635662530019a066141ac73768ffd68c9188f36b",
+    "projects/track7-control-plane/tests/test_discovery.py": "1d1514f42a658162f8e63efd04891fa401e441a0f7c56c8048c8a3ce9adea61c",
+    "projects/track7-control-plane/tests/test_error_classifier.py": "8ddbdeaf77b189900408ff3c8bbce84454c0854e6d8536e8c2deb9c1743357ad",
+    "projects/track7-control-plane/tests/test_healthcheck.py": "788a9ff55fe1628b1b6dd5e396122a0ab3f1c8cf09ae8d4a402800bae039643e",
+    "projects/track7-control-plane/tests/test_metrics_alert.py": "e18d88d8f68f3c8244bed5ee106dbd9d582572cec478638d136faa08097e8858"
+  },
+  "source_matches_prior_acceptance": true,
+  "command": {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_healthcheck.py",
+      "-k",
+      "test_circular_required_path_symlink_returns_structured_error",
+      "-k",
+      "test_cli_reports_circular_required_symlink_as_json_failure",
+      "-v"
+    ],
+    "cwd": "projects/track7-control-plane",
+    "environment": {
+      "TMPDIR": "coordinator/.acceptance-track7-regression-20261224",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 1,
+    "wall_seconds": 0.091244,
+    "stdout": "",
+    "stderr": "test_circular_required_path_symlink_returns_structured_error (test_healthcheck.HealthcheckTests.test_circular_required_path_symlink_returns_structured_error) ... FAIL\ntest_cli_reports_circular_required_symlink_as_json_failure (test_healthcheck.HealthcheckTests.test_cli_reports_circular_required_symlink_as_json_failure) ... FAIL\n\n======================================================================\nFAIL: test_circular_required_path_symlink_returns_structured_error (test_healthcheck.HealthcheckTests.test_circular_required_path_symlink_returns_structured_error)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/data/home/ziro-loop/projects/track7-control-plane/tests/test_healthcheck.py\", line 956, in test_circular_required_path_symlink_returns_structured_error\n    self.assertEqual(result[\"error\"], \"invalid_required_path\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: None != 'invalid_required_path'\n\n======================================================================\nFAIL: test_cli_reports_circular_required_symlink_as_json_failure (test_healthcheck.HealthcheckTests.test_cli_reports_circular_required_symlink_as_json_failure)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/data/home/ziro-loop/projects/track7-control-plane/tests/test_healthcheck.py\", line 359, in test_cli_reports_circular_required_symlink_as_json_failure\n    self.assertEqual(payload[\"error\"], \"invalid_required_path\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: None != 'invalid_required_path'\n\n----------------------------------------------------------------------\nRan 2 tests in 0.005s\n\nFAILED (failures=2)\n"
+  },
+  "unittest_count": 2,
+  "unittest_seconds": 0.005,
+  "full_suite_runs": 0,
+  "new_stage_acceptance": false,
+  "stage_acceptance_commit": null,
+  "source_sha256_after": {
+    "projects/track7-control-plane/adaptive_concurrency.py": "f4c35375fa45d0ed97346538730d4b23173903df469e3270fde9fdc9c1432494",
+    "projects/track7-control-plane/error_classifier.py": "a97ca4fb50e9d73ac814b279bf045672290c652c9a2fddb12bd44d66157bed28",
+    "projects/track7-control-plane/healthcheck.py": "dc3e7d4037771f41c2dd04f873878b45e737dc340f61f10f5d9251eb7f6035f1",
+    "projects/track7-control-plane/metrics_alert.py": "b7332058c1bf18d003881359bbad268e3694c9efee278b60739d573fdfedce92",
+    "projects/track7-control-plane/tests/test_adaptive_concurrency.py": "01f500ac7d0ad115474e0f2d65e52409f033f3cfcf95b8d8b82f2c4966c760b5",
+    "projects/track7-control-plane/tests/test_control_plane_flow.py": "038557aeb4b9b4d05c33da53635662530019a066141ac73768ffd68c9188f36b",
+    "projects/track7-control-plane/tests/test_discovery.py": "1d1514f42a658162f8e63efd04891fa401e441a0f7c56c8048c8a3ce9adea61c",
+    "projects/track7-control-plane/tests/test_error_classifier.py": "8ddbdeaf77b189900408ff3c8bbce84454c0854e6d8536e8c2deb9c1743357ad",
+    "projects/track7-control-plane/tests/test_healthcheck.py": "788a9ff55fe1628b1b6dd5e396122a0ab3f1c8cf09ae8d4a402800bae039643e",
+    "projects/track7-control-plane/tests/test_metrics_alert.py": "e18d88d8f68f3c8244bed5ee106dbd9d582572cec478638d136faa08097e8858"
+  },
+  "coordinator_edited_track_code_or_tests": false,
+  "track7_frozen": true,
+  "new_work_assigned": false,
+  "status": "Two newly reported track7 classification assertions confirmed failing (0/2); historical 18-test S1 scope retained as historical evidence, track remains frozen. No new stage acceptance.",
+  "sources_unchanged": true,
+  "step0": {
+    "real_status_commit_references": 36,
+    "all_references_in_start_head": true,
+    "initial_index_empty": true,
+    "accepted_stage_awaiting_commit": false
+  },
+  "required_reading": [
+    "coordinator/STATUS.md",
+    "coordinator/ROUNDS.md last four rounds",
+    "DECISIONS.md rulings 9–12",
+    "PLAN.md stage definitions",
+    "projects/*/PROGRESS.md top sections (13 tracks)",
+    "supervisor.py TRACK_OVERRIDES and frozen-track update"
+  ],
+  "python_version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "findings": [
+    {
+      "result": "confirmed_failure",
+      "file": "projects/track7-control-plane/tests/test_healthcheck.py",
+      "test": "test_healthcheck.HealthcheckTests.test_circular_required_path_symlink_returns_structured_error",
+      "definition_line": 946,
+      "assertion_line": 956,
+      "expected_error": "invalid_required_path",
+      "actual_error": null,
+      "earlier_ok_false_assertion_passed": true
+    },
+    {
+      "result": "confirmed_failure",
+      "file": "projects/track7-control-plane/tests/test_healthcheck.py",
+      "test": "test_healthcheck.HealthcheckTests.test_cli_reports_circular_required_symlink_as_json_failure",
+      "definition_line": 344,
+      "assertion_line": 359,
+      "expected_error": "invalid_required_path",
+      "actual_error": null,
+      "earlier_ok_false_assertion_passed": true,
+      "earlier_cli_exit_1_assertion_passed": true
+    }
+  ],
+  "implementation_context": {
+    "file": "projects/track7-control-plane/healthcheck.py",
+    "error_classification_lines": [
+      94,
+      99
+    ],
+    "missing_path_branch_lines": [
+      105,
+      113
+    ],
+    "cli_failure_exit_line": 125,
+    "interpretation": "The two observed failures are the error category assertion; the existing tests passed their earlier unhealthy-result and CLI refusal assertions. No claim of newly changed code or of a full-green suite."
+  },
+  "prior_acceptance": {
+    "evidence": "coordinator/TRACK7-S1-EVIDENCE.json",
+    "commit": "209004f",
+    "tests": 18,
+    "scope": "S1 control-plane component acceptance; not S2/S3/S4 orchestration acceptance",
+    "all_10_source_hashes_match": true,
+    "rerun_this_round": false,
+    "new_failure_ids_in_original_selection": false,
+    "historical_acceptance_rewritten": false,
+    "full_suite_claim": "302 is worker-reported history; the newest 300 pass / 2 fail report is not a coordinator full-suite run."
+  },
+  "unchanged_blocked_track_rotation": {
+    "track5": {
+      "baseline": "coordinator/TRACK12-TRACK9-SCOPE-EVIDENCE.json queue_source_comparisons.track5",
+      "file_count": 15,
+      "changed_paths": [],
+      "acceptance_reexecuted": false
+    },
+    "track6": {
+      "baseline": "coordinator/TRACK12-TRACK9-SCOPE-EVIDENCE.json queue_source_comparisons.track6",
+      "file_count": 10,
+      "changed_paths": [],
+      "acceptance_reexecuted": false
+    },
+    "track10": {
+      "baseline": "coordinator/TRACK12-TRACK9-SCOPE-EVIDENCE.json queue_source_comparisons.track10",
+      "file_count": 7,
+      "changed_paths": [],
+      "acceptance_reexecuted": false
+    }
+  },
+  "root_instance_comparison": {
+    "baseline": "coordinator/TRACK12-TRACK9-SCOPE-EVIDENCE.json root_instance",
+    "file_count": 9,
+    "changed_paths": [],
+    "shared_lock_exists": false,
+    "cli_reexecuted": false
+  },
+  "track6_project_modou_exists": false,
+  "queue_selection": {
+    "reason": "New track7 failure report in PROGRESS.md:1299 takes priority over a second review of unchanged blocked tracks. track12 new track11 retention audit read for monitoring only, not accepted or rerun this round.",
+    "track7_previous_progress_diff_contains_new_failure_report": true,
+    "reviewed_track12_new_audit_is_separate_stage_acceptance": false
+  },
+  "frozen_track_instruction": {
+    "source": "user 2026-12-21 composition update; supervisor.py:119–129",
+    "decision": "Preserve true freeze, do not assign fixes or boundary tests and do not alter track code/tests/PROGRESS/AUTOMATION. Record the new observed failure without re-marking READY or claiming full-suite success.",
+    "new_directive_appended": false
+  },
+  "excluded_from_commit": [
+    "coordinator/ROUNDS.md (Muse-owned)",
+    "all projects/ paths",
+    "coordinator/.acceptance-track7-regression-20261224/",
+    "logs/",
+    "state/",
+    ".codex-home/",
+    ".session-started",
+    "credentials and other scratch or runtime directories"
+  ],
+  "changed_files": [
+    "coordinator/STATUS.md",
+    "coordinator/TRACK7-REPORTED-FAILURES-EVIDENCE.json"
+  ],
+  "next_action": "After step0, resume the queue at changed track5 G-goal compatibility delivery; rotate unchanged track5/6/10 without rerunning. Restore track12 cleanup acceptance only after actual track3 nine-method target changes. Do not assign new work to frozen track7."
+}

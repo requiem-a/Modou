@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-24",
+  "start_head": "ba1a605ca22829fd866ee084f25d7c3822d8e97e",
+  "scope": "track6 新安装副本完整模块纠偏；不是 S3 阶段通过",
+  "commands": [
+    {
+      "label": "new_project_shared_check",
+      "cwd": "projects/track6-demo/demo/s3-bootstrap",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-E",
+        "-s",
+        ".agent/tools/modou/agentspec.py",
+        "check",
+        "--json"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expected_outcome": true,
+      "wall_seconds": 0.043026,
+      "stdout": "{\"session_count\": 3, \"task_count\": 3, \"blackboard_event_count\": 6}\n",
+      "stderr": ""
+    },
+    {
+      "label": "new_project_full_modules",
+      "cwd": "projects/track6-demo/demo/s3-bootstrap",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-E",
+        "-s",
+        "-c",
+        "from modou import agentspec_core, blackboard, gate; import json; print(json.dumps({m.__name__: m.__file__ for m in (agentspec_core, blackboard, gate)}, ensure_ascii=False, sort_keys=True))"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "expected_outcome": true,
+      "wall_seconds": 0.020507,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from modou import agentspec_core, blackboard, gate; import json; print(json.dumps({m.__name__: m.__file__ for m in (agentspec_core, blackboard, gate)}, ensure_ascii=False, sort_keys=True))\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named 'modou'\n"
+    },
+    {
+      "label": "existing_full_bundle_modules",
+      "cwd": "projects/track6-demo/s2-handoff-20261224/runtime",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-E",
+        "-s",
+        "-c",
+        "from modou import agentspec_core, blackboard, gate; import json; print(json.dumps({m.__name__: m.__file__ for m in (agentspec_core, blackboard, gate)}, ensure_ascii=False, sort_keys=True))"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "expected_outcome": true,
+      "wall_seconds": 0.034561,
+      "stdout": "{\"modou.agentspec_core\": \"/data/home/ziro-loop/projects/track6-demo/s2-handoff-20261224/runtime/modou/agentspec_core.py\", \"modou.blackboard\": \"/data/home/ziro-loop/projects/track6-demo/s2-handoff-20261224/runtime/modou/blackboard.py\", \"modou.gate\": \"/data/home/ziro-loop/projects/track6-demo/s2-handoff-20261224/runtime/modou/gate.py\"}\n",
+      "stderr": ""
+    }
+  ],
+  "command_count": 3,
+  "total_wall_seconds": 0.098094,
+  "source_sha256_before": {
+    "projects/track6-demo/PROGRESS.md": "25d40fd37bbe32c696a03d321e32c360d83e0547cd347500b4b840f150ca124f",
+    "projects/track6-demo/DEMO.md": "ac88f4ae86a1b6d612db00009a3ab837cdc877a132a9c19d17267460b0c861b8",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/install.py": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/__init__.py": "06174c352587b13669f16fbe7fac133158511f71d7fd3972526acab16e08d8a4",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/agentspec_core.py": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+  },
+  "source_sha256_after": {
+    "projects/track6-demo/PROGRESS.md": "25d40fd37bbe32c696a03d321e32c360d83e0547cd347500b4b840f150ca124f",
+    "projects/track6-demo/DEMO.md": "ac88f4ae86a1b6d612db00009a3ab837cdc877a132a9c19d17267460b0c861b8",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/install.py": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/__init__.py": "06174c352587b13669f16fbe7fac133158511f71d7fd3972526acab16e08d8a4",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/agentspec_core.py": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+  },
+  "sources_unchanged": true,
+  "project_state_sha256_before": {
+    "projects/track6-demo/demo/s3-bootstrap/.agent/.agentspec.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/ROLE-MAP.md": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/authorization.json": "7fde93bd9cbd0669784692088bd768cf46e154611c08cbbfe69fbb3d32423594",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.head": "de6545d2a28239e48e205cebc79a437baf6a617b87e28baae58ca30b55ac76c3",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.jsonl": "830e04b4e9ef648b25741642b18a4d5beab8c5839adad01029e3669ca89ee6e6",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/control.json": "4e59401673b4d14a0a92a110d4c5186c6fa7c1a6c12d0f9004185d4c178ccd21",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/domains.json": "2130ac465ac202d4ea05d5920e5c261a72fa0f060bfab889fef5aec0a8e2d015",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/exceptions.json": "53623863aed9061b29ed6f6ab5479f98a1b48e72579662dcac036cf3187baf18",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-141825.json": "2a700bdb44f94acfdfca53124c69aa33e8d003ed30e3acdb828b510b5a1b2ee2",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-142007.json": "2a700bdb44f94acfdfca53124c69aa33e8d003ed30e3acdb828b510b5a1b2ee2",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/project-20261224-141105.json": "8c0c2f2e00dc1d7e877c322760d533c386e31a955a6478b74a5fb513471e7c6b",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/sessions.json": "9f5e57ffb596c9d79df2c4dde59954383e9729fdfc87be2413d2e06c26575a92",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/G-0001.json": "7fd81907571e01ddaaccfa983d7dae9544eb96f4bded6ace177335b587a4cbf4",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/T-0001.json": "75850e132b32ea5ea728dc46d60f0a18ac8f8b2d06ac381cc07f6c55ee2fee00",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/T-0002.json": "1d7fbbd4faf4b58021d13de5ca6334b413a8bb02e24b7d7c28878ea0bd740124",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/verify/VERIFY.md": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b"
+  },
+  "project_state_sha256_after": {
+    "projects/track6-demo/demo/s3-bootstrap/.agent/.agentspec.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/ROLE-MAP.md": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/authorization.json": "7fde93bd9cbd0669784692088bd768cf46e154611c08cbbfe69fbb3d32423594",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.head": "de6545d2a28239e48e205cebc79a437baf6a617b87e28baae58ca30b55ac76c3",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.jsonl": "830e04b4e9ef648b25741642b18a4d5beab8c5839adad01029e3669ca89ee6e6",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/control.json": "4e59401673b4d14a0a92a110d4c5186c6fa7c1a6c12d0f9004185d4c178ccd21",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/domains.json": "2130ac465ac202d4ea05d5920e5c261a72fa0f060bfab889fef5aec0a8e2d015",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/exceptions.json": "53623863aed9061b29ed6f6ab5479f98a1b48e72579662dcac036cf3187baf18",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-141825.json": "2a700bdb44f94acfdfca53124c69aa33e8d003ed30e3acdb828b510b5a1b2ee2",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-142007.json": "2a700bdb44f94acfdfca53124c69aa33e8d003ed30e3acdb828b510b5a1b2ee2",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/project-20261224-141105.json": "8c0c2f2e00dc1d7e877c322760d533c386e31a955a6478b74a5fb513471e7c6b",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/sessions.json": "9f5e57ffb596c9d79df2c4dde59954383e9729fdfc87be2413d2e06c26575a92",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/G-0001.json": "7fd81907571e01ddaaccfa983d7dae9544eb96f4bded6ace177335b587a4cbf4",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/T-0001.json": "75850e132b32ea5ea728dc46d60f0a18ac8f8b2d06ac381cc07f6c55ee2fee00",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/T-0002.json": "1d7fbbd4faf4b58021d13de5ca6334b413a8bb02e24b7d7c28878ea0bd740124",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/verify/VERIFY.md": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b"
+  },
+  "project_state_unchanged": true,
+  "installed_python_files": [
+    ".agent/tools/modou/agentspec.py"
+  ],
+  "missing_project_package": true,
+  "full_module_files": {
+    "__init__.py": {
+      "handoff_sha256": "06174c352587b13669f16fbe7fac133158511f71d7fd3972526acab16e08d8a4",
+      "installed_project_path": "projects/track6-demo/demo/s3-bootstrap/modou/__init__.py",
+      "installed_project_exists": false
+    },
+    "agentspec_core.py": {
+      "handoff_sha256": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252",
+      "installed_project_path": "projects/track6-demo/demo/s3-bootstrap/modou/agentspec_core.py",
+      "installed_project_exists": false
+    },
+    "blackboard.py": {
+      "handoff_sha256": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+      "installed_project_path": "projects/track6-demo/demo/s3-bootstrap/modou/blackboard.py",
+      "installed_project_exists": false
+    },
+    "gate.py": {
+      "handoff_sha256": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+      "installed_project_path": "projects/track6-demo/demo/s3-bootstrap/modou/gate.py",
+      "installed_project_exists": false
+    }
+  },
+  "installed_cli_matches_handoff": true,
+  "unittest_count": 0,
+  "full_suite_runs": 0
+}

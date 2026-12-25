@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-25",
+  "start_head": "b72ea0a",
+  "scope": "Only the newly delivered parent acceptance success/refusal tests; no original-project probe, no full suite, no S3 readiness claim.",
+  "status": "S3-BLOCKED",
+  "phase": "targeted_run_finished",
+  "cwd": "projects/track6-demo",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_s2_probe_parent_delivery.py",
+    "-v"
+  ],
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/data/home/ziro-loop/projects/track6-demo"
+  },
+  "full_suite_runs": 0,
+  "source_and_original_state_before": {
+    "projects/track6-demo/AUTOMATION.md": "76fbe94276716a8f60acf80efd29bf93a265d6be625f433c979bbd2f17535b17",
+    "projects/track6-demo/DEMO.md": "8003c98d08cd6998255013a6a49bd5e5130c5f46e1cdc66b2c8ab11e01612b2b",
+    "projects/track6-demo/PROGRESS.md": "7c1fcda0d9e16b4b603c1e4567810044942f459cafd4817a2ebbb18c9a3a6cfa",
+    "projects/track6-demo/demo/bootstrap-source-handoff/bootstrap-sources.zip": "422e93d3d0f8232a3d1cf9ff824d356bc8b1be197169bf9ca8934b5084fe1c04",
+    "projects/track6-demo/demo/probe_s2_hierarchy.py": "2bf613ea581f729ca985cb4872bc445b4816ec700ff9652605b82ad5234c9989",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/authorization.json": "7fde93bd9cbd0669784692088bd768cf46e154611c08cbbfe69fbb3d32423594",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.head": "a3bc3979f1e955aa9cd581dcd36b19ec0b51703840c2a480e1bce04797573eb0",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.jsonl": "0a34eea68d6de8917e678a933aa2d071d1b92e8e319ab80023318a7e340ea92e",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/sessions.json": "9f5e57ffb596c9d79df2c4dde59954383e9729fdfc87be2413d2e06c26575a92",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/G-0001.json": "0ee74e829ef18d962858565e49d486b68df50ef6c8870fa587cf2d85ac004662",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/T-0001.json": "ea78757c4f02adec8214f2117942bc5dffc925b81296586bd4125c45520c3151",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/T-0002.json": "1d7fbbd4faf4b58021d13de5ca6334b413a8bb02e24b7d7c28878ea0bd740124",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec_core.py": null,
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/spec.md": null,
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/check.json": "7bdf71be5b9334ad218bc9c70666b97ab4abb2886e6bb0ca0db4727e4125ac19",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/commands.json": "0e7c2fc31d70a24c0f6b76af6943058e0157d2a812fd7f893e843412bf8670a7",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/hierarchy-commands.json": "12a5fbcf48098e8d1e66f05ccc40f880d60e23d0ac4cb9c33d42628b50283bcd",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/hierarchy-probe.json": "b96b9366a19ba4970ea110701f86034ac5b1f1e470c10fd3b912eead9e03a9fc",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/parent-claim-observation.json": "d9a1c0de745c0be4b95a5ead180a1348b26a56e5489e4e1c412bb78b6519312a",
+    "projects/track6-demo/tests/test_s2_probe_delivery.py": "cfce4798e0a325ad060a6cde8e737ff6ad384914854a63e70b552e0fc90ccef5",
+    "projects/track6-demo/tests/test_s2_probe_parent_delivery.py": "66c9be795e283012a6642558dab125fb312d0ea8b4e49970988acbba0559de57"
+  },
+  "priority_queue_source_checks": [
+    {
+      "evidence": "TRACK7-S1-EVIDENCE.json",
+      "source_count": 10,
+      "matching_sources": 10,
+      "mismatches": []
+    },
+    {
+      "evidence": "TRACK9-S2-RECHECK-EVIDENCE.json",
+      "source_count": 7,
+      "matching_sources": 7,
+      "mismatches": []
+    },
+    {
+      "evidence": "TRACK5-GOAL-INTEROP-ACCEPTANCE.json",
+      "source_count": 48,
+      "matching_sources": 48,
+      "mismatches": []
+    },
+    {
+      "evidence": "TRACK11-S1-EVIDENCE.json",
+      "source_count": 34,
+      "matching_sources": 34,
+      "mismatches": []
+    }
+  ],
+  "original_project_modou_exists": false,
+  "limitations": [
+    "Both tests resume an isolated copy and pass compatibility_verified=True; they do not prove the original project shared blackboard reader accepts its history.",
+    "Probe still loads the old handoff runtime; the already supplied project package integration remains outstanding.",
+    "Track self-report of 248 tests and 11.921 seconds is not a coordinator full-suite run."
+  ],
+  "stage_acceptance_passed": false,
+  "new_instruction_appended": false,
+  "existing_instruction": "projects/track6-demo/AUTOMATION.md:110-127,137-144",
+  "exit_code": 0,
+  "wall_seconds": 1.793198,
+  "stdout": "",
+  "stderr": "test_changed_artifact_cannot_reuse_old_worker_evidence_to_complete_parents (test_s2_probe_parent_delivery.ParentDeliveryAcceptanceTests.test_changed_artifact_cannot_reuse_old_worker_evidence_to_complete_parents) ... ok\ntest_each_parent_revalidates_artifact_and_completes_through_real_cli (test_s2_probe_parent_delivery.ParentDeliveryAcceptanceTests.test_each_parent_revalidates_artifact_and_completes_through_real_cli) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 1.735s\n\nOK\n",
+  "tests_run": 2,
+  "unittest_seconds": 1.735,
+  "source_and_original_state_after": {
+    "projects/track6-demo/AUTOMATION.md": "76fbe94276716a8f60acf80efd29bf93a265d6be625f433c979bbd2f17535b17",
+    "projects/track6-demo/DEMO.md": "8003c98d08cd6998255013a6a49bd5e5130c5f46e1cdc66b2c8ab11e01612b2b",
+    "projects/track6-demo/PROGRESS.md": "7c1fcda0d9e16b4b603c1e4567810044942f459cafd4817a2ebbb18c9a3a6cfa",
+    "projects/track6-demo/demo/bootstrap-source-handoff/bootstrap-sources.zip": "422e93d3d0f8232a3d1cf9ff824d356bc8b1be197169bf9ca8934b5084fe1c04",
+    "projects/track6-demo/demo/probe_s2_hierarchy.py": "2bf613ea581f729ca985cb4872bc445b4816ec700ff9652605b82ad5234c9989",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/authorization.json": "7fde93bd9cbd0669784692088bd768cf46e154611c08cbbfe69fbb3d32423594",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.head": "a3bc3979f1e955aa9cd581dcd36b19ec0b51703840c2a480e1bce04797573eb0",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.jsonl": "0a34eea68d6de8917e678a933aa2d071d1b92e8e319ab80023318a7e340ea92e",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/sessions.json": "9f5e57ffb596c9d79df2c4dde59954383e9729fdfc87be2413d2e06c26575a92",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/G-0001.json": "0ee74e829ef18d962858565e49d486b68df50ef6c8870fa587cf2d85ac004662",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/T-0001.json": "ea78757c4f02adec8214f2117942bc5dffc925b81296586bd4125c45520c3151",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/T-0002.json": "1d7fbbd4faf4b58021d13de5ca6334b413a8bb02e24b7d7c28878ea0bd740124",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec_core.py": null,
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/spec.md": null,
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/check.json": "7bdf71be5b9334ad218bc9c70666b97ab4abb2886e6bb0ca0db4727e4125ac19",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/commands.json": "0e7c2fc31d70a24c0f6b76af6943058e0157d2a812fd7f893e843412bf8670a7",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/hierarchy-commands.json": "12a5fbcf48098e8d1e66f05ccc40f880d60e23d0ac4cb9c33d42628b50283bcd",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/hierarchy-probe.json": "b96b9366a19ba4970ea110701f86034ac5b1f1e470c10fd3b912eead9e03a9fc",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/parent-claim-observation.json": "d9a1c0de745c0be4b95a5ead180a1348b26a56e5489e4e1c412bb78b6519312a",
+    "projects/track6-demo/tests/test_s2_probe_delivery.py": "cfce4798e0a325ad060a6cde8e737ff6ad384914854a63e70b552e0fc90ccef5",
+    "projects/track6-demo/tests/test_s2_probe_parent_delivery.py": "66c9be795e283012a6642558dab125fb312d0ea8b4e49970988acbba0559de57"
+  },
+  "source_and_original_state_unchanged": true,
+  "local_tests_passed": true,
+  "monitor_only": {
+    "track10_source_count": 7,
+    "track10_source_mismatches": [
+      "projects/track10-bootstrap/BOOTSTRAP.md",
+      "projects/track10-bootstrap/DELIVERY.md"
+    ],
+    "root_shared_lock_exists": false,
+    "track3_tests_have_head_diff": false,
+    "original_project_modou_exists": false
+  },
+  "required_reading": [
+    "coordinator/STATUS.md:1-120",
+    "coordinator/ROUNDS.md:last-3-lines",
+    "DECISIONS.md:25-66",
+    "PLAN.md:18-38,57-93",
+    "projects/*/PROGRESS.md:first-9-lines",
+    "supervisor.py:90-129"
+  ],
+  "step0": {
+    "starting_head": "b72ea0a",
+    "existing_status_commit_refs": 161,
+    "all_existing_commit_refs_are_head_ancestors": true,
+    "staged_paths_at_start": [],
+    "uncommitted_status_at_start": false,
+    "pending_accepted_stage_commit": false
+  },
+  "reviewed_implementation": {
+    "parent_success": "projects/track6-demo/demo/probe_s2_hierarchy.py:134-182; tests/test_s2_probe_parent_delivery.py:39-52",
+    "parent_refusal": "projects/track6-demo/tests/test_s2_probe_parent_delivery.py:54-63; demo/probe_s2_hierarchy.py:161-179",
+    "isolated_setup_limitation": "projects/track6-demo/tests/test_s2_probe_parent_delivery.py:26-30",
+    "old_runtime_source": "projects/track6-demo/demo/probe_s2_hierarchy.py:13,189-191",
+    "existing_correction": "projects/track6-demo/AUTOMATION.md:110-127,137-144"
+  },
+  "coordinator_source_or_test_edits": false,
+  "new_stage_ready": false,
+  "changed_files": [
+    "coordinator/STATUS.md",
+    "coordinator/TRACK6-PARENT-DELIVERY-ACCEPTANCE-20261225.json"
+  ],
+  "push_performed": false
+}

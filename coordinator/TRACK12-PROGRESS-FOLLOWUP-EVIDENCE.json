@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-24",
+  "start_head": "555d9fe6430b59b8702d7f3996f9f111e4205691",
+  "scope": "One follow-up of the existing track12 correction after a progress-only change; no repeated acceptance of unchanged blocked deliveries.",
+  "step0": {
+    "status_commit_reference_count": 43,
+    "all_in_head": true,
+    "initial_index_empty": true,
+    "accepted_stage_awaiting_commit": false
+  },
+  "required_reading": [
+    "coordinator/STATUS.md",
+    "coordinator/ROUNDS.md tail",
+    "DECISIONS.md rulings 9-12",
+    "PLAN.md stage definitions",
+    "projects/*/PROGRESS.md tops (13 project tracks plus coordinator)",
+    "supervisor.py TRACK_OVERRIDES and updated queue"
+  ],
+  "comparison_baseline": "coordinator/TRACK12-CORRECTION-FOLLOWUP-EVIDENCE.json",
+  "queue_source_comparisons_monitor_only": {
+    "track5": {
+      "checked_file_count": 15,
+      "unchanged_file_count": 15,
+      "changes": []
+    },
+    "track6": {
+      "checked_file_count": 10,
+      "unchanged_file_count": 10,
+      "changes": []
+    },
+    "track10": {
+      "checked_file_count": 7,
+      "unchanged_file_count": 7,
+      "changes": []
+    },
+    "track12_monitor_only": {
+      "checked_file_count": 10,
+      "unchanged_file_count": 9,
+      "changes": [
+        {
+          "path": "projects/track12-e2e-tests/PROGRESS.md",
+          "baseline_sha256": "f379dd6e1089508df4e46eef5c7cba73133889421118315cefd78bbef027fe3f",
+          "current_sha256": "929604918f2cb701b8b4e8602d5131b11f9f26e1291abbbd9eaf00ad8e98aae8"
+        }
+      ]
+    }
+  },
+  "accepted_tracks_tracked_diffs_monitor_only": {
+    "track7-control-plane": [
+      "projects/track7-control-plane/PROGRESS.md"
+    ],
+    "track13-release": [
+      "projects/track13-release/PROGRESS.md"
+    ],
+    "track9-package": [],
+    "track11-adapters-verify": []
+  },
+  "root_instance_monitor_only": {
+    "checked_file_count": 9,
+    "changed_paths": [],
+    "shared_lock_exists": false
+  },
+  "track6_project_modou_exists": false,
+  "track12_followup": {
+    "progress_evidence": "projects/track12-e2e-tests/PROGRESS.md:3,9-14",
+    "self_reported_actual_applied_count": 0,
+    "self_reported_local_test_result_not_coordinator_execution": "2 tests / 0.047s / exit 0",
+    "manifest": "projects/track12-e2e-tests/track3-cleanup-manifest.json",
+    "manifest_target_written": false,
+    "target_tests_diff": [],
+    "static_test_method_count_not_executed": 200,
+    "nine_candidate_methods_still_present": {
+      "test_progress.ProgressTests.test_module_summary_counts_match_managed_template_mappings": "projects/track3-adapters/tests/test_progress.py:14",
+      "test_readme.ReadmeTests.test_conflicting_managed_source_hardlinks_are_documented": "projects/track3-adapters/tests/test_readme.py:78",
+      "test_readme.ReadmeTests.test_documented_workflow_and_exit_contract_are_present": "projects/track3-adapters/tests/test_readme.py:9",
+      "test_readme.ReadmeTests.test_hardlink_merge_behavior_is_documented": "projects/track3-adapters/tests/test_readme.py:60",
+      "test_readme.ReadmeTests.test_independent_template_links_resolve_to_existing_files": "projects/track3-adapters/tests/test_readme.py:43",
+      "test_readme.ReadmeTests.test_install_targets_match_installer_mapping": "projects/track3-adapters/tests/test_readme.py:28",
+      "test_readme.ReadmeTests.test_recovery_documentation_preserves_verified_limits": "projects/track3-adapters/tests/test_readme.py:50",
+      "test_readme.ReadmeTests.test_source_sync_hardlink_alias_behavior_is_documented": "projects/track3-adapters/tests/test_readme.py:74",
+      "test_templates.TemplateTests.test_all_entry_templates_reference_spec_and_registration": "projects/track3-adapters/tests/test_templates.py:10"
+    },
+    "result": "BLOCKED; the progress-only update does not apply the existing nine-method cleanup."
+  },
+  "instruction_deduplication": {
+    "path": "projects/track12-e2e-tests/AUTOMATION.md",
+    "existing_lines": "88-103",
+    "new_instruction_appended": false,
+    "reason": "Existing instructions already cover the exact target methods, execution responsibility, preserved file shells, and no further candidates or repeated permission attempts."
+  },
+  "coordinator_unittest_count": 0,
+  "full_suite_runs": 0,
+  "old_failure_reexecuted": false,
+  "candidate_replay_executed": false,
+  "permission_retry_performed": false,
+  "stage_acceptance_passed": false,
+  "new_work_assigned_to_frozen_tracks": false,
+  "changed_files": [
+    "coordinator/STATUS.md",
+    "coordinator/TRACK12-PROGRESS-FOLLOWUP-EVIDENCE.json"
+  ],
+  "excluded_from_commit": [
+    "coordinator/ROUNDS.md",
+    "projects/",
+    "logs/",
+    "state/",
+    ".codex-home/",
+    ".session-started",
+    ".agent/",
+    "secrets",
+    "temporary directories"
+  ],
+  "next_action": "After step 0, accept only a changed delivery: track5 G-event compatibility, track6 project modules, track12 actual track3 target-test changes, or track10 shared-CLI compatibility; otherwise short monitoring only.",
+  "push_performed": false
+}

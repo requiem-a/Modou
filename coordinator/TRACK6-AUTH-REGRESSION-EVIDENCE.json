@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-24",
+  "start_head": "a1e8200072d646a69573883b2d68ae462a34334d",
+  "scope": "track6 S3 new authorization regression only; not a READY or S3 acceptance",
+  "source_sha256_before": {
+    "projects/track6-demo/demo/probe_s2_hierarchy.py": "9b9354a0c4f806b083d362ec8db10e88972d471d139ace1b858803d61e913a96",
+    "projects/track6-demo/tests/test_s2_probe_authorization.py": "87ef95fc92d7547629727faa575faea737bdb626a9042c9a1c02b41d3303ccfa",
+    "projects/track6-demo/PROGRESS.md": "8a99ba1d4ea31ef790f6a59e9e13a05d27017127819bac47ae6ee810837767ee",
+    "projects/track6-demo/DEMO.md": "3e57ebf18046ae68ba594596301b77a3be8a836351a89987191911179f37a2eb",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/__init__.py": "06174c352587b13669f16fbe7fac133158511f71d7fd3972526acab16e08d8a4",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+  },
+  "command": {
+    "cwd": "projects/track6-demo",
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_s2_probe_authorization.py",
+      "-v"
+    ],
+    "exit": 0,
+    "wall_seconds": 0.152946,
+    "stdout": "",
+    "stderr": "test_existing_off_policy_blocks_probe_without_changing_project_state (test_s2_probe_authorization.ProbeAuthorizationRegression.test_existing_off_policy_blocks_probe_without_changing_project_state) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.097s\n\nOK\n"
+  },
+  "source_sha256_after": {
+    "projects/track6-demo/demo/probe_s2_hierarchy.py": "9b9354a0c4f806b083d362ec8db10e88972d471d139ace1b858803d61e913a96",
+    "projects/track6-demo/tests/test_s2_probe_authorization.py": "87ef95fc92d7547629727faa575faea737bdb626a9042c9a1c02b41d3303ccfa",
+    "projects/track6-demo/PROGRESS.md": "8a99ba1d4ea31ef790f6a59e9e13a05d27017127819bac47ae6ee810837767ee",
+    "projects/track6-demo/DEMO.md": "3e57ebf18046ae68ba594596301b77a3be8a836351a89987191911179f37a2eb",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/__init__.py": "06174c352587b13669f16fbe7fac133158511f71d7fd3972526acab16e08d8a4",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+  },
+  "sources_unchanged": true,
+  "unittest_count": 1,
+  "full_suite_runs": 0,
+  "s3_acceptance_passed": false,
+  "remaining_directives": "projects/track6-demo/AUTOMATION.md:86-99; project module installation and track5 G-goal interoperability remain blocked",
+  "new_directive_added": false,
+  "coordinator_edited_track_code_or_tests": false,
+  "unittest_seconds": 0.097,
+  "stage_status": "S3-BLOCKED",
+  "acceptance_scope_result": "authorization regression passed; S3 stage not passed",
+  "step0": {
+    "existing_status_commit_refs": 28,
+    "refs_not_in_start_head": [],
+    "pending_stage_acceptance": false
+  },
+  "source_comparisons": {
+    "track5": {
+      "baseline": "coordinator/TRACK10-STAGE-RECORD-EVIDENCE.json",
+      "compared_file_count": 15,
+      "changed_paths": [],
+      "source_sha256": {
+        "projects/track5-integration/package/__init__.py": "eb06b190e5699071e778d954033b074468a10e37cf9127c72067728939eafe36",
+        "projects/track5-integration/package/__main__.py": "8c4d5127f3a4992f8b196f4d56b71fae7ae93063a211ae9dd4a4a74128c51dbe",
+        "projects/track5-integration/package/agentspec.py": "1925761977554dae8bc8bfe377df3c091d08e3c90275dca5df2b1e17f8fb4b61",
+        "projects/track5-integration/package/build_real.py": "b3815e589eff67aba47ad12f4bd5bf54d16155711790366dca8bcab5b5d532e5",
+        "projects/track5-integration/tests/test_component_loader.py": "413b76608bcbece1e7c7dc89ddc8ca6a8b9bba94037cff7e940a152c9b44c33e",
+        "projects/track5-integration/tests/test_component_transaction.py": "d34ba737268c7bfdf6ecee1be854892fe0038c374e16047adc7a443801aba3b9",
+        "projects/track5-integration/tests/test_distribution_copy.py": "5847ee6a58c3d6097f2be9cd344daf85f8352975878ac83926645fa32a5b4753",
+        "projects/track5-integration/tests/test_dynamic_entrypoint.py": "11eb241926833f17ae8339bd53842dd1da509ecf90fdd6be606044f6e3df2670",
+        "projects/track5-integration/tests/test_executable_entry.py": "f7f02e2986d4c19a60eb4d9e0960b83ffa124da3482de6d5a4f3fbd495590592",
+        "projects/track5-integration/tests/test_package_entry.py": "079305b733360c03b2f9afb9df231767c21a64734e29a6c8afcc526dee75ddf0",
+        "projects/track5-integration/tests/test_real_distribution.py": "55319d84d47dab51ef9fb6b789844203c478512e224ebf7b0ef4fc62fcd12e15",
+        "projects/track5-integration/tests/test_workflow_integration.py": "dc6de06b2d0f144d3fe0a1842efcf26d8c4527ece30ba71d2cc5b251fb6344f2",
+        "projects/track2-cli-enforce/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "projects/track4-blackboard-gate/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "projects/track4-blackboard-gate/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+      }
+    },
+    "track6": {
+      "baseline": "coordinator/TRACK10-STAGE-RECORD-EVIDENCE.json",
+      "compared_file_count": 10,
+      "changed_paths": [
+        "projects/track6-demo/PROGRESS.md",
+        "projects/track6-demo/DEMO.md"
+      ],
+      "source_sha256": {
+        "projects/track6-demo/PROGRESS.md": "8a99ba1d4ea31ef790f6a59e9e13a05d27017127819bac47ae6ee810837767ee",
+        "projects/track6-demo/DEMO.md": "3e57ebf18046ae68ba594596301b77a3be8a836351a89987191911179f37a2eb",
+        "projects/track6-demo/demo/s3-bootstrap/.agent/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+        "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/install.py": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/__init__.py": "06174c352587b13669f16fbe7fac133158511f71d7fd3972526acab16e08d8a4",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/agentspec_core.py": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+      }
+    },
+    "track10": {
+      "baseline": "coordinator/TRACK10-STAGE-RECORD-EVIDENCE.json",
+      "compared_file_count": 7,
+      "changed_paths": [],
+      "source_sha256": {
+        "projects/track10-bootstrap/bootstrap.py": "c6e2cf82651ebabd56ff343b350daf43b1c11e34ecf78279e6bec20bef81bf9c",
+        "projects/track10-bootstrap/tests/test_bootstrap.py": "ca2a6c1be655e22023328d65ff756452688325969d9b6ebecb9576f45f247efa",
+        "projects/track10-bootstrap/BOOTSTRAP.md": "55270f8104c99a33790f23d652f8ce90a792d730a6c8cfadc46f908dd0206cb1",
+        "projects/track10-bootstrap/DELIVERY.md": "4ea093d3240d964141175f2244bdbfcdbdda251053ddb853bbf4dfa3e4805cff",
+        "projects/track10-bootstrap/SPEC.md": "b786eb98f24ab42bcd8c89a55bab44a2035bfb814a2bcc6a2ad020936a19270d",
+        "projects/track10-bootstrap/CONTRACT.md": "2a6c2757fd19f9f3c69b5cf3208a5ee6ca687a5d3dfdea799a1145f3ab39f693",
+        "projects/track10-bootstrap/DECISIONS.md": "715ad9e82d831f61e0cce9306edcc44fb0efea45582d5eaafdb03279748e38d2"
+      }
+    }
+  },
+  "root_instance_comparison": {
+    "compared_file_count": 9,
+    "changed_paths": [],
+    "lock_exists": false
+  },
+  "static_findings": {
+    "probe_baseline_sha256": "9285282d1ab858929c1aeba371fcda6a26142bd0fbba2fb45e968652fc1554ad",
+    "probe_current_sha256": "9b9354a0c4f806b083d362ec8db10e88972d471d139ace1b858803d61e913a96",
+    "probe_changed": true,
+    "project_modou_package_exists": false,
+    "installed_python_files": [
+      ".agent/tools/modou/agentspec.py"
+    ],
+    "project_import_failure_reexecuted": false,
+    "G_goal_failure_reexecuted": false,
+    "probe_full_hierarchy_reexecuted": false
+  },
+  "cleanup_target_tests_diff": "",
+  "frozen_track2_track4_implementation_diff": "",
+  "excluded_from_commit": [
+    "all track implementations/tests/PROGRESS/docs",
+    "coordinator/ROUNDS.md",
+    "authorization regression run directories",
+    "logs/",
+    "state/",
+    ".codex-home/",
+    ".session-started",
+    "secrets",
+    "residual temporary directories"
+  ]
+}

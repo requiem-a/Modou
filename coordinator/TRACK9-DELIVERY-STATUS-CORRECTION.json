@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-25",
+  "start_head": "e06407093250831d12e1770fbd231acbc469b226",
+  "scope": "One correction only: track9 DELIVERY current acceptance status; retain previous S2 acceptance and prior document instructions.",
+  "step0": {
+    "real_commit_references": 90,
+    "all_in_start_HEAD": true,
+    "index_empty": true,
+    "pending_accepted_stage": false
+  },
+  "prior_track9_stage_commit": "39dcb4b68b0b0cce036c4d00e05c2bbb7bc3e7cf",
+  "document": {
+    "path": "projects/track9-package/DELIVERY.md",
+    "line": 3,
+    "sha256": "fbdbb19a67c3037456842e9a05a21aee6cbe103a176e0ea410e26bcbbf6ec394",
+    "unchanged_from_HEAD": true,
+    "current_text": "状态：`S2-READY`，提交主智能体验收。此 READY 指本轨装配阶段已完成，不替代主会话验收。"
+  },
+  "finding": "Current delivery introduction still describes pending coordinator acceptance although S2 acceptance was committed on 2026-12-24.",
+  "instruction": {
+    "path": "projects/track9-package/AUTOMATION.md",
+    "line": 120,
+    "heading": "## 【主智能体指令 2026-12-25】交付说明主验状态纠偏",
+    "only_appended": true,
+    "previous_bytes_preserved": true,
+    "duplicate_count": 1,
+    "sha256": "a13761128b8bb311e4b37021870a7b0029c9f959b37429408f5269482e9307c0"
+  },
+  "existing_instructions_not_reissued": {
+    "stop_unchanged_retesting": "projects/track9-package/AUTOMATION.md:95",
+    "command_working_directory": "projects/track9-package/AUTOMATION.md:104",
+    "track5_stage_reference": "projects/track9-package/AUTOMATION.md:112"
+  },
+  "queue_source_comparisons_monitor_only": {
+    "track7": {
+      "baseline": "coordinator/TRACK7-S1-EVIDENCE.json",
+      "baseline_sha256": "ca88f522b50cf892173a8f658315063208355db7068adb5b112e2b0fc742af8d",
+      "map_key": "source_sha256_after",
+      "file_count": 10,
+      "matching": 10,
+      "changed_paths": []
+    },
+    "track9": {
+      "baseline": "coordinator/TRACK9-S2-RECHECK-EVIDENCE.json",
+      "baseline_sha256": "ef702ecb25a440fbff65de81a236e93203510cd98fdc6e02a2ff9289e208ad57",
+      "map_key": "source_sha256_after",
+      "file_count": 7,
+      "matching": 7,
+      "changed_paths": []
+    },
+    "track5": {
+      "baseline": "coordinator/TRACK5-GOAL-INTEROP-ACCEPTANCE.json",
+      "baseline_sha256": "a1f173a6656b6a149d536a77d8f2b9517936cdfdc62a6550ed6100127b731d2a",
+      "map_key": "final_accepted_source_sha256",
+      "file_count": 48,
+      "matching": 48,
+      "changed_paths": []
+    },
+    "track11": {
+      "baseline": "coordinator/TRACK11-S1-EVIDENCE.json",
+      "baseline_sha256": "07f804baf34cca198724f8d284fd801fe3684f477b90c49ce247095a032e28d4",
+      "map_key": "source_sha256_after",
+      "file_count": 34,
+      "matching": 34,
+      "changed_paths": []
+    },
+    "track6_build_inputs": {
+      "baseline": "coordinator/TRACK6-GOAL-INTEROP-HANDOFF.json",
+      "baseline_sha256": "3a086d87ba9c16fd101cfccf8869dcb71adc355bdbab231f1f9483aac2fc247b",
+      "map_key": "source_sha256_after",
+      "file_count": 21,
+      "matching": 21,
+      "changed_paths": []
+    },
+    "track10": {
+      "baseline": "coordinator/TRACK12-TRACK1-HANDOFF-FOLLOWUP-EVIDENCE.json",
+      "baseline_sha256": "0533766cc45945eefdc2846fb5f8da6d9a7438f00ebb6c710409a4c78b48027b",
+      "map_key": "source_sha256",
+      "file_count": 7,
+      "matching": 7,
+      "changed_paths": []
+    }
+  },
+  "tracked_diffs_monitor_only": {
+    "track7_since_stage": "projects/track7-control-plane/PROGRESS.md",
+    "track13_since_stage": "projects/track13-release/PROGRESS.md",
+    "track2_source_tests": "",
+    "track4": "",
+    "track12_track3_target_tests": ""
+  },
+  "unchanged_blockers_monitor_only": {
+    "track12_original_track3_static_method_count": 200,
+    "static_count_is_not_executed_tests": true,
+    "track10_root_shared_lock_exists": false,
+    "track6_project_modou_exists": false,
+    "track6_probe_still_uses_old_handoff": true
+  },
+  "tests_run": 0,
+  "full_suite_runs": 0,
+  "stage_acceptance_performed": false,
+  "new_READY_marker": false,
+  "test_reason": "Static document correction and unchanged-source queue monitoring only; no test, build, install, check, report or replay command is needed.",
+  "edited_track_code_tests_progress_delivery_or_contract": false,
+  "commit_paths": [
+    "projects/track9-package/AUTOMATION.md",
+    "coordinator/STATUS.md",
+    "coordinator/TRACK9-DELIVERY-STATUS-CORRECTION.json"
+  ],
+  "push_performed": false,
+  "next_action": "Review the three existing track9 document corrections together only after an actual DELIVERY diff; otherwise rotate to original track12/track10/track6 fixes without unchanged retests.",
+  "correction_commit": "3c4ea39ce56a3a4a9806602af42681755688a28e",
+  "committed_paths_verified": [
+    "coordinator/STATUS.md",
+    "coordinator/TRACK9-DELIVERY-STATUS-CORRECTION.json",
+    "projects/track9-package/AUTOMATION.md"
+  ]
+}

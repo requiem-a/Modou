@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-24",
+  "recorded_at_utc": "2026-12-24T20:18:12.421377+00:00",
+  "start_head": "1728466585becbcc8294572ae0358a8854ddc1be",
+  "scope": "一次 track11 已验收四入口停止无变化复测纠偏；不重新验收任何阶段。",
+  "step0": {
+    "status_commit_refs": 61,
+    "all_in_HEAD": true,
+    "missing_commits": [],
+    "staged_paths_before": [],
+    "pending_passed_stage": false
+  },
+  "required_reading": [
+    "coordinator/STATUS.md",
+    "coordinator/ROUNDS.md last 3 entries",
+    "DECISIONS.md rulings 9-12",
+    "PLAN.md stages",
+    "13 project PROGRESS.md headers",
+    "supervisor.py TRACK_OVERRIDES and coordinator update"
+  ],
+  "queue_monitor_only": {
+    "baseline": "coordinator/QUEUE-POST-HANDOFF-20261224.json",
+    "source_count": 158,
+    "unchanged_source_count": 158,
+    "changed_source_paths": [],
+    "progress_changes": [
+      {
+        "path": "projects/track11-adapters-verify/PROGRESS.md",
+        "before": "2b8ad43693721d7f936ce59e46322475b297ff0df8881545298710d212781484",
+        "now": "61cf7652fc11686f1125f93b0d11b83b001c04b54f8ac60dea000d147e8fa5fd"
+      },
+      {
+        "path": "projects/track6-demo/PROGRESS.md",
+        "before": "277e95d047e5b76a1e228566c39e9e8daa33ad753835223f9c69e3511da6beb8",
+        "now": "a8989fadffcfe7327848383d79866557c2241b56b7b965be85b79f4d1c6c5541"
+      },
+      {
+        "path": "projects/track9-package/PROGRESS.md",
+        "before": "7a4032c9ab500c54bbcf6e065628adab52b468ac468fd526bfd7157ebab6e717",
+        "now": "edbc234bdfb0747646d4314421ace0bdc467135a98160b100371db1a9c2e6441"
+      }
+    ],
+    "tracked_diffs": {
+      "track2_implementation_tests": [],
+      "track4": [],
+      "track3_target_tests": [],
+      "track13": [
+        "projects/track13-release/PROGRESS.md"
+      ]
+    },
+    "track6_project_modou_exists": false,
+    "track10_root_cli_lock_exists": false,
+    "old_failure_or_candidate_execution": false
+  },
+  "track11": {
+    "accepted_commit": "91421364e280f249ea6793efe947b2c3ef5a0a5b",
+    "accepted_source_sha256": {
+      "projects/track11-adapters-verify/verify_adapters.py": "a79369c9ecc82d72fd94f4db69c7e0254116864d20f8508f86245e55de66f199",
+      "projects/track11-adapters-verify/verify_real_adapters.py": "66691e657708d9f97d2d2a220914a67827772b1c8427b60d441d596d1d210523",
+      "projects/track11-adapters-verify/tests/test_real_adapters.py": "9eff6db289bf4e23acb2f2875680fcccac56562a68da9a6a261f570c6d9264c3",
+      "projects/track11-adapters-verify/tests/test_verification.py": "5f34db95f71d9aa77f3e6fd719452b8a98a3593fc91546a951269f78157a0c3c",
+      "projects/track11-adapters-verify/track3_snapshot/install.py": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+      "projects/track11-adapters-verify/track3_snapshot/automation_guidance.py": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+      "projects/track11-adapters-verify/track3_snapshot/role_mapping_template.py": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+      "projects/track11-adapters-verify/track3_snapshot/template_sync.py": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab",
+      "projects/track11-adapters-verify/track3_snapshot/verification_template.py": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+      "projects/track11-adapters-verify/track3_snapshot/templates/AGENTS.md": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+      "projects/track11-adapters-verify/track3_snapshot/templates/CLAUDE.md": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+      "projects/track11-adapters-verify/track3_snapshot/templates/GEMINI.md": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+      "projects/track11-adapters-verify/track3_snapshot/templates/README-片段.md": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+      "projects/track11-adapters-verify/track3_snapshot/templates/ROLE-MAP.md": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+      "projects/track11-adapters-verify/track3_snapshot/templates/VERIFY.md": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+      "projects/track11-adapters-verify/track3_snapshot/templates/copilot-instructions.md": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+      "projects/track11-adapters-verify/track3_snapshot/templates/cursor-rules.md": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+      "projects/track11-adapters-verify/track3_snapshot/distribution/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+      "projects/track11-adapters-verify/track3_snapshot/distribution/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+      "projects/track3-adapters/install.py": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+      "projects/track3-adapters/automation_guidance.py": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+      "projects/track3-adapters/role_mapping_template.py": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+      "projects/track3-adapters/template_sync.py": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab",
+      "projects/track3-adapters/verification_template.py": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+      "projects/track3-adapters/templates/AGENTS.md": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+      "projects/track3-adapters/templates/CLAUDE.md": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+      "projects/track3-adapters/templates/GEMINI.md": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+      "projects/track3-adapters/templates/README-片段.md": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+      "projects/track3-adapters/templates/ROLE-MAP.md": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+      "projects/track3-adapters/templates/VERIFY.md": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+      "projects/track3-adapters/templates/copilot-instructions.md": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+      "projects/track3-adapters/templates/cursor-rules.md": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+      "projects/track3-adapters/distribution/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+      "projects/track3-adapters/distribution/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001"
+    },
+    "current_source_sha256": {
+      "projects/track11-adapters-verify/verify_adapters.py": "a79369c9ecc82d72fd94f4db69c7e0254116864d20f8508f86245e55de66f199",
+      "projects/track11-adapters-verify/verify_real_adapters.py": "66691e657708d9f97d2d2a220914a67827772b1c8427b60d441d596d1d210523",
+      "projects/track11-adapters-verify/tests/test_real_adapters.py": "9eff6db289bf4e23acb2f2875680fcccac56562a68da9a6a261f570c6d9264c3",
+      "projects/track11-adapters-verify/tests/test_verification.py": "5f34db95f71d9aa77f3e6fd719452b8a98a3593fc91546a951269f78157a0c3c",
+      "projects/track11-adapters-verify/track3_snapshot/install.py": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+      "projects/track11-adapters-verify/track3_snapshot/automation_guidance.py": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+      "projects/track11-adapters-verify/track3_snapshot/role_mapping_template.py": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+      "projects/track11-adapters-verify/track3_snapshot/template_sync.py": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab",
+      "projects/track11-adapters-verify/track3_snapshot/verification_template.py": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+      "projects/track11-adapters-verify/track3_snapshot/templates/AGENTS.md": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+      "projects/track11-adapters-verify/track3_snapshot/templates/CLAUDE.md": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+      "projects/track11-adapters-verify/track3_snapshot/templates/GEMINI.md": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+      "projects/track11-adapters-verify/track3_snapshot/templates/README-片段.md": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+      "projects/track11-adapters-verify/track3_snapshot/templates/ROLE-MAP.md": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+      "projects/track11-adapters-verify/track3_snapshot/templates/VERIFY.md": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+      "projects/track11-adapters-verify/track3_snapshot/templates/copilot-instructions.md": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+      "projects/track11-adapters-verify/track3_snapshot/templates/cursor-rules.md": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+      "projects/track11-adapters-verify/track3_snapshot/distribution/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+      "projects/track11-adapters-verify/track3_snapshot/distribution/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+      "projects/track3-adapters/install.py": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+      "projects/track3-adapters/automation_guidance.py": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+      "projects/track3-adapters/role_mapping_template.py": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+      "projects/track3-adapters/template_sync.py": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab",
+      "projects/track3-adapters/verification_template.py": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+      "projects/track3-adapters/templates/AGENTS.md": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+      "projects/track3-adapters/templates/CLAUDE.md": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+      "projects/track3-adapters/templates/GEMINI.md": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+      "projects/track3-adapters/templates/README-片段.md": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+      "projects/track3-adapters/templates/ROLE-MAP.md": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+      "projects/track3-adapters/templates/VERIFY.md": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+      "projects/track3-adapters/templates/copilot-instructions.md": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+      "projects/track3-adapters/templates/cursor-rules.md": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+      "projects/track3-adapters/distribution/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+      "projects/track3-adapters/distribution/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001"
+    },
+    "all_34_sources_unchanged": true,
+    "new_progress_report": {
+      "path": "projects/track11-adapters-verify/PROGRESS.md",
+      "line": 9,
+      "text": "- 验证：本轮实测 `python3 -B verify_real_adapters.py` 与 `python3 -B -m unittest discover -s tests` 均退出 0；unittest 5 项通过，四入口真实适配器复验成功。",
+      "scope": "轨内自报，非本轮主验亲跑"
+    },
+    "progress_sha256": "61cf7652fc11686f1125f93b0d11b83b001c04b54f8ac60dea000d147e8fa5fd",
+    "evidence_artifact_sha256": "2065931a08a4dddc9d66cf68dd757cf4c6c4aec0beb003b8651aad9cfcd4ac34",
+    "artifact_comparison": {
+      "baseline_commit": "9142136",
+      "changed_leaf_count": 24,
+      "changed_leaf_paths": [
+        "/adapters/0/installer/evidence",
+        "/adapters/0/installer/target",
+        "/adapters/0/standalone_check/cmd/2",
+        "/adapters/0/standalone_check/cwd",
+        "/adapters/0/standalone_report/cmd/2",
+        "/adapters/0/standalone_report/cwd",
+        "/adapters/1/installer/evidence",
+        "/adapters/1/installer/target",
+        "/adapters/1/standalone_check/cmd/2",
+        "/adapters/1/standalone_check/cwd",
+        "/adapters/1/standalone_report/cmd/2",
+        "/adapters/1/standalone_report/cwd",
+        "/adapters/2/installer/evidence",
+        "/adapters/2/installer/target",
+        "/adapters/2/standalone_check/cmd/2",
+        "/adapters/2/standalone_check/cwd",
+        "/adapters/2/standalone_report/cmd/2",
+        "/adapters/2/standalone_report/cwd",
+        "/adapters/3/installer/evidence",
+        "/adapters/3/installer/target",
+        "/adapters/3/standalone_check/cmd/2",
+        "/adapters/3/standalone_check/cwd",
+        "/adapters/3/standalone_report/cmd/2",
+        "/adapters/3/standalone_report/cwd"
+      ],
+      "equal_after_only_run_directory_normalization": true,
+      "scope": "相对已验收提交的静态差异；不据此断言全部变化产生于本轮"
+    }
+  },
+  "instruction": {
+    "path": "projects/track11-adapters-verify/AUTOMATION.md",
+    "line": 85,
+    "end_line": 92,
+    "title": "## 【主智能体指令 2026-12-24】已验收四入口停止无变化复测",
+    "same_title_count": 1,
+    "sha256": "0899b1053d824ad64beeea528adf827a753065821aa45ee92992d5b7495be555",
+    "existing_instruction_reissued": false
+  },
+  "coordinator_unittest_count": 0,
+  "full_suite_runs": 0,
+  "new_READY": false,
+  "stage_acceptance_passed": false,
+  "stage_acceptance_commit": null,
+  "new_instruction_targets": [
+    "track11-adapters-verify"
+  ],
+  "coordinator_edited_track_code_tests_progress_contract_or_runtime": false,
+  "result": "保留 track11 S1-READY 和原验收范围；只停止来源无变化时的重复四入口/全量及证据再生成。track6/10/12 无变化，沿用已有指令并跳过。",
+  "next_action": "第0步后优先核对 track6 项目 modou/probe 接入；未变则轮换 track12 原 track3 九项实际删测、track10 共享 CLI 兼容；无差异不重跑旧失败或同义指令。track11 只核对本指令落实，不重跑四入口。",
+  "commit_paths": [
+    "projects/track11-adapters-verify/AUTOMATION.md",
+    "coordinator/STATUS.md",
+    "coordinator/TRACK11-FROZEN-RETEST-CORRECTION.json"
+  ],
+  "excluded_from_commit": [
+    "coordinator/ROUNDS.md",
+    "projects/track11-adapters-verify/PROGRESS.md",
+    "projects/track11-adapters-verify/evidence/real-adapters.json",
+    "other existing track changes",
+    "logs/",
+    "state/",
+    ".codex-home/",
+    ".session-started",
+    "runtime and temporary directories",
+    "credentials"
+  ],
+  "correction_commit": "d8d32c93ddbe70e0af82f641b139ddd180556786",
+  "push_performed": false,
+  "committed_paths_verified": [
+    "coordinator/STATUS.md",
+    "coordinator/TRACK11-FROZEN-RETEST-CORRECTION.json",
+    "projects/track11-adapters-verify/AUTOMATION.md"
+  ]
+}

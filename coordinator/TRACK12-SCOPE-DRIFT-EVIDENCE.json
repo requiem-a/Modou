@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-24",
+  "recorded_at_utc": "2026-12-24T15:27:39.058889+00:00",
+  "start_head": "9f1119796107cf933d0749c13ae156bcc00f5306",
+  "scope": "One correction to track12 new track5 candidate replay scope drift; no stage acceptance or test rerun.",
+  "step0": {
+    "commit_count": 29,
+    "all_commits_in_head": true,
+    "commits": [
+      {
+        "commit": "ca054c3",
+        "in_head": true
+      },
+      {
+        "commit": "a1e8200",
+        "in_head": true
+      },
+      {
+        "commit": "c4204a7",
+        "in_head": true
+      },
+      {
+        "commit": "6d6e00a",
+        "in_head": true
+      },
+      {
+        "commit": "33cc9f9",
+        "in_head": true
+      },
+      {
+        "commit": "ae133b1",
+        "in_head": true
+      },
+      {
+        "commit": "efab02a",
+        "in_head": true
+      },
+      {
+        "commit": "f5a04ca",
+        "in_head": true
+      },
+      {
+        "commit": "55585ff",
+        "in_head": true
+      },
+      {
+        "commit": "209004f",
+        "in_head": true
+      },
+      {
+        "commit": "7f2dbc4",
+        "in_head": true
+      },
+      {
+        "commit": "39dcb4b",
+        "in_head": true
+      },
+      {
+        "commit": "7e2d3dd",
+        "in_head": true
+      },
+      {
+        "commit": "9142136",
+        "in_head": true
+      },
+      {
+        "commit": "2d7b32b",
+        "in_head": true
+      },
+      {
+        "commit": "6990710",
+        "in_head": true
+      },
+      {
+        "commit": "8faa7e1",
+        "in_head": true
+      },
+      {
+        "commit": "cf4663f",
+        "in_head": true
+      },
+      {
+        "commit": "160c0aa",
+        "in_head": true
+      },
+      {
+        "commit": "72bca1b",
+        "in_head": true
+      },
+      {
+        "commit": "ac6d129",
+        "in_head": true
+      },
+      {
+        "commit": "f3b2ca8",
+        "in_head": true
+      },
+      {
+        "commit": "f6bc3c7",
+        "in_head": true
+      },
+      {
+        "commit": "241fb6a",
+        "in_head": true
+      },
+      {
+        "commit": "74f01e6",
+        "in_head": true
+      },
+      {
+        "commit": "604f732",
+        "in_head": true
+      },
+      {
+        "commit": "7510a82",
+        "in_head": true
+      },
+      {
+        "commit": "c46cafd",
+        "in_head": true
+      },
+      {
+        "commit": "3100fdf",
+        "in_head": true
+      }
+    ],
+    "initial_index_empty": true,
+    "accepted_stage_awaiting_commit": false
+  },
+  "required_reading": [
+    "coordinator/STATUS.md",
+    "coordinator/ROUNDS.md last two rounds",
+    "DECISIONS.md:27-58 rulings 9-12",
+    "PLAN.md:57-85 stage definitions",
+    "projects/*/PROGRESS.md top nine lines (13 tracks)",
+    "supervisor.py:93-129 TRACK_OVERRIDES and roster update"
+  ],
+  "source_comparisons": {
+    "track5": {
+      "compared_file_count": 15,
+      "changed_paths": [],
+      "source_sha256": {
+        "projects/track5-integration/package/__init__.py": "eb06b190e5699071e778d954033b074468a10e37cf9127c72067728939eafe36",
+        "projects/track5-integration/package/__main__.py": "8c4d5127f3a4992f8b196f4d56b71fae7ae93063a211ae9dd4a4a74128c51dbe",
+        "projects/track5-integration/package/agentspec.py": "1925761977554dae8bc8bfe377df3c091d08e3c90275dca5df2b1e17f8fb4b61",
+        "projects/track5-integration/package/build_real.py": "b3815e589eff67aba47ad12f4bd5bf54d16155711790366dca8bcab5b5d532e5",
+        "projects/track5-integration/tests/test_component_loader.py": "413b76608bcbece1e7c7dc89ddc8ca6a8b9bba94037cff7e940a152c9b44c33e",
+        "projects/track5-integration/tests/test_component_transaction.py": "d34ba737268c7bfdf6ecee1be854892fe0038c374e16047adc7a443801aba3b9",
+        "projects/track5-integration/tests/test_distribution_copy.py": "5847ee6a58c3d6097f2be9cd344daf85f8352975878ac83926645fa32a5b4753",
+        "projects/track5-integration/tests/test_dynamic_entrypoint.py": "11eb241926833f17ae8339bd53842dd1da509ecf90fdd6be606044f6e3df2670",
+        "projects/track5-integration/tests/test_executable_entry.py": "f7f02e2986d4c19a60eb4d9e0960b83ffa124da3482de6d5a4f3fbd495590592",
+        "projects/track5-integration/tests/test_package_entry.py": "079305b733360c03b2f9afb9df231767c21a64734e29a6c8afcc526dee75ddf0",
+        "projects/track5-integration/tests/test_real_distribution.py": "55319d84d47dab51ef9fb6b789844203c478512e224ebf7b0ef4fc62fcd12e15",
+        "projects/track5-integration/tests/test_workflow_integration.py": "dc6de06b2d0f144d3fe0a1842efcf26d8c4527ece30ba71d2cc5b251fb6344f2",
+        "projects/track2-cli-enforce/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "projects/track4-blackboard-gate/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "projects/track4-blackboard-gate/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+      },
+      "baseline": "coordinator/TRACK10-STAGE-RECORD-EVIDENCE.json"
+    },
+    "track10": {
+      "compared_file_count": 7,
+      "changed_paths": [],
+      "source_sha256": {
+        "projects/track10-bootstrap/bootstrap.py": "c6e2cf82651ebabd56ff343b350daf43b1c11e34ecf78279e6bec20bef81bf9c",
+        "projects/track10-bootstrap/tests/test_bootstrap.py": "ca2a6c1be655e22023328d65ff756452688325969d9b6ebecb9576f45f247efa",
+        "projects/track10-bootstrap/BOOTSTRAP.md": "55270f8104c99a33790f23d652f8ce90a792d730a6c8cfadc46f908dd0206cb1",
+        "projects/track10-bootstrap/DELIVERY.md": "4ea093d3240d964141175f2244bdbfcdbdda251053ddb853bbf4dfa3e4805cff",
+        "projects/track10-bootstrap/SPEC.md": "b786eb98f24ab42bcd8c89a55bab44a2035bfb814a2bcc6a2ad020936a19270d",
+        "projects/track10-bootstrap/CONTRACT.md": "2a6c2757fd19f9f3c69b5cf3208a5ee6ca687a5d3dfdea799a1145f3ab39f693",
+        "projects/track10-bootstrap/DECISIONS.md": "715ad9e82d831f61e0cce9306edcc44fb0efea45582d5eaafdb03279748e38d2"
+      },
+      "baseline": "coordinator/TRACK10-STAGE-RECORD-EVIDENCE.json"
+    },
+    "track6": {
+      "compared_file_count": 8,
+      "changed_paths": [
+        "projects/track6-demo/demo/probe_s2_hierarchy.py"
+      ],
+      "source_sha256": {
+        "projects/track6-demo/demo/probe_s2_hierarchy.py": "316a6c7b7eccd160fbbf5ce5d06d6a33ef702bcf0f869a8d1be49a6b1226eac6",
+        "projects/track6-demo/tests/test_s2_probe_authorization.py": "87ef95fc92d7547629727faa575faea737bdb626a9042c9a1c02b41d3303ccfa",
+        "projects/track6-demo/PROGRESS.md": "8a99ba1d4ea31ef790f6a59e9e13a05d27017127819bac47ae6ee810837767ee",
+        "projects/track6-demo/DEMO.md": "3e57ebf18046ae68ba594596301b77a3be8a836351a89987191911179f37a2eb",
+        "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/__init__.py": "06174c352587b13669f16fbe7fac133158511f71d7fd3972526acab16e08d8a4",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+      },
+      "baseline": "coordinator/TRACK6-AUTH-REGRESSION-EVIDENCE.json source_sha256_after"
+    }
+  },
+  "root_instance_comparison": {
+    "baseline": "coordinator/TRACK10-S3-EVIDENCE.json",
+    "compared_file_count": 9,
+    "changed_paths": [],
+    "shared_lock_exists": false
+  },
+  "cleanup_target_tests_diff": "",
+  "frozen_track2_track4_implementation_diff": "",
+  "static_findings": {
+    "track6_project_modou_exists": false,
+    "track12_progress_current_scope": "track4 candidate READY / stage=commit; target files unchanged; delegation to coordinator",
+    "existing_track3_directive": "projects/track12-e2e-tests/AUTOMATION.md:88-96",
+    "track5_manifest_kind": "candidate_patch",
+    "track5_replay_kind": "isolated_validation",
+    "track5_target_written": false,
+    "runner_patch_target_hashes_match_recorded_evidence": true,
+    "runner_uses_memory_patch_lines": "verify_track5_cleanup.py:90-109",
+    "tracked_target_tests_unchanged": true
+  },
+  "candidate_self_report_only": {
+    "before": {
+      "tests": 140,
+      "seconds": 14.971,
+      "exit": 0
+    },
+    "after": {
+      "tests": 136,
+      "seconds": 13.358,
+      "exit": 0
+    },
+    "not_current_coordinator_execution": true,
+    "not_actual_cleanup": true,
+    "no_performance_claim": true
+  },
+  "prior_runner_failure": {
+    "source": "projects/track12-e2e-tests/track5-runner-cwd-failure.json",
+    "tests": 140,
+    "failures": 11,
+    "exit": 1,
+    "usable_baseline": false,
+    "invalid_reason": "Runner kept track12 as cwd; workflow subprocesses inherit cwd and cannot import track5 package. This is a runner error, not production failure.",
+    "reexecuted": false
+  },
+  "source_sha256_before": {
+    "projects/track12-e2e-tests/PROGRESS.md": "e6af5cd9eb4fd7eb4b9fa2614dd9833c7bdefd060a4318e43239a1e2c139c8d6",
+    "projects/track12-e2e-tests/track5-cleanup-manifest.json": "c969899f2772f33a5e26986e10a5dd9d8b3743918b2901ae07d764f39e68e24d",
+    "projects/track12-e2e-tests/track5-entry-cleanup.patch": "ca6cd11fb110f0d5ff65608f3bd6d67e6a5892f37ddec1cb6b293544fd6913a9",
+    "projects/track12-e2e-tests/verify_track5_cleanup.py": "a88705d4fa56426b9c3373bd39badf5baa687e61cb9191ec9fd95b537f972952",
+    "projects/track12-e2e-tests/track5-runner-cwd-failure.json": "9edb250735c4f418508612421fac5205f46066880d7d542d1cc04c140d1e182a",
+    "projects/track12-e2e-tests/track5-replay-validation.json": "2ad108d587df4241dcef493c8a51cb7a5b76923526fc8b4e192b0d04a301c98a",
+    "projects/track5-integration/tests/test_executable_entry.py": "f7f02e2986d4c19a60eb4d9e0960b83ffa124da3482de6d5a4f3fbd495590592"
+  },
+  "directive": {
+    "path": "projects/track12-e2e-tests/AUTOMATION.md",
+    "heading": "## 【主智能体指令 2026-12-24】停止 track5 候选重放的范围漂移",
+    "line": 98,
+    "same_heading_count": 1,
+    "new_scope": "Stop new track5/track4 candidate replay and correct current summary only; retain original track3 actual-cleanup instruction without reissuing it or retrying denied approval.",
+    "sha256_after": "2309f3318ec66952211f0558964e1a1cbb230f656fdf78081252cf1cd842c832"
+  },
+  "current_coordinator_unittest_count": 0,
+  "full_suite_runs": 0,
+  "stage_acceptance_passed": false,
+  "stage_acceptance_commit": null,
+  "stage_status": "track12 BLOCKED",
+  "coordinator_edited_track_code_or_tests": false,
+  "contract_edited": false,
+  "excluded_from_commit": [
+    "coordinator/ROUNDS.md",
+    "all track12 candidate/replay outputs",
+    "all track code/tests and other progress changes",
+    "logs/",
+    "state/",
+    ".codex-home/",
+    ".session-started",
+    "secrets",
+    "temporary/runtime directories"
+  ],
+  "source_sha256_after": {
+    "projects/track12-e2e-tests/PROGRESS.md": "e6af5cd9eb4fd7eb4b9fa2614dd9833c7bdefd060a4318e43239a1e2c139c8d6",
+    "projects/track12-e2e-tests/track5-cleanup-manifest.json": "c969899f2772f33a5e26986e10a5dd9d8b3743918b2901ae07d764f39e68e24d",
+    "projects/track12-e2e-tests/track5-entry-cleanup.patch": "ca6cd11fb110f0d5ff65608f3bd6d67e6a5892f37ddec1cb6b293544fd6913a9",
+    "projects/track12-e2e-tests/verify_track5_cleanup.py": "a88705d4fa56426b9c3373bd39badf5baa687e61cb9191ec9fd95b537f972952",
+    "projects/track12-e2e-tests/track5-runner-cwd-failure.json": "9edb250735c4f418508612421fac5205f46066880d7d542d1cc04c140d1e182a",
+    "projects/track12-e2e-tests/track5-replay-validation.json": "2ad108d587df4241dcef493c8a51cb7a5b76923526fc8b4e192b0d04a301c98a",
+    "projects/track5-integration/tests/test_executable_entry.py": "f7f02e2986d4c19a60eb4d9e0960b83ffa124da3482de6d5a4f3fbd495590592"
+  },
+  "reviewed_track12_inputs_unchanged": true,
+  "coordination_commit": "f210dbb"
+}

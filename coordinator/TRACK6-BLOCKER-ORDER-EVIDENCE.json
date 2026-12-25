@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-24",
+  "recorded_at_utc": "2026-12-24T14:46:37.080120+00:00",
+  "start_head": "72bca1b3736536da68b928f18866389c4caee738",
+  "scope": "track6 双阻塞阶段记录与既有任务执行顺序纠偏；不是阶段通过或无变化阻塞复验",
+  "step0": {
+    "status_commit_reference_count": 19,
+    "references": [
+      "ac6d129",
+      "efab02a",
+      "6d6e00a",
+      "33cc9f9",
+      "ae133b1",
+      "ca054c3",
+      "f5a04ca",
+      "209004f",
+      "7f2dbc4",
+      "39dcb4b",
+      "2d7b32b",
+      "f3b2ca8",
+      "f6bc3c7",
+      "241fb6a",
+      "74f01e6",
+      "604f732",
+      "7510a82",
+      "c46cafd",
+      "3100fdf"
+    ],
+    "all_references_in_start_head": true,
+    "accepted_track_pending_commit": false
+  },
+  "source_comparisons": {
+    "track5": {
+      "prior_evidence": "coordinator/TRACK5-GOAL-INTEROP-EVIDENCE.json",
+      "compared_file_count": 15,
+      "changed_paths": [],
+      "source_sha256": {
+        "projects/track5-integration/package/__init__.py": "eb06b190e5699071e778d954033b074468a10e37cf9127c72067728939eafe36",
+        "projects/track5-integration/package/__main__.py": "8c4d5127f3a4992f8b196f4d56b71fae7ae93063a211ae9dd4a4a74128c51dbe",
+        "projects/track5-integration/package/agentspec.py": "1925761977554dae8bc8bfe377df3c091d08e3c90275dca5df2b1e17f8fb4b61",
+        "projects/track5-integration/package/build_real.py": "b3815e589eff67aba47ad12f4bd5bf54d16155711790366dca8bcab5b5d532e5",
+        "projects/track5-integration/tests/test_component_loader.py": "413b76608bcbece1e7c7dc89ddc8ca6a8b9bba94037cff7e940a152c9b44c33e",
+        "projects/track5-integration/tests/test_component_transaction.py": "d34ba737268c7bfdf6ecee1be854892fe0038c374e16047adc7a443801aba3b9",
+        "projects/track5-integration/tests/test_distribution_copy.py": "5847ee6a58c3d6097f2be9cd344daf85f8352975878ac83926645fa32a5b4753",
+        "projects/track5-integration/tests/test_dynamic_entrypoint.py": "11eb241926833f17ae8339bd53842dd1da509ecf90fdd6be606044f6e3df2670",
+        "projects/track5-integration/tests/test_executable_entry.py": "f7f02e2986d4c19a60eb4d9e0960b83ffa124da3482de6d5a4f3fbd495590592",
+        "projects/track5-integration/tests/test_package_entry.py": "079305b733360c03b2f9afb9df231767c21a64734e29a6c8afcc526dee75ddf0",
+        "projects/track5-integration/tests/test_real_distribution.py": "55319d84d47dab51ef9fb6b789844203c478512e224ebf7b0ef4fc62fcd12e15",
+        "projects/track5-integration/tests/test_workflow_integration.py": "dc6de06b2d0f144d3fe0a1842efcf26d8c4527ece30ba71d2cc5b251fb6344f2",
+        "projects/track2-cli-enforce/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "projects/track4-blackboard-gate/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "projects/track4-blackboard-gate/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+      },
+      "previous_blocker_retested": false
+    },
+    "track6": {
+      "prior_evidence": "coordinator/TRACK6-S3-INSTALL-EVIDENCE.json",
+      "compared_file_count": 10,
+      "changed_paths": [
+        "projects/track6-demo/PROGRESS.md",
+        "projects/track6-demo/DEMO.md"
+      ],
+      "source_sha256": {
+        "projects/track6-demo/PROGRESS.md": "3fac72b16dd004ac742b92c51c6a6188d972b598bcd8b6d8ad2a0a915596cbba",
+        "projects/track6-demo/DEMO.md": "9d79e8bd366960ff48a36cf06c18b6b92fec0304f2ed1cc865ed5feb137d4e3f",
+        "projects/track6-demo/demo/s3-bootstrap/.agent/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+        "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/install.py": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/__init__.py": "06174c352587b13669f16fbe7fac133158511f71d7fd3972526acab16e08d8a4",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/agentspec_core.py": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+      },
+      "previous_blocker_retested": false
+    },
+    "track10": {
+      "prior_evidence": "coordinator/TRACK10-S3-EVIDENCE.json",
+      "compared_file_count": 7,
+      "changed_paths": [
+        "projects/track10-bootstrap/BOOTSTRAP.md",
+        "projects/track10-bootstrap/DELIVERY.md"
+      ],
+      "source_sha256": {
+        "projects/track10-bootstrap/bootstrap.py": "c6e2cf82651ebabd56ff343b350daf43b1c11e34ecf78279e6bec20bef81bf9c",
+        "projects/track10-bootstrap/tests/test_bootstrap.py": "ca2a6c1be655e22023328d65ff756452688325969d9b6ebecb9576f45f247efa",
+        "projects/track10-bootstrap/BOOTSTRAP.md": "55270f8104c99a33790f23d652f8ce90a792d730a6c8cfadc46f908dd0206cb1",
+        "projects/track10-bootstrap/DELIVERY.md": "4ea093d3240d964141175f2244bdbfcdbdda251053ddb853bbf4dfa3e4805cff",
+        "projects/track10-bootstrap/SPEC.md": "b786eb98f24ab42bcd8c89a55bab44a2035bfb814a2bcc6a2ad020936a19270d",
+        "projects/track10-bootstrap/CONTRACT.md": "2a6c2757fd19f9f3c69b5cf3208a5ee6ca687a5d3dfdea799a1145f3ab39f693",
+        "projects/track10-bootstrap/DECISIONS.md": "715ad9e82d831f61e0cce9306edcc44fb0efea45582d5eaafdb03279748e38d2"
+      },
+      "previous_blocker_retested": false
+    }
+  },
+  "static_findings": {
+    "project_directory": "projects/track6-demo/demo/s3-bootstrap",
+    "project_modou_package_exists": false,
+    "installed_python_files": [
+      ".agent/tools/modou/agentspec.py"
+    ],
+    "probe_path": "projects/track6-demo/demo/probe_s2_hierarchy.py",
+    "probe_sha256": "9285282d1ab858929c1aeba371fcda6a26142bd0fbba2fb45e968652fc1554ad",
+    "probe_runtime_path_assignment_line": 11,
+    "probe_external_sys_path_insertion_line": 18,
+    "probe_import_line": 19,
+    "progress_blocker_lines": [
+      3,
+      7
+    ],
+    "demo_blocker_lines": [
+      7,
+      25,
+      27
+    ],
+    "historical_project_import_failure_evidence": "coordinator/TRACK6-S3-INSTALL-EVIDENCE.json",
+    "historical_G_goal_failure_evidence": "coordinator/TRACK5-GOAL-INTEROP-EVIDENCE.json",
+    "historical_failures_rerun_this_round": false
+  },
+  "cleanup_target_tests_diff": "",
+  "frozen_track2_track4_implementation_diff": "",
+  "directive": "projects/track6-demo/AUTOMATION.md",
+  "directive_heading": "【主智能体指令 2026-12-24】双阻塞状态与执行顺序纠偏",
+  "directive_line": 92,
+  "commands_executed_for_stage_acceptance": [],
+  "unittest_count": 0,
+  "full_suite_runs": 0,
+  "stage_acceptance_passed": false,
+  "track_code_or_tests_edited_by_coordinator": false,
+  "contract_edited": false,
+  "excluded_from_commit": [
+    "existing track6 implementation/tests/docs/progress changes",
+    "runtime projects",
+    "logs/",
+    "state/",
+    ".codex-home/",
+    ".session-started",
+    "keys",
+    "temporary directories",
+    "coordinator/ROUNDS.md"
+  ],
+  "coordination_commit": "55585ff"
+}

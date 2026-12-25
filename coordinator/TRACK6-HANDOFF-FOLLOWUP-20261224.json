@@ -1,0 +1,202 @@
+{
+  "date": "2026-12-24",
+  "recorded_at_utc": "2026-12-24T20:34:31.395277+00:00",
+  "start_head": "9f541aa6adbd779fc7aea624cf7f4f42ef3805b4",
+  "scope": "仅 track6 既有接入纠偏落实核对及去重；未验收新阶段、未重新执行旧 probe 或全量。",
+  "step0": {
+    "status_valid_commit_refs": 60,
+    "all_in_HEAD": true,
+    "missing": [],
+    "index_empty": true
+  },
+  "required_reading": [
+    "coordinator/STATUS.md",
+    "coordinator/ROUNDS.md last 3 records",
+    "DECISIONS.md rulings 9-12",
+    "PLAN.md stage definitions",
+    "projects/*/PROGRESS.md first 10 lines (13 projects)",
+    "supervisor.py:90-129"
+  ],
+  "queue_monitor_only": {
+    "track7": {
+      "baseline": "coordinator/TRACK7-S1-EVIDENCE.json",
+      "key": "source_sha256_after",
+      "count": 10,
+      "unchanged": 10,
+      "changed": []
+    },
+    "track9": {
+      "baseline": "coordinator/TRACK9-S2-RECHECK-EVIDENCE.json",
+      "key": "source_sha256_after",
+      "count": 7,
+      "unchanged": 7,
+      "changed": []
+    },
+    "track5": {
+      "baseline": "coordinator/TRACK5-GOAL-INTEROP-ACCEPTANCE.json",
+      "key": "final_accepted_source_sha256",
+      "count": 48,
+      "unchanged": 48,
+      "changed": []
+    },
+    "track11": {
+      "baseline": "coordinator/TRACK11-S1-EVIDENCE.json",
+      "key": "source_sha256_after",
+      "count": 34,
+      "unchanged": 34,
+      "changed": []
+    },
+    "track10-bootstrap": {
+      "baseline": "coordinator/TRACK12-TRACK1-HANDOFF-FOLLOWUP-EVIDENCE.json",
+      "key": "source_sha256",
+      "count": 7,
+      "unchanged": 7,
+      "changed": []
+    },
+    "track12-e2e-tests": {
+      "baseline": "coordinator/TRACK12-TRACK1-HANDOFF-FOLLOWUP-EVIDENCE.json",
+      "key": "source_sha256",
+      "count": 15,
+      "unchanged": 15,
+      "changed": []
+    },
+    "track6_source_sha256_after": {
+      "baseline": "coordinator/TRACK6-GOAL-INTEROP-HANDOFF.json",
+      "key": "source_sha256_after",
+      "count": 21,
+      "unchanged": 21,
+      "changed": []
+    },
+    "track6_protected_scene_sha256_after": {
+      "baseline": "coordinator/TRACK6-GOAL-INTEROP-HANDOFF.json",
+      "key": "protected_scene_sha256_after",
+      "count": 51,
+      "unchanged": 50,
+      "changed": [
+        {
+          "path": "projects/track6-demo/demo/s3-bootstrap/s3-evidence/hierarchy-commands.json",
+          "baseline_sha256": "7c88accee91c6a6b0f4b3da21684684486f68b0e898eed19193e62f121275eee",
+          "current_sha256": "e5a1ce52d090d83f53f1bd1cfce510f9068d049c2a2bbd85ca3dc117691fe920"
+        }
+      ]
+    }
+  },
+  "monitor_baseline": "coordinator/QUEUE-POST-HANDOFF-20261224.json",
+  "monitored_source_comparison": {
+    "count": 158,
+    "unchanged": 157,
+    "changed": [
+      {
+        "path": "projects/track6-demo/demo/s3-bootstrap/s3-evidence/hierarchy-commands.json",
+        "baseline_sha256": "7c88accee91c6a6b0f4b3da21684684486f68b0e898eed19193e62f121275eee",
+        "current_sha256": "e5a1ce52d090d83f53f1bd1cfce510f9068d049c2a2bbd85ca3dc117691fe920"
+      }
+    ]
+  },
+  "track6": {
+    "state": "S3-BLOCKED",
+    "project_modou_exists": false,
+    "builder_and_upstream_sources_unchanged": true,
+    "probe_path": "projects/track6-demo/demo/probe_s2_hierarchy.py",
+    "probe_sha256": "3764f8aa3cf99fa3afea7f9e7630ee8e28db45fb02a27f0f5b8e1b11cfad45cc",
+    "probe_uses_old_handoff_runtime": true,
+    "probe_source_evidence_lines": [
+      11,
+      30,
+      31
+    ],
+    "commands_record": {
+      "path": "projects/track6-demo/demo/s3-bootstrap/s3-evidence/hierarchy-commands.json",
+      "sha256": "e5a1ce52d090d83f53f1bd1cfce510f9068d049c2a2bbd85ca3dc117691fe920",
+      "entry_count": 139,
+      "tail_command_kinds": [
+        [
+          "assess",
+          "--trigger-kind",
+          "s3-bootstrap",
+          "--json"
+        ],
+        [
+          "check",
+          "--json"
+        ],
+        [
+          "check",
+          "--json"
+        ],
+        [
+          "report"
+        ]
+      ],
+      "tail_exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "worker_record_only": true,
+      "coordinator_executed_these_commands": false
+    },
+    "worker_recorded_report_summary": {
+      "task_count": 3,
+      "task_status_counts": {
+        "pending": 2,
+        "claimed": 0,
+        "doing": 0,
+        "review": 0,
+        "done": 0,
+        "blocked": 1
+      },
+      "blackboard_event_count": 8
+    },
+    "new_report_paths_relative_to_handoff_snapshot": [
+      "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-201926.json"
+    ],
+    "note": "51 份历史受监控文件中仅命令记录摘要变化；这是已存在记录的静态读取，未据此认定全部变更都产生于本轮，也未据此断言清单外运行态不变。PROGRESS:6 的 233 tests/5.197s 仅为轨内自报。"
+  },
+  "existing_instruction": {
+    "path": "projects/track6-demo/AUTOMATION.md",
+    "lines": [
+      101,
+      118
+    ],
+    "sha256": "bc37b9d9dac0287c6086d559667372cd158d17e344731a877959d74fae827d27",
+    "upstream_accepted_commit": "f04fa94",
+    "handoff_correction_commit": "cc7b600",
+    "deduplication": "既有指令已明确项目包构建、切换旧 probe 来源、停止无变化复跑及 READY 前唯一全量；不重复追加相同指令。"
+  },
+  "monitor_only_other_tracks": {
+    "track2_implementation_tests_diff": [],
+    "track4_diff": [],
+    "track3_target_tests_diff": [],
+    "track13_diff": [
+      "projects/track13-release/PROGRESS.md"
+    ],
+    "track10_root_lock_exists": false
+  },
+  "coordinator_unittest_count": 0,
+  "full_suite_runs": 0,
+  "stage_acceptance_passed": false,
+  "new_READY": false,
+  "new_instruction_targets": [],
+  "coordinator_edited_track_files": false,
+  "live_probe_init_resume_check_report_executed": false,
+  "result": "track6 项目包及来源切换仍缺失；新命令记录不构成 S3 进展。仅核对并沿用本轨原纠偏，其他无变化轨跳过。",
+  "next_action": "先做第0步；track6 实际包/来源无变化时跳过旧 probe，轮换 track12 原 track3 九项实际目标差异，再看 track10 共享 CLI 兼容变更。",
+  "commit_paths": [
+    "coordinator/STATUS.md",
+    "coordinator/TRACK6-HANDOFF-FOLLOWUP-20261224.json"
+  ],
+  "excluded_from_commit": [
+    "coordinator/ROUNDS.md",
+    "all existing track modifications",
+    "runtime directories and reports",
+    "logs/",
+    "state/",
+    ".codex-home/",
+    ".session-started",
+    "keys",
+    "temporary directories"
+  ],
+  "push_performed": false
+}
