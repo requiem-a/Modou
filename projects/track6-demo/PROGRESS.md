@@ -1,0 +1,585 @@
+# PROGRESS — track6-demo
+
+- 2026-12-17 实现 demo 授权评估入口 `demo/router.py`：off 仅接受明确指令、observe 只记录 would-accept、auto 仅规则匹配时接受；未知模式报错。新增 4 个授权正反例测试，`python3 -m unittest discover -s tests`：4 项通过。
+- 2026-12-17 将授权评估接入 `route_trigger`：仅 accepted 决策调用票据创建器，observe 与拒绝返回空票据。新增授权/拒绝正反例；`python3 -m unittest discover -s tests`：6 项通过。
+- 2026-12-17 新增 `make_ticket`：校验任务卡必要字段、T-四位编号、pending 状态及验收条件，并将授权依据拷贝进任务卡；正反例覆盖缺字段/无验收/坏编号。`python3 -m unittest discover -s tests`：8 项通过。
+- 2026-12-17 将 `route_trigger` 和 `make_ticket` 贯通：规则匹配后生成完整 pending 任务卡，卡内保留 mode/rule_id/approved_by；observe/拒绝仍不调用建票器。`python3 -m unittest discover -s tests`：8 项通过。
+- 2026-12-17 补任务卡边界校验：字段容器、文本字段、严格整数层级、deps/acceptance 列表、parent 类型，以及授权字段完整性；拒绝 bool 冒充 level=1。`python3 -m unittest discover -s tests`：9 项通过。
+- 2026-12-17 新增 `assign_subtask` 分派门：要求父票为一级、子票 level=2 且 parent 指向父票，领域一致，owner 符合二级会话名；覆盖成功及错误 owner/parent 反例。`python3 -m unittest discover -s tests`：10 项通过。
+- 2026-12-17 新增 `demo/workflow.py`，把触发授权、G-0001 主目标、一级任务及二级派单串为演示任务流；observe/拒绝不进入分派。覆盖 auto/off/observe、JSON 序列化及分派失败路径。`python3 -m unittest discover -s tests`：14 项通过。
+- 2026-12-17 增加黑板 SHA-256 链：演示输出 trigger/assess/任务创建事件及 JSONL，`verify_chain` 检测篡改；observe/拒绝也留评估事件但不含建票事件。篡改反例初次未改变原值，修正为实际改写后验证。`python3 -m unittest discover -s tests`：15 项通过。
+- 2026-12-17 `verify_chain` 增加黑板事件必填字段、会话名、事件类型、任务 ID、时间戳及时序校验；用重算哈希的非法事件确认 schema gate 生效。`python3 -m unittest discover -s tests`：16 项通过。
+- 2026-12-17 新增 `claim_task` 领取门：只接受 pending 任务，二级任务要求父票已 active，所有依赖必须存在且 done；返回 claimed 副本，不修改输入票据。覆盖父票未启动、依赖未完成/缺失、坏依赖格式、重复领取及成功路径。`python3 -m unittest discover -s tests`：18 项通过。
+- 2026-12-17 新增 `verify_task` 验证门：只允许 claimed/doing 任务进入 review；逐条匹配 acceptance 的 cmd/退出码/可选输出片段，并将 evidence 附到返回副本。覆盖缺证据、失败码、输出不符、bool 退出码及非法状态。`python3 -m unittest discover -s tests`：20 项通过。
+- 2026-12-17 新增 `execute_acceptance`：标准库子进程实际运行验收命令，捕获退出码及尾部输出并接入 `verify_task`；覆盖真实命令、空命令及未领取任务反例。`python3 -m unittest discover -s tests`：22 项通过。
+- 2026-12-17 新增 `run_demo`：获准后领取一级/二级任务，实际执行独立 greeting 示例的 2 项验收测试，记录 claim/progress/test/review 哈希链事件；验证失败保留证据与 doing 状态，observe/拒绝不执行。独立验收目录避免集成测试递归调用自身。`python3 -m unittest discover -s tests`：25 项通过（含子进程实际运行 2 项示例测试）。
+- 2026-12-17 新增 `complete_task` 完成门：仅 review 可到 done，taskId 必须匹配，dispatchId 使用 demo 本地正整数尝试序号并严格匹配当前票据；完成前重新核验全部 evidence。新增 4 项测试，覆盖真实命令证据、过期/错误/缺失尝试、缺失/失败证据、非法状态及输入不变。`python3 -m unittest discover -s tests`：29 项通过。
+- 2026-12-17 将 done 门接入 `run_demo`：领取时固化 dispatchId=1，claim 事件记 taskId+dispatchId；验证通过后再调用 `complete_task` 并追加 done，尝试号被替换则拒绝完成。更新成功/过期尝试工作流测试。`python3 -m unittest discover -s tests`：30 项通过。
+- 2026-12-17 新增交付报告构造/校验：仅 done 任务可生成报告，携带 taskId、dispatchId、验收条件、evidence、自动化规则来源和交付时间；`run_demo` 追加 deliver 事件并输出报告。覆盖报告正例、未 done、坏证据及 schema 反例。`python3 -m unittest discover -s tests`：32 项通过。
+- 2026-12-17 新增 follow-up 直达路由：交付报告纳入 worker 会话；`route_followup` 校验报告与非空消息，返回原 worker、taskId、dispatchId 路由事件，`run_demo` 可选择追加 followup 黑板事件。验证成功直达及坏报告/空消息拒绝。`python3 -m unittest discover -s tests`：34 项通过。
+- 2026-12-17 新增 `DEMO.md`：可执行复现入口、授权来源、黑板事件及报告字段说明，明确内存模拟、功能预置、无隔离/持久化/重试和上级未汇总完成等边界。验证：主测试 34 项通过、示例测试 2 项通过，提取文档代码块实际运行并验证交付及 followup 产物通过。
+- 阶段锚点：stage=commit，demo-docs-v1 已完成；模块含授权建票/分派领取、真实验收、双键完成门、内存黑板哈希链、交付与跟进事件，复跑可跳过本阶段文档创建。
+- 2026-12-17 深化 `validate_report`：严格任务编号/二级 worker 命名、带时区的合法交付时间、验收及 evidence 字段类型，并复用验证门重查命令匹配/退出码/输出片段/重复命令；followup 同步拒绝不符合验收要求的报告。先复现命令错配报告误获准，再修复；新增 3 项边界测试。`python3 -m unittest discover -s tests`：37 项通过。
+- 2026-12-17 跟进路由增加当前 done 任务与黑板上下文校验：报告 worker/taskId/dispatchId/验收及证据须匹配任务，并匹配哈希链中该任务最新 deliver 记录；缺上下文、换 worker/尝试号、坏链或过期报告均拒绝。工作流传入上下文；新增 4 项正反例。`python3 -m unittest discover -s tests`：41 项通过。
+- 下一步：补黑板校验面对非字符串事件类型、坏记录容器及重签输入的边界，确保非法数据返回失败而非异常。
+- 契约疑问：共享契约是否明确要求哈希小写、或允许大小写等价表示，待主会话裁决；本轨暂保留既有小写生成及精确匹配行为，未修改共享接口。
+- 2026-12-17 补黑板边界校验：`validate_events` 拒绝非列表/元组容器及不可哈希事件类型，时间戳解析异常安全返回 False；`chain_events` 重签时忽略旧 hash/prev_hash，保持幂等且不改输入；`verify_chain` 捕获不可序列化/非法 Unicode 额外字段。新增 4 项边界测试，`python3 -m unittest discover -s tests`：45 项通过。
+- 下一步：补 `chain_events` 面对空值、坏事件及非可序列化字段的输入契约测试，决定是否统一返回失败或保留异常。
+- 2026-12-17 收紧 `chain_events` 输入契约：非列表/元组、坏事件记录及不可 JSON 序列化字段统一返回 None；保留合法事件链与重签幂等行为。新增 1 项输入边界测试，`python3 -m unittest discover -s tests`：46 项通过。
+- 下一步：检查工作流对 `chain_events` 失败哨兵的处理，补调用方防御测试或记录契约疑问。
+- 2026-12-17 加强工作流黑板失败防御：新增 `_require_chain`，`chain_events` 返回 None 时由 `prepare_demo`/`run_demo` 显式抛出 `ValueError`，避免生成不可用黑板或后续 None 解引用；新增调用方失败测试，`python3 -m unittest discover -s tests`：47 项通过。
+- 下一步：检查 `run_demo` 在跟进前后重复重签黑板的失败路径，补 followup 阶段哨兵防御测试。
+- 2026-12-17 补 `run_demo` 跟进阶段黑板失败防御：模拟首次建链成功、followup 前重签失败时，`_require_chain` 显式抛出 `ValueError`，避免向跟进路由传入空链；新增 1 项调用方测试，`python3 -m unittest discover -s tests`：48 项通过。
+- 下一步：审查工作流 `blackboard_jsonl` 在最终建链失败时的错误传播，补序列化输出边界测试。
+- 2026-12-17 补最终黑板序列化边界：模拟跟进工作流最终重签失败时，`run_demo` 在构造 `blackboard_jsonl` 前显式抛出 `ValueError`，不会返回半成品 JSONL；新增 1 项测试，`python3 -m unittest discover -s tests`：49 项通过。
+- 下一步：复核 `prepare_demo` 空黑板/observe 分支的 JSONL 输出契约，补空事件链一致性测试。
+- 2026-12-17 复核 observe/拒绝分支黑板 JSONL：确认空任务仍保留 trigger/assess 事件，JSONL 逐行可逆；补 `chain_events([])`/`verify_chain([])` 空链一致性测试，`python3 -m unittest discover -s tests`：50 项通过。
+- 下一步：补时间戳同刻与时区偏移的黑板排序边界测试，确认 chronology 校验符合契约。
+- 2026-12-17 补黑板 chronology 边界：同一时刻事件、等价时区偏移均按非递减顺序接受；跨时区的更早瞬间被拒绝。新增 2 项时间戳测试，`python3 -m unittest discover -s tests`：52 项通过。
+- 下一步：补带 `Z`、分数秒及无效时区格式的时间戳测试，固定 ISO 解析边界。
+- 2026-12-17 固定黑板时间戳解析边界：补带 `Z`、分数秒、无效时区、无时区及非日期文本测试，确认仅带时区的 ISO 时间戳可通过；`python3 -m unittest discover -s tests`：54 项通过。
+- 下一步：检查事件额外字段的键类型与排序，补混合键导致 JSON canonicalization 异常时的失败测试。
+- 2026-12-17 补黑板 canonical JSON 键边界：混合字符串/整数键导致排序异常时 `chain_events` 返回 None；纯整数键按 JSON 规则可重算并通过验证；篡改记录加入非字符串顶层键会被 `verify_chain` 拒绝。新增 2 项测试，`python3 -m unittest discover -s tests`：56 项通过。
+- 下一步：检查黑板哈希字段类型与长度校验，补非字符串/错误长度 hash 和 prev_hash 的失败测试。
+- 2026-12-17 收紧黑板哈希字段校验：`verify_chain` 要求 `hash` 与 `prev_hash` 为 64 字符字符串并严格匹配链值；补 None、短字符串等非法类型/长度测试，`python3 -m unittest discover -s tests`：57 项通过。
+- 下一步：补十六进制字符约束测试，拒绝长度正确但含非十六进制字符的哈希。
+- 2026-12-17 增加黑板哈希十六进制约束：`verify_chain` 使用 64 位小写十六进制正则校验 `hash`/`prev_hash`，拒绝长度正确但含非十六进制字符的值；新增 1 项反例测试，`python3 -m unittest discover -s tests`：58 项通过。
+- 下一步：补大写十六进制哈希兼容性测试并确认契约是否要求固定小写输出。
+- 2026-12-18 补哈希大小写边界：原始双记录链验证通过，分别将首条 hash、第二条 prev_hash 改成实际不同的大写值后均被拒绝；记录大小写契约疑问，保留现有实现。新增 1 项正反例测试，python3 -m unittest discover -s tests：59 项通过。
+- 下一步：检查含 Unicode 行分隔符的跟进消息能否保持黑板 JSONL 逐行可解析，补真实消息往返边界。
+- 2026-12-18 修复黑板 JSONL Unicode 行分隔符问题：JSONL 输出使用 ASCII 转义，将 U+0085/U+2028/U+2029 保留在单条记录内；新增跟进原消息往返和链验证测试。初测复现 14 条记录被拆成 17 行，修复后 python3 -m unittest discover -s tests：60 项通过。
+- 下一步：补验收输出含相同行分隔符时的交付报告及 JSONL 往返测试，确认执行证据完整保留。
+- 2026-12-18 补验收证据 Unicode 行分隔符往返测试：模拟命令输出含 U+0085/U+2028/U+2029，确认交付报告保留原 evidence、黑板 JSONL 行数与记录一致、哈希链有效且 test/deliver 消息均可解析还原；python3 -m unittest discover -s tests：61 项通过。
+- 下一步：检查验证失败路径中的异常输出含行分隔符时是否仍保持 JSONL 行完整。
+- 2026-12-18 补验证失败证据 Unicode 行分隔符测试：模拟 exit=1 且 output_tail 含 U+0085/U+2028/U+2029/换行，确认任务保留 doing/evidence、无 delivery/followup，黑板 JSONL 可逐行还原且链验证通过；python3 -m unittest discover -s tests：62 项通过。
+- 下一步：检查普通进度/审核错误消息含控制字符时的 JSONL 往返，避免异常文本破坏事件记录。
+- 2026-12-18 补审核错误控制字符往返测试：模拟验证异常消息含 U+0085/U+2028/U+2029/换行，确认 review 事件 JSONL 逐行可还原、哈希链有效，任务保持 doing；python3 -m unittest discover -s tests：63 项通过。
+- 下一步：检查完成门拒绝消息含控制字符时的 note 事件 JSONL 往返。
+- 2026-12-18 补完成门拒绝控制字符往返测试：模拟 complete_task 异常含 U+0085/U+2028/U+2029/换行，确认 note 事件 JSONL 可逐行还原且链验证通过，任务保持 review、无 delivery；python3 -m unittest discover -s tests：64 项通过。
+- 下一步：检查成功路径 done/deliver 消息中的控制字符（例如报告 source/title）是否仍能安全输出 JSONL。
+- 2026-12-18 补成功交付报告控制字符往返测试：模拟 title/source 含 U+0085/U+2028/U+2029/换行，确认 validate_report 通过、deliver 消息 JSONL 逐行还原、哈希链有效且报告字段保持原值；python3 -m unittest discover -s tests：65 项通过。
+- 下一步：检查 followup 消息与交付报告同时含控制字符时的最终 JSONL 往返。
+- 2026-12-18 补交付与 followup 同时含控制字符的 JSONL 往返测试：模拟报告 title/source 与跟进 message 含 U+0085/U+2028/U+2029/换行，确认最终记录逐行还原、deliver/followup 消息一致且哈希链有效；python3 -m unittest discover -s tests：66 项通过。
+- 下一步：检查 JSONL 输出中的 ASCII 转义是否与 DEMO 文档示例和字段说明一致。
+
+- 2026-12-18 校验 DEMO.md 复现代码块：提取并执行 auto/observe 工作流示例成功，交付报告与 followup 断言、JSONL 逐行解析及哈希链验证均通过；完整测试 `python3 -m unittest discover -s tests`：66 项通过。
+- 下一步：为 DEMO.md 复现代码块增加自动化回归测试，防止文档示例与工作流行为漂移。
+
+- 2026-12-18 新增 `tests/test_demo_docs.py`：自动提取并执行 DEMO.md 的 Python 复现代码块，校验交付、followup、JSONL 逐行解析与哈希链断言，防止文档示例漂移；`python3 -m unittest discover -s tests`：67 项通过。
+- 下一步：继续补文档代码块边界检查，确保示例命令与仓库测试入口保持一致。
+
+- 2026-12-18 扩展 `tests/test_demo_docs.py`：校验 DEMO.md 两个 bash 代码块存在，测试命令与支持的 unittest 入口一致，Python 复现入口仍可执行；`python3 -m unittest discover -s tests`：68 项通过。
+- 下一步：审查 DEMO.md 字段说明与实际输出键，补文档契约一致性测试。
+
+- 2026-12-18 增加 DEMO.md 字段契约回归测试：运行 `run_demo` 对照文档声明的顶层、delivery、followup、blackboard 字段；补齐文档中的反引号字段说明。首次缺失字段断言失败后修正文档，`python3 -m unittest discover -s tests`：69 项通过。
+- 下一步：继续检查 DEMO.md 事件类型顺序与实际黑板链是否一致。
+
+- 2026-12-18 增加 DEMO.md 事件顺序回归测试：运行带 followup 的真实工作流，校验文档声明的 trigger→assess→claim→test→review→done→deliver→followup 顺序与黑板事件一致，并确认各事件类型均有文档说明；`python3 -m unittest discover -s tests`：70 项通过。
+- 下一步：检查 DEMO.md 对 observe/off 分支行为的说明与实际授权结果一致。
+
+- 2026-12-18 增加 DEMO.md 授权模式回归测试：验证 observe 仅返回 would-accept 且不建票，auto 的 matched=False 拒绝，off 需 explicit=True 才接受并生成三级任务；文档模式说明与实际 Router 结果一致。首次测试修正 off 默认 matched=True 的误用后，`python3 -m unittest discover -s tests`：71 项通过。
+- 下一步：检查 DEMO.md 当前边界描述与返回对象中的内存/持久化限制一致。
+
+- 2026-12-18 增加 DEMO.md 边界说明回归测试：确认文档声明单进程内存模拟、未实现会话登记/隔离目录/常驻 Router/自动重试/Watchdog、JSONL 不落盘且无 blackboard.head 崩溃恢复，与 `run_demo` 返回对象结构一致；`python3 -m unittest discover -s tests`：72 项通过。
+- 下一步：检查 DEMO.md 关于一级/主目标未汇总与交付范围的说明。
+
+- 2026-12-18 增加 DEMO.md 交付范围回归测试：确认文档声明一级任务/主目标尚未汇总、交付报告只代表二级任务，并校验实际层级状态、delivery taskId/worker/dispatchId 与二级票一致；`python3 -m unittest discover -s tests`：73 项通过。
+- 下一步：检查 DEMO.md 验收失败与 done 门限制说明，补失败路径文档契约测试。
+
+- 2026-12-18 增加 DEMO.md 失败路径/完成门回归测试：模拟验收失败确认二级票保留 doing/evidence、无 done/delivery；模拟 dispatchId 过期确认 done 门拒绝完成并无交付，且文档对应说明存在；首次测试修正验证替身需保留 review 状态后，`python3 -m unittest discover -s tests`：74 项通过。
+- 下一步：检查 DEMO.md followup 路由限制与失败任务不跟进的行为说明。
+
+- 2026-12-18 增加 DEMO.md followup 路由回归测试：失败验收无 delivery/followup，成功交付后路由目标与 taskId/dispatchId 均直达原二级 worker，空消息被拒绝；文档边界说明一致，`python3 -m unittest discover -s tests`：75 项通过。
+- 下一步：检查 DEMO.md 复现入口中的 followup 消息 Unicode 行分隔符说明与 JSONL ASCII 转义行为。
+
+- 2026-12-18 增加 DEMO.md JSONL ASCII 转义回归测试：使用包含 U+0085/U+2028/U+2029/换行的 followup 消息，确认 JSONL 不含原始行分隔符、逐行 json.loads 可还原消息且记录数不变；文档 ASCII 转义说明一致，`python3 -m unittest discover -s tests`：76 项通过。
+- 下一步：检查 DEMO.md 复现代码块是否显式验证 ASCII 转义和消息还原，补示例断言。
+- 2026-12-18 补 DEMO.md 可执行示例断言：要求 blackboard_jsonl 全为 ASCII、包含字面量 \u2028 转义且不含原始 U+2028，并沿用原消息还原与哈希链断言；现有文档代码块回归测试实际执行新增断言，`python3 -m unittest discover -s tests`：76 项通过。
+- 下一步：复核文档回归测试对示例 JSON 输出的独立校验，避免仅依赖示例自带断言。
+- 2026-12-18 加强现有文档复现测试：独立解析子进程 stdout 的完整 JSON，验证二级完成状态、交付报告及尝试号关联、ASCII JSONL 往返和哈希链、最终 followup 事件与原 worker/消息一致；复用现有测试，`python3 -m unittest discover -s tests`：76 项通过。
+- 下一步：核对示例输出中 deliver 事件与 delivery 报告的一致性，防止报告与黑板脱节。
+- 2026-12-18 加强 DEMO.md 复现结果回归校验：独立断言唯一 deliver 黑板事件的 session/task 与报告匹配，且事件 JSON 消息完整等于 delivery 报告；`python3 -m unittest discover -s tests`：76 项通过。
+- 下一步：检查示例中的 authorization 评估事件与顶层 assessment 一致。
+- 2026-12-18 加强现有文档复现测试：独立核对 assessment 的 auto/rule_id/approved_by/accept，唯一 assess 黑板事件的主会话、空任务引用及 decision 消息，并逐票比对 auth 与评估依据；`python3 -m unittest discover -s tests`：76 项通过。
+- 下一步：检查真实验收命令超时或启动失败时是否保留执行证据与黑板，补无人值守失败路径。
+- 2026-12-18 加强验收执行失败处理：`execute_acceptance` 将超时映射为 exit=124、进程启动 OSError 映射为 exit=127，保留命令及输出说明；补正反例并在 DEMO.md 记录契约，文档测试校验说明，`python3 -m unittest discover -s tests`：77 项通过。
+- 下一步：补工作流级超时/启动失败场景，验证失败证据写入黑板且不会误生成交付或 followup。
+- 2026-12-18 补工作流级超时/启动失败回归：模拟 `subprocess.run` 的 TimeoutExpired 与 FileNotFoundError，确认任务保留 doing/evidence（124/127）、test/review 黑板链完整且无 done/delivery/followup；`python3 -m unittest discover -s tests`：78 项通过。
+- 下一步：检查超时异常携带 bytes/stdout 时的输出尾部解码边界，补证据文本安全测试。
+- 2026-12-18 补超时输出 bytes 解码边界测试：注入含非法 UTF-8 字节的 stdout 与 bytes stderr，确认 timeout evidence 以替换字符安全解码并保留输出/超时标记；单测及 `python3 -m unittest discover -s tests`：79 项通过。
+- 下一步：检查子进程 stdout/stderr 合并尾部超过 2000 字符时的截断边界。
+- 2026-12-18 补验收输出截断边界：模拟 stdout 1600 字符与 stderr 800 字符，确认合并 evidence 的 output_tail 严格保留末尾 2000 字符及正确顺序；DEMO.md 补充截断契约，`python3 -m unittest discover -s tests`：80 项通过。
+- 下一步：检查多条 acceptance 命令中一条超时/启动失败后是否继续执行后续命令并分别记录 evidence。
+- 2026-12-18 补多命令验收失败隔离测试：第一条命令分别超时或启动失败时，确认 execute_acceptance 继续执行第二条并独立记录 124/127 与成功 evidence；DEMO.md 补充逐条执行契约及文档断言，`python3 -m unittest discover -s tests`：81 项通过。
+- 下一步：检查 evidence 中非字符串 stdout/stderr 返回值的健壮性，避免异常 mock 或平台差异中断无人值守流程。
+- 2026-12-18 收紧验收输出归一化：新增 `_output_text` 将 None、bytes（替换非法 UTF-8）及其他类型安全转为文本，再合并截断；补非字符串/bytes 正反例和 DEMO.md 契约说明，`python3 -m unittest discover -s tests`：82 项通过。
+- 下一步：检查多条 acceptance 中命令解析异常（引号不闭合等）是否会中断无人值守流程，补安全失败证据。
+- 2026-12-18 增加命令解析失败安全证据：`shlex.split` 引号/语法错误映射 exit=2、记录 parse 失败文本并继续后续验收；补正反例及 DEMO.md 说明，`python3 -m unittest discover -s tests`：83 项通过。
+- 下一步：检查 workflow 对解析失败 evidence 的黑板记录及交付抑制，补端到端无人值守路径。
+- 2026-12-18 补工作流命令解析失败回归：注入 exit=2/parse failed evidence，确认 test/review 事件完整写入哈希链，任务保持 doing 且不生成 done/delivery/followup；`python3 -m unittest discover -s tests`：84 项通过。
+- 下一步：检查 workflow 处理 execute_acceptance 返回空 evidence 或非法 evidence 时的安全失败，避免验证阶段异常中断。
+- 2026-12-18 补空/非法 evidence 工作流回归：注入空列表、None 和字典，确认 test/review 事件仍写入并可验链，任务保留 doing，且无 done/delivery/followup；DEMO.md 补充拒绝契约，`python3 -m unittest discover -s tests`：85 项通过。
+- 下一步：检查 evidence 列表中单条记录字段缺失或类型错误时的黑板记录与交付抑制。
+- 2026-12-18 扩展 malformed evidence 回归：覆盖缺失 exit、bool exit、None output_tail、重复 cmd 及非列表记录，确认逐项写入 test/review 后保持 doing 并抑制交付/跟进；`python3 -m unittest discover -s tests`：85 项通过。
+- 下一步：检查 malformed evidence 的控制字符/不可序列化值是否会破坏黑板 JSONL，补安全失败路径。
+- 2026-12-18 增强 malformed evidence 黑板安全：工作流 test 事件使用 `json.dumps(..., default=str)`，不可序列化 exit 等值转为字符串后仍可逐行解析验链；补 object evidence 端到端测试与 DEMO.md 说明，`python3 -m unittest discover -s tests`：86 项通过。
+- 下一步：检查 malformed evidence 的字符串化是否仅限审计消息，不影响任务原始 evidence 保留与验证拒绝。
+- 2026-12-18 明确 malformed evidence 的审计副本边界：工作流任务仍保留不可序列化的原始 object，直接复验继续拒绝；test 黑板消息仅保存字符串化副本，且无 done/delivery/followup；补文档契约断言，`python3 -m unittest discover -s tests`：86 项通过。
+- 下一步：检查 evidence 中自定义字符串化失败对象是否会中断无人值守黑板记录，补安全降级路径。
+- 2026-12-18 增加 evidence 字符串化失败降级：自定义 `__str__` 抛错时 test 审计消息写入 `<unserializable Type>` 类型标记，任务原始 evidence 保留并由验证门拒绝，黑板链/JSONL 及交付抑制均通过；`python3 -m unittest discover -s tests`：87 项通过。
+- 下一步：检查审计字符串化的类型标记在嵌套 evidence 与 ASCII JSONL 输出中是否保持可解析。
+- 2026-12-18 补嵌套 evidence 审计降级边界：字符串化失败对象嵌套于 dict/list 时仅在 test 消息中降为类型标记，ASCII JSONL 逐行还原且链有效，原始对象仍在任务证据中并被验证拒绝；`python3 -m unittest discover -s tests`：88 项通过。
+- 下一步：检查自定义字符串化返回非字符串值时 JSON 编码是否安全失败或需降级。
+- 2026-12-18 补 `__str__` 返回非字符串的 evidence 边界：审计序列化捕获 Python 类型错误并写入 `<unserializable NonString>`，原始对象保留、验证拒绝且无交付；`python3 -m unittest discover -s tests`：89 项通过。
+- 下一步：检查 evidence 中循环引用对象的审计序列化是否会中断无人值守流程，补循环引用降级路径。
+- 2026-12-18 增加循环 evidence 的审计安全降级：新增递归审计转换，将容器循环替换为 `<unserializable CircularReference>`，任务票保留原始循环引用，黑板 JSONL 可逐行还原且哈希链有效；补 DEMO 说明及回归断言，`python3 -m unittest discover -s tests`：90 项通过。
+- 下一步：检查循环引用与其他不可序列化值同时出现时审计转换是否稳定并保持类型标记。
+- 2026-12-18 补循环与不可字符串化值混合 evidence：审计消息分别保留 `CircularReference` 与对象类型标记，原始 evidence 引用不变、验证继续拒绝且无交付，`python3 -m unittest discover -s tests`：91 项通过。
+- 下一步：检查审计转换对 dict 非字符串键的稳定表示，避免键字符串化冲突导致黑板记录歧义。
+- 2026-12-18 修复审计映射键碰撞：含非字符串键的 dict 在 test 消息中转为 `<audit-mapping>` 有序键值对，整数键与字符串键均保留且 JSONL/哈希链有效；补文档和回归测试，`python3 -m unittest discover -s tests`：92 项通过。
+- 下一步：检查含非字符串键映射与循环引用同时出现时审计结构仍可解析且不丢值。
+- 2026-12-18 补非字符串键映射与循环引用混合回归：审计转换保留有序键值对并将嵌套循环替换为类型标记，原始引用不变、验证拒绝、黑板链有效；首次断言修正为映射值直接循环标记后，`python3 -m unittest discover -s tests`：93 项通过。
+- 下一步：检查映射键的自定义字符串化失败时审计键标记是否稳定可解析。
+- 2026-12-18 补映射键字符串化失败回归：自定义非字符串键抛错时审计键表示为类型标记，键值仍完整写入 JSONL/哈希链，任务原始键保留且无交付；同步 DEMO 说明，`python3 -m unittest discover -s tests`：94 项通过。
+- 下一步：检查审计映射遇到多个会字符串化为相同标记的非字符串键时是否保留所有条目。
+- 2026-12-18 补相同审计键标记边界：两个字符串化失败但互不相等的键在有序键值对中均保留，原始映射完整、黑板链有效且任务未交付；`python3 -m unittest discover -s tests`：95 项通过。
+- 下一步：检查多层非字符串键映射是否按层保持键类型与条目顺序。
+- 2026-12-18 补多层非字符串键映射回归：递归审计在每层输出 `<audit-mapping>` 键值对，保留整数键类型与插入顺序，JSONL/哈希链有效且任务仍拒绝交付；`python3 -m unittest discover -s tests`：96 项通过。
+- 下一步：检查非字符串键映射中 tuple/list 等复合键的审计表示是否稳定。
+- 2026-12-18 补 tuple 复合键审计回归：非字符串复合键记录类型与稳定字符串值，键值未丢失、JSONL/哈希链有效且任务仍拒绝交付；同步 DEMO 说明，`python3 -m unittest discover -s tests`：97 项通过。
+- 下一步：检查复合键包含不可字符串化元素时的键审计降级。
+- 2026-12-18 补复合键不可表示成员边界：tuple 键 repr 失败时审计键降级为 `<unserializable tuple>` 类型标记，原始复合键和值保留、黑板链有效且任务不交付；`python3 -m unittest discover -s tests`：98 项通过。
+- 下一步：检查审计映射中 frozenset 等无序复合键的表示是否确定性，避免同值不同顺序导致审计漂移。
+- 2026-12-18 增加 frozenset 键确定性审计：元素按类型和值排序后记录，构造顺序不同仍生成相同 test 消息，JSONL/哈希链有效；补 DEMO 说明与回归测试，`python3 -m unittest discover -s tests`：99 项通过。
+- 下一步：检查 frozenset 键含不可字符串化元素时排序与类型标记是否稳定。
+- 2026-12-18 补 frozenset 不可字符串化成员回归：成员降级为类型标记后仍按类型/值稳定排序，不同构造顺序生成相同审计消息，`python3 -m unittest discover -s tests`：100 项通过。
+- 下一步：检查审计转换中的浮点特殊值（NaN/Infinity）是否满足 JSONL 可解析与稳定哈希要求。
+- 2026-12-18 规范化非有限浮点审计值：NaN、正负 Infinity 转为 `<nonfinite float ...>` 字符串标记，黑板 JSONL 不含非标准数值、逐行解析与哈希链有效；补 DEMO 说明与回归测试，`python3 -m unittest discover -s tests`：101 项通过。
+- 下一步：检查非有限浮点值位于 frozenset 键或映射键审计时的标记排序稳定性。
+- 2026-12-18 补 frozenset 非有限浮点键成员回归：键成员统一经过审计转换，Infinity 变为 `<nonfinite float inf>` 并按类型/值排序，不同构造顺序消息一致、JSONL/哈希链有效；修正排序断言后，`python3 -m unittest discover -s tests`：102 项通过。
+- 下一步：检查普通 dict 中浮点键（含非有限值）是否进入稳定键值对审计。
+- 2026-12-18 补普通 dict 浮点键审计：非有限浮点键改用 `<nonfinite float ...>` 标记，有限浮点键保持原字符串值，所有键值完整进入有序审计消息且链验证通过；`python3 -m unittest discover -s tests`：103 项通过。
+- 下一步：检查浮点键 NaN 的重复键语义与审计条目是否稳定。
+- 2026-12-18 补重复 NaN 映射键边界：两个不同 NaN 键的两组值均保留在有序审计条目中，原始字典可分别查询、JSONL/哈希链有效且不交付；`python3 -m unittest discover -s tests`：104 项通过。
+- 下一步：检查映射审计键同类型同标记的稳定排序是否需保留原插入顺序。
+- 2026-12-18 明确同类型同标记键顺序契约：映射审计保留原插入顺序，重复 NaN/失败字符串化键的回归已覆盖并同步 DEMO 文档；`python3 -m unittest discover -s tests`：104 项通过。
+- 下一步：检查 bool/int 等 Python 等价键在审计映射中的类型与条目保留。
+- 2026-12-18 补 bool/int 等价键语义回归：按 Python 字典覆盖规则仅保留一个数值键条目，键类型取首次插入对象、值取后续覆盖值；修正测试过滤普通字符串字段后，`python3 -m unittest discover -s tests`：105 项通过。
+- 下一步：检查 float/int 等 Python 等价键在审计映射中的覆盖与类型保留。
+- 2026-12-18 补 float/int 等价键回归：无论插入顺序如何，字典仅保留一个数值键，类型取首次键对象、值取后续覆盖值；同步 DEMO 的 bool/int/float 语义说明，`python3 -m unittest discover -s tests`：106 项通过。
+- 下一步：检查 Decimal/Fraction 等自定义数值键的审计字符串化与等价覆盖边界。
+- 2026-12-18 补 Decimal/Fraction 等价键回归：两种插入顺序均遵循 Python dict 覆盖，保留首键类型并用后值，审计仅记录一项、JSONL 链有效；同步 DEMO 说明，`python3 -m unittest discover -s tests`：107 项通过。
+- 下一步：检查 Decimal 与 float/int 等价键混用时的原生覆盖及审计记录。
+- 2026-12-18 补 Decimal/float 等价键混用回归：两种插入顺序均保留首次键类型并应用后值覆盖，审计数值键仅一项且链验证有效；`python3 -m unittest discover -s tests`：108 项通过。
+- 下一步：检查 Decimal 与 int/Fraction 等价键混用时的覆盖边界。
+- 2026-12-18 补 Decimal/int/Fraction 混用回归：四种插入顺序均按 Python 数值相等规则覆盖，审计保留首键类型及后值，`python3 -m unittest discover -s tests`：109 项通过。
+- 下一步：检查 Decimal/Fraction 非整数值不等价时是否分别保留审计键。
+- 2026-12-18 补不等价 Decimal/Fraction 键回归：Decimal(1.1) 与 Fraction(3/2) 分别保留原值及顺序，审计类型和值准确、哈希链有效且任务未交付；`python3 -m unittest discover -s tests`：110 项通过。
+- 下一步：检查正负零在 float/Decimal 映射键中的等价覆盖与审计表示。
+- 2026-12-18 补正负零键覆盖回归：float、Decimal 及跨类型正负零均按 Python 相等规则覆盖，审计保留首次键文本与后值，`python3 -m unittest discover -s tests`：111 项通过。
+- 下一步：检查 Decimal/Fraction NaN 或无穷值键的字符串化与等价语义边界。
+- 2026-12-18 补 Decimal NaN/Infinity 键审计语义回归：两个 Decimal NaN 键分别保留，Decimal Infinity 与 float Infinity 按 Python 相等规则覆盖，审计条目顺序与覆盖值明确；同步 DEMO 说明与文档断言，`python3 -m unittest discover -s tests`：112 项通过。
+- 下一步：检查 Decimal/Fraction 非有限值与普通浮点混合键的审计排序和覆盖边界。
+- 2026-12-18 补 Decimal/float 非有限键混合回归：Decimal 与 float NaN 保留独立键，正负 Infinity 按 Python 相等规则覆盖且首键类型保留，审计标记顺序稳定、原始 evidence 与拒绝状态不变；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：113 项通过。
+- 下一步：检查 Decimal NaN payload 与 signaling NaN 的字符串化、独立键和审计标记边界。
+- 2026-12-18 补 Decimal NaN payload/signaling NaN 回归：正负 payload 键按字符串标记分别保留，signaling NaN 作为嵌套值安全字符串化，原始 evidence 与 review 拒绝保持不变；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：114 项通过。
+- 下一步：检查 Decimal NaN payload 与同名字符串键、float NaN 审计标记的类型隔离与碰撞边界。
+- 2026-12-18 补 NaN payload 审计键碰撞回归：Decimal payload、float NaN 标记与同名字符串键均按类型隔离并保留顺序和值，原始 evidence 与 review 拒绝不变；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：115 项通过。
+- 下一步：检查 Decimal/float 非有限键与复合字符串化失败标记的组合排序及类型隔离。
+- 2026-12-18 补复合非有限与字符串化失败标记回归：frozenset 成员按类型和值稳定排序，Decimal NaN/float Infinity 与同名字符串、BadRepr 标记保持类型隔离，构造顺序变化不影响审计消息；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：116 项通过。
+- 下一步：检查复合键审计中 Decimal payload 与非有限成员的嵌套组合及循环引用边界。
+- 2026-12-18 补复合键嵌套边界回归：tuple 键中的 Decimal payload/Infinity 与嵌套映射循环引用均安全审计，非有限标记与循环标记保持稳定，原始 evidence 保留且 review 拒绝；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：117 项通过。
+- 下一步：检查复合键字符串化结果中 Decimal payload 与非有限值的 JSON 转义和哈希链稳定性。
+- 2026-12-18 补复合键 JSON 转义回归：Decimal payload、Infinity 及 Unicode 行分隔符/换行的 tuple 键均转为 ASCII 安全 JSON，重复运行 test 消息一致且哈希链验证通过；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：118 项通过。
+- 下一步：检查复合键多层嵌套字符串化失败标记在 JSON 转义后仍保持确定性。
+- 2026-12-18 补多层复合键失败标记回归：嵌套 tuple/frozenset 键中的 BadStr、Decimal payload 与 float Infinity 标记经 JSON 转义后保持确定，重复运行消息一致且哈希链有效；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：119 项通过。
+- 下一步：检查多层复合键中重复失败标记与同名字符串成员的排序及去重语义。
+- 2026-12-18 补重复失败标记与同名字符串成员回归：frozenset 保留两个同类型失败标记及同名字符串，审计按类型/值稳定排序且重复运行消息一致，验证链有效；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：120 项通过。
+- 下一步：检查重复复合键成员在 Decimal/float 非有限标记混合时的等价与去重边界。
+- 2026-12-18 补复合键非有限等价/去重回归：frozenset 中 Decimal/float Infinity 按首成员去重，NaN 成员保持独立，同名字符串成员按类型保留；审计集合与验证链均有效，`python3 -m unittest discover -s tests`：121 项通过。
+- 下一步：检查非有限等价成员在不同构造顺序下的审计消息确定性与首类型记录。
+- 2026-12-18 补非有限等价成员构造顺序回归：Decimal/float Infinity 首成员类型按插入顺序保留，NaN 成员独立，重复运行审计消息一致且链验证通过；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：122 项通过。
+- 下一步：检查混合非有限成员与重复字符串标记在 frozenset 审计中的完整条目顺序。
+- 2026-12-18 补混合非有限条目顺序回归：frozenset 中 Decimal/float NaN、等价 Infinity、重复 BadStr 与同名字符串完整保留，审计按类型和值排序且重复运行一致；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：123 项通过。
+- 下一步：检查混合条目审计中正负 Infinity 与重复 NaN 的边界组合及原始成员计数。
+- 2026-12-18 补正负 Infinity/重复 NaN 计数回归：等价 Infinity 成员按 frozenset 规则各去重一次，Decimal/float NaN 各保留两项，原始成员计数与审计条目数一致且链验证通过；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：124 项通过。
+- 下一步：检查正负 Infinity 首类型切换与重复 NaN 条目在同一复合键中的完整排序。
+- 2026-12-18 补正负 Infinity 首类型切换与重复 NaN 完整排序回归：分别覆盖 Decimal/float Infinity 首成员顺序，等价成员按 frozenset 规则各保留一项，Decimal/float NaN 各保留两项，审计条目按类型和值稳定排序且重复构造消息一致；同步 DEMO 说明与文档断言，`python3 -m unittest discover -s tests`：125 项通过。
+- 下一步：继续检查非有限复合键与审计映射边界，优先补充仍未覆盖的构造顺序或嵌套循环场景。
+- 2026-12-18 补多组复合非有限映射键边界：两个 frozenset 复合键及独立负 Infinity 键按插入顺序完整审计，成员按类型和值排序，原始 evidence 与 review 拒绝保持不变；同步 DEMO 说明与文档断言，`python3 -m unittest discover -s tests`：126 项通过。
+- 下一步：继续检查非有限复合键与循环引用组合在多组映射条目中的审计稳定性。
+- 2026-12-18 补多组非有限复合键与循环引用边界：两组 frozenset 键分别携带 Decimal/float 非有限成员及 dict/list 循环值，审计保留类型标记与循环标记，重复构造消息和 JSONL 哈希链均稳定；同步 DEMO 说明与文档断言，`python3 -m unittest discover -s tests`：127 项通过。
+- 下一步：继续检查非有限复合键中循环引用标记与同名字符串键的类型隔离。
+- 2026-12-18 补循环引用标记与同名字符串键类型隔离回归：非有限 frozenset 复合键的循环值标记与同名字符串键分别保留类型和值，原始 evidence/拒绝状态不变，重复运行消息及哈希链稳定；同步 DEMO 说明与文档断言，`python3 -m unittest discover -s tests`：128 项通过。
+- 下一步：检查非有限复合键与循环引用在深层列表/元组嵌套中的审计边界。
+- 2026-12-18 补深层列表/元组循环与非有限标记回归：frozenset 复合键携带 Infinity，嵌套 tuple/list 同时包含 NaN、Infinity 与循环引用，审计副本按稳定结构输出且重复运行消息与哈希链一致；同步 DEMO 说明与文档断言，`python3 -m unittest discover -s tests`：129 项通过。
+- 下一步：检查深层嵌套审计中重复非有限值与同名字符串标记的完整计数。
+- 2026-12-18 补深层嵌套重复非有限值与同名字符串标记计数回归：tuple/list 内嵌 audit mapping 保留 Decimal/float NaN 重复条目及同名字符串键，外层 Infinity 标记按类型隔离，重复消息与哈希链稳定；同步 DEMO 说明与文档断言，`python3 -m unittest discover -s tests`：130 项通过。
+- 下一步：检查更深层嵌套中同名标记与循环引用同时出现时的条目顺序。
+- 2026-12-18 补更深层嵌套同名标记与循环引用顺序回归：tuple/list 多层结构中的 Decimal/float NaN、同名字符串键及循环值均按类型与插入顺序审计，重复运行消息与 JSONL 哈希链稳定；同步 DEMO 说明与文档断言，`python3 -m unittest discover -s tests`：131 项通过。
+- 下一步：检查深层循环结构中重复对象引用与真正循环引用的审计区分。
+- 2026-12-18 补重复对象引用与真实循环区分回归：深层 tuple 中共享 dict 被重复完整审计，真正自引用仅转为 CircularReference 标记，非有限值类型保持稳定且原始对象身份不变；同步 DEMO 说明与文档断言，`python3 -m unittest discover -s tests`：132 项通过。
+- 下一步：检查重复对象引用跨多个映射键时的审计顺序与哈希稳定性。
+- 2026-12-18 补共享对象跨多个映射键回归：同一含非有限值的 dict 被两个 frozenset 键引用时，审计按映射插入顺序重复展开，原始对象身份保持且消息/哈希链稳定；同步 DEMO 说明与文档断言，`python3 -m unittest discover -s tests`：133 项通过。
+- 下一步：检查共享引用与循环引用交叉出现在多个映射键时的标记与顺序。
+- 2026-12-18 补共享与循环引用跨映射键回归：同一共享 dict 与自引用 cycle 分别作为三组 frozenset 键值，审计按映射顺序重复展开共享对象并仅对真实 cycle 写标记，原始身份与哈希链稳定；同步 DEMO 说明与文档断言，`python3 -m unittest discover -s tests`：134 项通过。
+- 下一步：检查共享/循环引用与 Decimal payload、正负 Infinity 混合时的完整排序。
+- 2026-12-18 补共享/循环引用与 Decimal payload、正负 Infinity 混合排序回归：多组 frozenset 键值中完整审计 Decimal payload、首类型去重的正负 Infinity、共享对象与 cycle 标记，重复消息与 JSONL 哈希链稳定；同步 DEMO 说明与文档断言，`python3 -m unittest discover -s tests`：135 项通过。
+- 下一步：检查 Decimal payload 与 signaling NaN 在共享/循环引用映射中的审计边界。
+- 2026-12-18 补 signaling NaN 共享/循环映射回归：深层 payload 同时含正负 signaling NaN、quiet NaN、float NaN 与 Infinity，审计安全字符串化并保留共享/cycle 标记，重复消息与 JSONL 哈希链稳定；同步 DEMO 说明与文档断言，`python3 -m unittest discover -s tests`：136 项通过。
+- 下一步：检查 signaling NaN 与同名字符串键、重复引用混合时的类型隔离与条目计数。
+- 2026-12-18 补 signaling NaN/同名字符串键/共享引用计数隔离回归：嵌套 audit mapping 保留 Decimal payload、float NaN、同名字符串与 signaling NaN 共享对象，重复引用跨多个非有限键完整展开且条目顺序稳定；同步 DEMO 说明与文档断言，`python3 -m unittest discover -s tests`：137 项通过。
+- 下一步：检查 signaling NaN 与循环引用同时嵌套在重复共享对象中的标记顺序。
+- 2026-12-18 补 signaling NaN/循环引用重复共享对象顺序回归：同一 tuple 由两组非有限 frozenset 键共享，内部重复 dict 引用完整展开，真实 cycle 写 CircularReference，signaling NaN 安全字符串化且顺序稳定；同步 DEMO 说明与文档断言，`python3 -m unittest discover -s tests`：138 项通过。
+- 下一步：检查重复共享容器跨映射键时的 JSON 转义与哈希链长期稳定。
+- 2026-12-18 补共享容器跨映射键 JSON 转义回归：含 Unicode 行分隔符、换行、Decimal payload 与 Infinity 的共享 dict 被多组 frozenset 键引用，JSONL ASCII 转义、逐行还原及哈希链均稳定；同步 DEMO 说明与文档断言，`python3 -m unittest discover -s tests`：139 项通过。
+- 下一步：检查共享容器 JSON 转义与循环引用标记同时出现时的链稳定性。
+- 2026-12-18 补共享 JSON 容器循环标记与 Unicode 转义回归：自引用共享 dict 被多组非有限键引用时，循环标记、signaling NaN payload 与行分隔符/换行 ASCII 转义同时稳定，逐行还原及哈希链通过；同步 DEMO 说明与文档断言，`python3 -m unittest discover -s tests`：140 项通过。
+- 下一步：检查共享容器同时含重复 NaN、Infinity 与循环标记时的条目计数。
+- 2026-12-18 补共享容器重复非有限值计数回归：共享自引用 dict 同时含重复 Decimal/float NaN、Infinity 及同名字符串，跨多组 frozenset 键审计保持条目顺序、计数和循环标记，原始对象身份与哈希链稳定；同步 DEMO 说明与文档断言，`python3 -m unittest discover -s tests`：141 项通过。
+- 下一步：检查共享容器重复非有限值在不同首类型 Infinity 键顺序下的审计一致性。
+- 2026-12-18 补共享容器不同首类型 Infinity 顺序回归文档：新增测试覆盖 Decimal/float 正负 Infinity 首成员切换下的重复 NaN/Infinity 计数、循环标记与审计消息稳定，并同步 DEMO 文档与断言；`python3 -m unittest discover -s tests`：142 项通过。
+- 下一步：检查共享容器重复非有限值在更多复合映射键插入顺序下的审计条目顺序与哈希稳定性。
+- 2026-12-18 补共享容器多组复合映射键插入顺序回归：三组 frozenset 非有限复合键以多种映射插入顺序引用同一含重复 NaN/Infinity 与循环标记的容器，审计条目顺序、容器计数、重复消息及 JSONL 哈希链均稳定；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：143 项通过。
+- 下一步：检查共享容器在更多复合键首成员类型切换下的去重与审计顺序边界。
+- 2026-12-18 补共享容器复合键首成员类型切换回归：Decimal/float Infinity 等价成员按首插入类型去重，多组复合键共享含重复 NaN/Infinity 与循环标记的容器时审计排序、计数、重复消息及哈希链稳定；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：144 项通过。
+- 下一步：检查共享容器在复合键成员重复 NaN payload 变化下的审计计数与类型隔离。
+- 2026-12-18 补共享容器复合键重复 NaN payload 回归：Decimal/float NaN payload 与同名字符串成员在 frozenset 键中均按类型隔离并完整计数，共享自引用容器审计消息重复运行一致，循环标记与 JSONL 哈希链有效；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：145 项通过。
+- 下一步：检查共享容器复合键中 signaling NaN payload 与普通 NaN 的重复计数及排序稳定性。
+- 2026-12-18 补共享容器复合键映射值 signaling NaN 回归：共享自引用容器中的 Decimal signaling NaN payload、普通 NaN 与同名字符串重复条目按类型安全转换并保持计数、排序、重复消息及 JSONL 哈希链稳定；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：146 项通过。
+- 下一步：检查共享容器复合键映射值中 signaling NaN 与 Infinity 混合时的条目顺序与类型隔离。
+- 2026-12-18 补共享容器复合键映射值 signaling NaN/Infinity 混合回归：重复 signaling NaN、正负 Infinity、浮点非有限标记及同名字符串按类型隔离并保持条目顺序、计数、循环标记、重复消息与 JSONL 哈希链稳定；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：147 项通过。
+- 下一步：检查共享容器复合键映射值中正负 Infinity 首类型切换与 signaling NaN 的审计一致性。
+- 2026-12-18 补共享容器正负 Infinity 首类型切换与 signaling NaN 回归：Decimal/float Infinity 等价成员切换首类型时，复合键映射值中的 signaling NaN、正负 Infinity 与循环标记仍按类型隔离，审计计数、排序、重复消息及 JSONL 哈希链稳定；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：148 项通过。
+- 下一步：检查共享容器复合键映射值中重复 signaling NaN payload 与 Infinity 首类型切换的组合计数。
+- 2026-12-18 补共享容器重复 signaling NaN payload 与 Infinity 首类型切换组合回归：Decimal/float 正负 Infinity 等价成员切换首类型时，共享映射值中的重复 signaling NaN、Infinity、浮点标记及同名字符串计数、排序、循环标记、重复消息与 JSONL 哈希链均稳定；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：149 项通过。
+- 下一步：检查共享容器复合键映射值在多组键重复引用下的 signaling NaN/Infinity 审计一致性。
+- 2026-12-18 补共享容器多组复合键重复引用 signaling NaN/Infinity 回归：三组复合键以 Decimal/float Infinity 首类型差异引用同一共享自引用容器，审计条目类型、顺序、重复计数、循环标记、重复消息与 JSONL 哈希链均稳定；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：150 项通过。
+- 下一步：检查共享容器多组复合键重复引用时 signaling NaN/Infinity 与 JSON Unicode 转义的组合稳定性。
+- 2026-12-18 补共享容器多组复合键 signaling NaN/Infinity 与 Unicode 转义组合回归：共享自引用容器经两组复合键重复引用时，signaling NaN/Infinity 标记、Unicode 行分隔符/换行 ASCII 转义、循环标记、重复消息与 JSONL 哈希链均稳定；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：151 项通过。
+- 下一步：检查共享容器多组复合键引用下 Unicode 转义与重复非有限条目的联合计数。
+- 2026-12-18 补共享容器多组复合键 Unicode 转义与重复非有限条目联合计数回归：共享自引用容器重复 Decimal/float NaN、Infinity 与同名字符串在多组键引用下保持计数完整，Unicode 行分隔符/换行 ASCII 转义、循环标记、重复消息及 JSONL 哈希链均稳定；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：152 项通过。
+- 下一步：检查共享容器多组复合键 Unicode 转义、重复 signaling NaN payload 与 Infinity 首类型切换的综合稳定性。
+- 2026-12-18 补共享容器综合边界回归：多组复合键共享自引用容器同时覆盖 Unicode 转义、重复 signaling/普通 NaN payload、正负 Infinity 首类型切换及浮点标记，审计类型、计数、循环标记、消息重复与 JSONL 哈希链均稳定；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：153 项通过。
+- 下一步：检查共享容器综合边界下多组复合键审计条目插入顺序与首类型切换的联合稳定性。
+- 2026-12-18 补共享容器综合边界多组复合键顺序回归：三种复合键插入顺序组合同时覆盖 Decimal/float Infinity 首类型切换、重复 signaling/普通 NaN、Unicode 转义与循环引用，审计条目顺序、类型、计数、消息重复及 JSONL 哈希链均稳定；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：154 项通过。
+- 下一步：检查共享容器综合边界下多组复合键重复引用与真实循环标记的联合顺序稳定性。
+- 2026-12-18 补共享容器综合边界多组复合键共享/循环顺序回归：三组复合键按插入顺序重复引用共享容器与真实自引用 cycle，审计共享值、循环标记、Unicode 转义、非有限计数及消息/哈希链均稳定；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：155 项通过。
+- 下一步：检查共享容器综合边界多组复合键中的重复对象引用与真实循环嵌套顺序。
+- 2026-12-18 补共享容器综合边界重复对象/真实循环嵌套回归：多组复合键重复引用包含共享 dict、真实自引用 cycle 的 tuple 容器，重复对象完整展开、循环仅写标记，Unicode/signaling NaN 与消息/哈希链保持稳定；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：156 项通过。
+- 下一步：检查共享容器综合边界中重复对象引用、真实循环与多层列表/元组嵌套的顺序稳定性。
+- 2026-12-18 补共享容器综合边界深层嵌套回归：多组复合键引用含重复对象与真实 cycle 的多层 list/tuple 容器，重复对象展开、循环标记、Unicode/signaling NaN 及审计消息/哈希链均保持顺序稳定；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：157 项通过。
+- 下一步：检查共享容器综合边界深层嵌套中的重复非有限条目计数与首类型切换。
+- 2026-12-18 补共享容器综合边界深层重复非有限计数回归：多组复合键首类型切换下，深层 list/tuple 共享与循环嵌套中的重复 Decimal/float NaN、Infinity 及标记条目计数、循环顺序、消息重复与 JSONL 哈希链均稳定；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：158 项通过。
+- 下一步：检查共享容器综合边界深层嵌套中重复 signaling NaN payload 与 Unicode 转义的联合稳定性。
+- 2026-12-18 补共享容器综合边界深层 signaling NaN/Unicode 回归：多组复合键引用多层 list/tuple 共享与循环嵌套，重复 signaling NaN payload、普通 NaN、Unicode 行分隔符/换行与循环标记的计数、顺序、消息及 JSONL 哈希链均稳定；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：159 项通过。
+- 下一步：检查共享容器综合边界深层嵌套中重复 signaling NaN、Infinity 与真实循环标记的联合计数。
+- 2026-12-18 补共享容器综合边界深层 signaling NaN/Infinity/cycle 联合计数回归：多组复合键引用多层 list/tuple 共享与循环嵌套，重复 signaling NaN、正负 Infinity、浮点非有限标记及真实循环标记计数、顺序、消息与 JSONL 哈希链均稳定；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：160 项通过。
+- 下一步：检查共享容器综合边界深层嵌套中首类型切换、重复对象引用与 Unicode 转义的长期哈希稳定性。
+- 2026-12-18 补共享容器综合边界深层长期哈希回归：重复运行三次验证首类型切换、重复对象引用、真实循环、Unicode 转义与非有限 payload 的测试消息一致，JSONL 可解析且每次哈希链通过；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：161 项通过。
+- 下一步：检查共享容器综合边界深层多组复合键中审计消息与原始 evidence 身份保持一致。
+- 2026-12-18 补共享容器综合边界深层多组复合键审计身份回归：三组复合键重复引用同一共享/循环嵌套容器时，任务票 evidence 保留原始映射、键和值对象身份，test 事件仅使用可解析稳定审计副本，循环标记、Unicode 转义与 JSONL 哈希链均验证通过；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：162 项通过。
+- 下一步：检查共享容器综合边界中审计副本与原始 evidence 在失败重试/跟进前后的身份与消息一致性。
+- 2026-12-18 补共享容器失败重试/跟进身份回归：失败尝试保留复杂共享/循环 evidence 原始对象身份且审计消息包含稳定循环与 Unicode 副本，重试成功后交付与 followup 链仍可验证，前后两次 JSONL 哈希链均通过；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：163 项通过。
+- 下一步：检查共享容器审计副本在多次失败重试后仍保持每次原始 evidence 身份隔离与消息稳定。
+- 2026-12-18 补共享容器多次失败重试隔离回归：三次独立复杂共享/循环 evidence 各自保持原始对象身份，审计副本消息在 payload 差异归一后保持稳定，Unicode/循环标记与每次 JSONL 哈希链均验证通过；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：164 项通过。
+- 下一步：检查共享容器多次失败重试后追加 followup 时，历史失败审计消息与最终交付消息互不污染。
+- 2026-12-18 补多次失败重试后 followup 隔离回归：两次复杂共享/循环失败 evidence 的原始身份与审计消息保留，第三次成功交付及 followup 仅包含新 evidence，历史失败内容未污染，三次 JSONL 哈希链均通过；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：165 项通过。
+- 下一步：检查失败重试历史中相同共享对象被不同复合键引用时，审计消息与最终 followup 的键顺序保持稳定。
+- 2026-12-18 补失败重试复合键顺序回归：相同共享/循环对象由多组复合键重复引用时，重试审计消息保留一致键顺序与稳定循环/Unicode 标记，最终 followup 只引用成功尝试且三次 JSONL 哈希链通过；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：166 项通过。
+- 下一步：检查相同共享对象的复合键顺序在失败重试中改变时，审计消息是否明确反映插入顺序且最终 followup 不携带历史消息。
+- 2026-12-18 补失败重试复合键顺序变化回归：同一共享/循环对象在失败重试中交换复合键插入顺序时，审计消息明确反映各自顺序且原始 evidence 身份隔离，最终成功 followup 不携带历史失败内容，三次 JSONL 哈希链均通过；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：167 项通过。
+- 下一步：检查复合键顺序变化后重复失败再成功时，审计消息历史顺序与最终交付字段的长期一致性。
+- 2026-12-18 补多次失败后复合键顺序历史/最终交付一致性回归：三次失败尝试交替复合键插入顺序后成功，原始 evidence 分别保留、审计消息准确记录各次顺序，最终交付仅含成功 evidence 且 followup 消息正确；JSONL 哈希链均通过，`python3 -m unittest discover -s tests`：168 项通过。
+- 下一步：检查重复运行相同失败/成功尝试序列时，所有审计消息、交付与 followup JSONL 是否逐字稳定。
+- 2026-12-18 补重复失败/成功序列稳定性回归：两次独立运行相同多键共享/循环 evidence 的两次失败与成功 followup 序列，失败及成功审计消息逐字一致，交付字段（忽略动态 delivered_at）与 followup 消息稳定，原始 evidence 身份隔离且各 JSONL 哈希链有效；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：169 项通过。
+- 下一步：检查相同序列中失败 evidence 后续被调用方修改时，已记录审计消息与最终交付快照是否保持隔离。
+- 2026-12-18 修复交付快照与任务 evidence/acceptance 共用可变对象的问题：交付报告在验证后深拷贝这两组字段，调用方之后修改任务/原 evidence 不再改写已生成的报告；新增失败审计快照和成功交付快照回归，`python3 -m unittest discover -s tests`：170 项通过。
+- 下一步：为交付 evidence 内嵌可变嵌套数据补充深层隔离测试，并确认交付事件与 followup 序列化保持快照。
+- 2026-12-18 补交付 evidence 深层快照隔离回归：报告包含嵌套 dict/list 元数据时，调用方后续修改原任务 evidence 不改变交付报告、deliver 事件或 followup 消息，哈希链验证通过；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：171 项通过。
+- 下一步：检查 build_report 复制带共享子对象的嵌套 evidence 时，共享关系在交付快照内保留且与原始对象隔离。
+- 2026-12-18 补交付快照共享子对象身份回归：deepcopy 后报告内两个路径仍共享同一嵌套对象，同时与原 evidence 完全隔离；分别修改调用方原对象与报告对象不会改写已序列化交付事件，哈希链有效，`python3 -m unittest discover -s tests`：172 项通过。
+- 下一步：检查 acceptance 与 evidence 交叉共享子对象时交付快照仍保留内部别名并隔离输入。
+- 2026-12-18 补交付 acceptance/evidence 跨字段共享身份回归：同一嵌套对象同时出现在验收谓词与 evidence 时，联合 deepcopy 保留报告内跨字段别名且与任务输入隔离，调用方后续修改不影响报告、deliver 序列化或 followup；哈希链有效，`python3 -m unittest discover -s tests`：173 项通过。
+- 下一步：检查交付报告验收失败或复制异常时，深拷贝不会在状态已完成后留下不完整交付产物。
+- 2026-12-18 补交付复制异常/验证拒绝边界回归：snapshot deepcopy 异常时 build_report 不返回部分报告且不改 task/evidence；验收拒绝时不触发报告构建，任务保留 doing、无 done/deliver/followup，哈希链有效；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：174 项通过。
+- 下一步：检查复制异常沿 run_demo 传播时交付与黑板结果不会被错误返回或序列化。
+- 2026-12-18 补 run_demo 快照复制异常传播回归：证据深拷贝异常按原异常传播，未进入最终黑板链重建，也未留下可返回的交付/跟进结果；初始链保持在 progress 阶段且输入 evidence 不变，`python3 -m unittest discover -s tests`：175 项通过。
+- 下一步：检查交付快照针对无法深拷贝的内嵌对象是否需要安全降级或明确记录失败，避免成功任务停留在不可交付状态。
+- 2026-12-18 修复交付快照构建异常导致流程中断：build_report 异常现在记为 note，保留已完成任务但不生成 deliver/followup，仍完成最终黑板哈希链与 JSONL 返回；新增复制异常闭环测试，`python3 -m unittest discover -s tests`：175 项通过。
+- 下一步：检查 delivery rejected note 含控制字符或不可字符串化异常时，最终黑板仍可验证和序列化。
+- 2026-12-18 补交付拒绝 note 异常文本边界回归：控制字符错误消息保持原文并经 JSONL 转义，可验证哈希链；异常自身无法字符串化时降级为类型标记，流程仍返回完整 note 且不生成交付/followup；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：176 项通过。
+- 下一步：检查不同异常的 str/repr 同时失败时，note 格式化仍安全并保留异常类型。
+- 2026-12-18 补 str/repr 双失败异常格式化回归：复制异常的 str 与 repr 均抛错时，delivery rejected note 仍安全降级为异常类型标记，JSONL 可解析且哈希链有效；同步 DEMO 文档与断言，`python3 -m unittest discover -s tests`：176 项通过。
+- 下一步：检查异常类名或 note 内容包含 Unicode 分隔符时，黑板事件校验、ASCII JSONL 解析与哈希验证保持一致。
+- 2026-12-18 补 Unicode 分隔符异常类型名回归：构造 str/repr 均失败且类名含 U+2028 的复制异常，delivery rejected note 保留类型标记；ASCII JSONL 逐行往返、黑板哈希链验证均通过，新增 1 项测试；`python3 -m unittest discover -s tests`：177 项通过。
+- 下一步：检查异常类名包含 U+0085/U+2029 时的 JSONL 往返与哈希稳定性。
+- 2026-12-18 补 U+0085/U+2029 异常类型名回归：构造 str/repr 均失败且类名分别含 U+0085、U+2029 的复制异常，delivery rejected note 保留类型标记；ASCII JSONL 逐行往返、哈希链验证均通过，新增 1 项参数化测试；`python3 -m unittest discover -s tests`：178 项通过。
+- 下一步：检查 note 中同时含多个 Unicode 行分隔符时的单行序列化与消息完整性。
+- 2026-12-18 补多分隔符 note 往返回归：复制异常消息同时包含 U+0085/U+2028/U+2029 与换行，确认黑板 JSONL 仍逐事件单行、消息往返完整且哈希链有效；`python3 -m unittest discover -s tests`：179 项通过。
+- 下一步：检查 note 中含孤立代理码点时 canonical 哈希与 ASCII JSONL 的异常处理。
+- 2026-12-18 修复孤立代理码点 note 序列化：审计字符串统一以 backslashreplace 转换，避免 canonical UTF-8 编码失败；新增孤立代理测试，ASCII JSONL 往返、delivery/followup 空结果与哈希链均通过；`python3 -m unittest discover -s tests`：180 项通过。
+- 下一步：检查孤立代理码点出现在嵌套 evidence 审计值与复合键中的稳定性。
+- 2026-12-18 修复嵌套 evidence 孤立代理审计：字符串值及字符串键统一经 backslashreplace 安全转换；覆盖嵌套值、字符串键、复合键并确认原始 evidence 不变，JSONL 往返及哈希链通过；`python3 -m unittest discover -s tests`：181 项通过。
+- 下一步：覆盖嵌套 audit mapping 中多个含孤立代理的字符串键映射，检查转义键碰撞与记录完整性。
+- 2026-12-18 修复审计键转义碰撞：安全化后的字符串键冲突时改用有序 audit mapping，并给含代理码点键记录原码点，避免代理键与字面转义键覆盖；新增映射项完整性回归，`python3 -m unittest discover -s tests`：182 项通过。
+- 下一步：检查复合键内部含代理字符串与字面转义字符串时 key_record 是否也能区分并稳定排序。
+- 2026-12-18 验证复合键代理区分与稳定性：包含孤立代理的 tuple key 与包含字面 `\\ud800` 的 tuple key 各自保留，重复运行 test 审计消息一致且 JSONL 哈希链有效；`python3 -m unittest discover -s tests`：183 项通过。
+- 下一步：检查 frozenset 复合键中代理字符串与字面转义成员的排序、去重及审计区分。
+- 2026-12-18 修复 frozenset 代理成员审计区分：字符串成员含孤立代理码点时附带原码点标记，和同样转义文本成员可区分；验证排序、成员数量与重复运行消息稳定，`python3 -m unittest discover -s tests`：184 项通过。
+- 下一步：检查包含多个代理/转义近似成员的 frozenset 复合键跨插入顺序运行时审计顺序稳定。
+- 2026-12-19 修复 frozenset 代理/字面转义成员同值排序不稳定：原排序只比较类型与安全转义值，新排序追加原代理码点作为决胜字段；新增 6 成员、3 种插入顺序、3 个独立 Python 哈希种子的真实工作流回归，修复前复现 3 种不同审计消息，修复后逐字一致，原 evidence 保留且失败不误交付，JSONL 往返及哈希链均有效。对应文件：`demo/workflow.py`、`tests/test_workflow.py`、`DEMO.md`、`tests/test_demo_docs.py`；`python3 -m unittest discover -s tests`：185 项通过。
+- 阶段锚点：stage=commit，frozenset-surrogate-order-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查 frozenset 成员包含原代理码点位置不同但码点序列相同的字符串时，审计记录能否完整区分原成员。
+- 2026-12-19 修复 frozenset 审计丢失代理位置：两个成员的安全转义值及代理码点序列相同但原位置不同时，原记录无法区分（新增回归先复现 3 个成员仅 2 种记录）；现记录 `surrogate_positions` 并作为排序决胜字段。真实工作流覆盖正反插入顺序、纯字面转义对照、原 evidence 不变、失败不误交付及 JSONL 往返/哈希链；更新跨哈希种子既有断言和说明。对应文件：`demo/workflow.py`、`tests/test_workflow.py`、`DEMO.md`、`tests/test_demo_docs.py`；`python3 -m unittest discover -s tests`：186 项通过。
+- 阶段锚点：stage=commit，frozenset-surrogate-positions-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查普通字符串映射键含相同代理码点序列但原位置不同时，转义碰撞审计能否完整区分键。
+- 2026-12-19 修复普通字符串键的代理位置审计歧义：`key_record` 为含代理码点的字符串键补充 `surrogate_positions`，区分安全转义值及代理码点序列均相同但位置不同的原键。新增真实工作流回归覆盖 3 个碰撞键、正反插入顺序、中文/emoji 前缀下按 Unicode 字符计数、普通映射对照、原 evidence 不变、失败不误交付及 JSONL 往返/哈希链；同步文档说明及断言。对应文件：`demo/workflow.py`、`tests/test_workflow.py`、`DEMO.md`、`tests/test_demo_docs.py`；`python3 -m unittest discover -s tests`：187 项通过。
+- 阶段锚点：stage=commit，mapping-surrogate-positions-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查多层嵌套映射发生代理转义键碰撞并引用共享/循环对象时，各层键位置记录及循环标记是否完整保留。
+- 2026-12-19 验证多层代理转义键碰撞审计：外层/内层各 3 个安全转义冲突键在正反插入顺序下均保持独立；内层共享值重复审计，回指外层的循环引用标记为 `CircularReference`，旁路共享字段完整。原 evidence 引用不变、失败不产生交付、JSONL 往返及黑板哈希链有效；增加真实工作流测试和 DEMO 说明。对应文件：`tests/test_workflow.py`、`DEMO.md`、`tests/test_demo_docs.py`；`python3 -m unittest discover -s tests`：188 项通过。
+- 阶段锚点：stage=commit，nested-surrogate-mapping-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查映射键为包含孤立代理字符串的 tuple 与 frozenset 时，其复合键审计记录能否在内外嵌套碰撞结构中保留代理位置与类型信息。
+- 2026-12-19 补复合映射键成员审计：tuple 键保留原 `value` repr 并递归添加成员 `items`（类型、安全值、代理位置）；frozenset 成员统一经递归 key_record，支持其内的 tuple。新增嵌套碰撞映射回归覆盖多个 tuple 近似键、frozenset 代理/转义成员、活动映射循环引用、原 evidence 引用及失败不交付；更新既有精确格式断言与 DEMO 说明。实现前工作流测试 129 项中 5 项因 tuple 记录扩展而暴露精确格式预期，更新契约测试后全绿；`python3 -m unittest discover -s tests`：189 项通过。
+- 阶段锚点：stage=commit，composite-key-member-audit-v1 已完成，复跑可跳过本阶段。
+- 下一步：验证复合键含嵌套 tuple/frozenset 且成员 repr 重复或代理元数据相近时，frozenset 审计排序能否跨插入顺序与哈希种子稳定。
+- 2026-12-19 修复 frozenset 嵌套成员审计排序的平局：旧排序字段未包含 tuple 的递归 `items`，repr 相同但成员值不同的 tuple 会按 frozenset 迭代顺序输出；现在在既有稳定字段后追加完整规范化 JSON 记录作为决胜键。新增回归使用同 repr、不同成员 str 的 tuple 和嵌套代理 frozenset，跨两种构造顺序及 4 个 Python 哈希种子逐字验证黑板消息稳定、链可验证、失败不误交付且 evidence 身份保留；同步 DEMO 文档。对应文件：`demo/workflow.py`、`tests/test_workflow.py`、`DEMO.md`、`tests/test_demo_docs.py`；`python3 -m unittest discover -s tests`：190 项通过。
+- 阶段锚点：stage=commit，nested-frozenset-order-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查递归审计记录含非有限数及同名自定义类型时，规范化排序键是否始终为 JSON 安全且不触发不稳定转换。
+- 2026-12-19 修复自定义 tuple 成员 repr 地址导致的审计漂移：新增回归先确认同名自定义对象默认 repr 泄漏进 tuple `value`，4 个哈希种子产生 4 种黑板消息；tuple 记录现将默认 repr 的 `object at 0x...` 地址替换为 `<address>`，其递归成员值仍用于规范排序。测试同时包含 float NaN、Decimal NaN、同名动态类型与 frozenset 顺序变化，确认 JSONL 往返、哈希链、原 evidence、失败不交付及跨哈希种子消息稳定；同步 DEMO 描述。对应文件：`demo/workflow.py`、`tests/test_workflow.py`、`DEMO.md`、`tests/test_demo_docs.py`；`python3 -m unittest discover -s tests`：191 项通过。
+- 阶段锚点：stage=commit，tuple-address-stability-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查默认对象地址出现于 frozenset 成员 repr（非 tuple）及嵌套 tuple 的 str 键值时，审计路径是否也会泄漏进消息。
+- 2026-12-19 修复非 tuple 审计路径中的默认地址漂移：新增真实工作流子进程回归先复现默认对象同时作为 frozenset 成员、tuple 递归成员及 evidence 值时跨 4 个哈希种子输出 4 种消息；统一 `_audit_stable_string` 将默认 `object at 0x...` 转为 `<address>`，普通 str 保留原文，已有孤立代理处理继续有效。同步将对象 evidence 的断言改为稳定标记；JSONL/哈希链、原 evidence 身份与失败不交付均覆盖。对应文件：`demo/workflow.py`、`tests/test_workflow.py`、`DEMO.md`、`tests/test_demo_docs.py`；`python3 -m unittest discover -s tests`：192 项通过。
+- 阶段锚点：stage=commit，audit-object-address-v1 已完成，复跑可跳过本阶段。
+- 下一步：增加正例确认用户字符串里字面包含 `object at 0x...` 时不触发地址替换，并复核 surrogate 转义后仍保持原文。
+- 2026-12-19 补字面地址样式字符串保真：新增正反路径覆盖普通 evidence 文本、冲突映射键中的孤立代理/字面转义碰撞及嵌套值；测试先发现冲突映射的字符串 key_record 误将用户文本 0xabc123 改为 <address>，现仅对字符串键调用原文安全转换，对自定义对象 repr 继续地址规范化。JSONL 往返、链验证、原 evidence 身份及失败不交付通过；更新 DEMO 说明。对应文件：`demo/workflow.py`、`tests/test_workflow.py`、`DEMO.md`、`tests/test_demo_docs.py`；`python3 -m unittest discover -s tests`：193 项通过。
+- 阶段锚点：stage=commit，literal-address-text-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查自定义对象 `__str__` 主动返回地址样式用户文本时，规范化是否误改非默认 repr 内容。
+- 2026-12-19 修复自定义字符串表示被误当默认地址：测试复现 __str__ 返回 reported object at 0xabc123 时此前被改为 <address>；现仅规范化 tuple 表示中的默认对象 repr，以及 __str__/__repr__ 均继承 object 实现的对象，显式字符串化内容原样保留。覆盖自定义对象的独立 evidence 值、frozenset 成员和 tuple 成员，验证 tuple 内真正默认 repr 地址仍被归一化、黑板链与失败门有效；更新 DEMO 说明。对应文件：demo/workflow.py、tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：194 项通过。
+- 阶段锚点：stage=commit，custom-string-address-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查默认 repr 中对象类型名含 object at 0x... 字面片段或嵌套尖括号时，地址模式只替换真正的尾部地址。
+- 2026-12-19 收紧默认 repr 地址匹配：边界测试复现正则会把类型名里的 `object at 0xabc>` 误判为进程地址，并在尖括号/换行类型名中漏掉真实尾部地址；现仅对继承默认 repr 的实际对象替换其 repr 尾部地址，tuple 则按实际嵌套成员的默认 repr 精确定位替换。覆盖多个怪异类型名、嵌套 tuple、frozenset 与独立 evidence 值，确认用户类型名字符不变、默认地址稳定、黑板链/失败门有效；同步 DEMO。对应文件：`demo/workflow.py`、`tests/test_workflow.py`、`DEMO.md`、`tests/test_demo_docs.py`；`python3 -m unittest discover -s tests`：195 项通过。
+- 阶段锚点：stage=commit，default-repr-address-tail-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查共享对象在 tuple repr 中多次出现或分别嵌套于 tuple/frozenset 时，精确替换是否完整且不重复修改已规范化片段。
+- 2026-12-19 验证共享对象多重嵌套地址规范化：同一个默认 repr 对象重复出现在 tuple、内层 tuple/frozenset、独立 frozenset 成员及 evidence 值中时，逐个按实际对象 repr 替换尾部地址，类型名内相似地址文本不受影响，重复审计消息相同。覆盖普通与含尖括号地址样式的类型名、输入对象共享身份、JSONL/哈希链、失败不交付；更新 DEMO 说明。对应文件：`tests/test_workflow.py`、`DEMO.md`、`tests/test_demo_docs.py`；`python3 -m unittest discover -s tests`：196 项通过。
+- 阶段锚点：stage=commit，shared-default-repr-nesting-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查复合结构共享对象的 repr 文本自身包含重复子串时，逐项替换会否误替换其他对象的 repr。
+- 2026-12-19 修复共享 repr 子串误替换：回归构造第二个默认类型名嵌入第一个对象的完整 repr，旧 tuple 字符串全局 replace 会把类型名中的字面地址也改写；现 tuple repr 递归拼装 tuple/frozenset 成员表示，只规范化各默认对象 repr 自身尾部地址，保留相同 repr 子串在其他类型名里的原文，并维持失败 repr 的 tuple 降级标记。测试覆盖 JSONL/哈希链、evidence 身份和失败不交付；更新 DEMO。对应文件：`demo/workflow.py`、`tests/test_workflow.py`、`DEMO.md`、`tests/test_demo_docs.py`；`python3 -m unittest discover -s tests`：197 项通过。
+- 阶段锚点：stage=commit，repr-substring-boundary-v1 已完成，复跑可跳过本阶段。
+- 下一步：验证递归稳定 repr 对单元素、空 tuple/frozenset、嵌套非有限成员及 repr 抛错成员继续保持原字段格式和错误降级。
+- 2026-12-19 验证递归稳定 repr 边界：新增工作流回归固定空 tuple、单元素尾逗号、嵌套 tuple/空 frozenset、float/Decimal 非有限成员的原 repr 文本及 repr 抛错时 tuple 类型标记；确认递归 items、原 evidence、失败不交付、JSONL 与哈希链均完整。同步 DEMO 格式说明。对应文件：`tests/test_workflow.py`、`DEMO.md`、`tests/test_demo_docs.py`；`python3 -m unittest discover -s tests`：198 项通过。
+- 阶段锚点：stage=commit，recursive-repr-format-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查 tuple/frozenset 子类自定义 repr 时，稳定表示是否遵循其显式 repr 而不错误套用内建容器格式。
+- 2026-12-19 补容器子类审计：新增 tuple/frozenset 子类键正例，确认实际子类名保留；显式 __repr__ 的子类 tuple 继续使用自定义 repr，子类 frozenset 额外携带 value，成员 items 仍按稳定类型/值排序。原 evidence 身份、失败不交付、JSONL/哈希链均验证，更新 DEMO 说明。对应文件：demo/workflow.py、tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：199 项通过。
+- 阶段锚点：stage=commit，container-subclass-repr-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查容器子类 repr 抛错时，tuple/frozenset key_record 是否分别保留 items 并使用类型级错误标记，不让整条 evidence 审计失败。
+- 2026-12-19 验证容器子类 repr 异常降级：新增 tuple/frozenset 子类的 repr 都抛错时，tuple key_record 保留子类名、`<unserializable BadTuple>` 与成员 items，frozenset 同样保留 `<unserializable BadFrozen>` 及排序后的成员 items；整条 evidence 可完成审计并保持原输入对象，失败不生成交付，黑板 JSONL/哈希链有效。同步 DEMO 说明。对应文件：`tests/test_workflow.py`、`DEMO.md`、`tests/test_demo_docs.py`；`python3 -m unittest discover -s tests`：200 项通过。
+- 阶段锚点：stage=commit，container-subclass-repr-errors-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查容器子类 repr 含孤立代理、控制字符及多行内容时，审计记录可 JSON 往返且不产生物理多行黑板事件。
+- 2026-12-19 验证容器子类 repr 错误与控制字符组合：tuple/frozenset 子类 repr 抛出含换行和孤立代理的异常时，类型标记仍安全；成员包含 U+2028/U+2029，审计 JSON 可往返，blackboard_jsonl 保持 ASCII 且事件逐行解析，哈希链有效，原 evidence 不变且失败不交付。同步 DEMO 说明。对应文件：`tests/test_workflow.py`、`DEMO.md`、`tests/test_demo_docs.py`；`python3 -m unittest discover -s tests`：201 项通过。
+- 阶段锚点：stage=commit，container-subclass-control-text-v1 已完成，复跑可跳过本阶段。
+- 下一步：验证多次重复运行含 U+2028/U+2029 与孤立代理的容器子类失败审计时，规范化消息及哈希链保持稳定。
+- 2026-12-19 补控制字符失败审计稳定性回归：三次分别创建 tuple/frozenset 子类，其 repr 异常含换行和孤立代理，成员含 U+2028/U+2029 与代理码点；test 事件消息逐字一致，JSONL 每次均为 ASCII 单行且往返一致，黑板链有效，原 evidence 保留且失败不交付。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：202 项通过。
+- 阶段锚点：stage=commit，container-control-audit-repeat-v1 已完成，复跑可跳过本阶段。
+- 下一步：跨 Python 哈希种子复跑同一代理/控制字符 frozenset 子类输入，验证成员排序及 test 消息逐字稳定。
+- 2026-12-19 补跨哈希种子控制字符审计回归：4 个独立 Python 哈希种子、各 3 种 frozenset 子类构造顺序共 12 次真实工作流，验证 U+2028/U+2029 和孤立代理成员排序及 test 消息逐字一致；每次 ASCII JSONL 往返、黑板链、原 evidence 身份及失败不交付均通过。同步 DEMO 验证说明。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：203 项通过。
+- 阶段锚点：stage=commit，container-control-audit-hashseed-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查 repr 成功返回孤立代理及多行文本的容器子类，确认其 value 保留安全文本而非错误标记，且不影响单行黑板。
+- 2026-12-19 验证容器子类成功 repr 的控制字符保真：tuple/frozenset 子类显式 repr 含换行、U+2028/U+2029 和孤立代理时，value 保留安全转义后的原文本而非错误标记；成员 items 仍记录代理码点与位置，JSONL 保持 ASCII 单行、哈希链有效，重复构造消息稳定，失败不交付且 evidence 身份不变。同步 DEMO 说明。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：204 项通过。
+- 阶段锚点：stage=commit，container-success-control-repr-v1 已完成，复跑可跳过本阶段。
+- 下一步：跨 Python 哈希种子复跑成功 repr 含孤立代理的 frozenset 子类，确认成员排序和 value 安全文本一致。
+- 2026-12-19 补成功 repr 跨哈希种子稳定性：4 个 Python 哈希种子、每种 3 个 frozenset 子类构造顺序共 12 次真实工作流，成功 repr 含换行、U+2028/U+2029、孤立代理；确认 value 安全文本、成员代理码点/排序及 test 消息逐字一致，ASCII JSONL 与各自黑板链有效，原 evidence 身份保留且失败不交付。更新 DEMO 说明。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：205 项通过。
+- 阶段锚点：stage=commit，container-success-repr-hashseed-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查同一成功 repr 中相同对象及相同 surrogate/control 成员重复出现时，value 与 items 是否都保留重复计数且顺序稳定。
+- 2026-12-20 验证成功 repr 的重复成员保真：tuple 子类显式 repr 重复同一对象和代理/control 文本时，value 保留每次文本出现，items 保留 tuple 原顺序及两份相同对象/字符串记录；frozenset 子类显式 repr 可重复展示唯一成员，items 仍只记录集合成员一次。两次独立工作流消息一致，ASCII JSONL 往返、黑板链、原 evidence 身份和失败不交付均通过；更新 DEMO 说明。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：206 项通过。
+- 阶段锚点：stage=commit，successful-repr-duplicate-members-v1 已完成，复跑可跳过本阶段。
+- 下一步：跨 Python 哈希种子复跑重复成员的成功 repr，确认重复计数与 items 顺序不受对象哈希变化影响。
+- 2026-12-20 补重复成功 repr 跨哈希种子回归：4 个独立 Python 哈希种子、每个 3 种 frozenset 子类构造顺序共 12 次工作流，确认 tuple 的重复对象/代理字符串 items 保留顺序与重复项，frozenset 唯一成员排序和成功 repr value 稳定，test 消息逐字一致；每次 ASCII JSONL 往返、黑板链、原 evidence 身份及失败不交付通过。同步 DEMO 验证说明。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：207 项通过。
+- 阶段锚点：stage=commit，successful-repr-duplicate-hashseed-v1 已完成，复跑可跳过本阶段。
+- 下一步：复核多哈希种子回归中 repr 字符串与成员序列断言是否都独立覆盖，避免仅由 test 消息整体相等掩盖字段变化。
+- 2026-12-20 收紧重复成员跨哈希种子回归的字段断言：将 repr 前缀、成员数量及重复项相等检查升级为 tuple/frozenset 完整 value 和有序 items 的精确比较，覆盖重复计数、成员文本、代理码点及位置；4 个哈希种子各 3 种构造顺序均通过，整体消息一致性与黑板链验证继续保留。同步 DEMO 说明。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：207 项通过。
+- 阶段锚点：stage=commit，duplicate-repr-exact-fields-v1 已完成，复跑可跳过本阶段。
+- 下一步：覆盖容器子类 __repr__ 返回非字符串时的类型标记降级，确认 items 保留且失败不交付。
+- 2026-12-20 补容器子类 repr 返回值类型边界：tuple repr 返回 int、frozenset repr 返回 None 时，Python 字符串化错误被审计为各自 <unserializable TypeName>，递归成员 items 与类型名保留；真实工作流仍返回可解析 ASCII JSONL、黑板链有效、原 evidence 身份不变且失败不交付。同步 DEMO 说明。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：208 项通过。
+- 阶段锚点：stage=commit，container-nonstring-repr-v1 已完成，复跑可跳过本阶段。
+- 下一步：验证 repr 返回 str 子类对象（含控制字符/代理）时，审计保留 repr 文本并在 JSONL 中安全转义。
+- 2026-12-20 验证容器子类 repr 返回 str 子类：tuple/frozenset 的显式 repr 返回自定义 str 子类，含换行、U+2028/U+2029、孤立代理时 value 保留安全转义文本，成员 items 继续记录控制字符/代理码点与位置；blackboard_jsonl 保持 ASCII 单行、链可验证，原 evidence 身份保留且失败不交付。同步 DEMO 说明。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：209 项通过。
+- 阶段锚点：stage=commit，container-str-subclass-repr-v1 已完成，复跑可跳过本阶段。
+- 下一步：跨 Python 哈希种子复跑 str 子类 repr 与代理成员，确认 value 与 items 稳定。
+- 2026-12-20 补 str 子类 repr 跨哈希种子回归：4 个 Python 哈希种子、3 种 frozenset 构造顺序共 12 次真实工作流，显式 repr 返回 str 子类且含换行/U+2028/U+2029/孤立代理；逐项验证 tuple/frozenset 完整 value、items（含重复项和 surrogate_codes/positions）及 test 消息一致，ASCII JSONL/黑板链有效，原 evidence 身份保留且失败不交付。更新 DEMO 说明。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：210 项通过。
+- 阶段锚点：stage=commit，container-str-subclass-hashseed-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查 str 子类 repr 返回空字符串、长文本及非 ASCII 字符时，value 与 JSONL 截断/转义行为保持契约。
+- 2026-12-20 验证 str 子类 repr 长度与字符边界：tuple/frozenset 子类 repr 分别返回空字符串、2300 字符中文长文本及多语种/emoji 文本，审计 value 完整保留并保持各自 items，确认命令 output_tail 的 2000 字符限制未误用于 repr；ASCII JSONL 往返、黑板链、原 evidence 身份与失败不交付通过。同步 DEMO 边界说明。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：211 项通过。
+- 阶段锚点：stage=commit，str-subclass-repr-length-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查 repr 返回带自定义 encode 方法的 str 子类时，安全化是否依赖子类方法而误改或中断审计。
+- 2026-12-20 修复 str 子类 encode 覆写污染审计：回归分别让 repr 返回值的 encode 抛异常、伪造字节；旧路径会中断工作流或把 value 写成 rewritten。安全编码改用内建 str.encode，并覆盖 tuple/frozenset repr 及嵌套复合键，确认 repr 原文本、代理转义和 items 均保留，ASCII JSONL/黑板链有效，原 evidence 身份不变且失败不交付。更新 DEMO 说明。对应文件：demo/workflow.py、tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：212 项通过。
+- 阶段锚点：stage=commit，repr-str-encode-isolation-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查 str 子类重写 encode 返回非 bytes、非标准 bytes 子类或长度异常对象时，内建 str.encode 路径不会调用覆盖方法且输出仍精确。
+- 2026-12-20 扩展 encode 覆写边界回归：除抛错/伪造 bytes 外，覆盖重写 encode 返回 str、重写长度方法的 bytes 子类及 __len__ 抛错且带 decode 的对象；五种行为下 encode/len 覆写均未被调用，repr 原文、items、嵌套复合键与安全 JSONL 精确保留，黑板链有效、原 evidence 不变且失败不交付。同步 DEMO 说明。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：212 项通过。
+- 阶段锚点：stage=commit，repr-encode-return-shapes-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查内建 str.encode 返回 bytes 解码后含孤立代理、NUL 与行分隔符时，canonical 消息和 ASCII JSONL 往返均保留同一内容。
+- 2026-12-20 扩充安全编码往返边界：在 str 子类 encode 覆写隔离回归中加入 NUL、U+0085/U+2028/U+2029、孤立代理与 emoji，逐项确认审计 value 和嵌套 tuple 字段保留同一文本，ASCII JSONL 每事件单行且可反解析，黑板链有效；五类恶意 encode 返回形态均未被调用，原 evidence 不变且失败不交付。更新 DEMO 说明。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：212 项通过。
+- 阶段锚点：stage=commit，repr-encode-unicode-roundtrip-v1 已完成，复跑可跳过本阶段。
+- 下一步：跨 Python 哈希种子复跑 encode 覆写隔离与 NUL/分隔符内容，确认 value 与 ASCII JSONL 均一致。
+- 2026-12-20 补 encode/分隔符跨哈希种子回归：4 个 Python 哈希种子、3 种 frozenset 构造顺序共 12 次真实工作流，str 子类 encode 伪造返回值始终未被调用；包含 NUL、U+0085/U+2028/U+2029、孤立代理的 tuple/frozenset value、嵌套 value 与成员 items 逐项稳定，ASCII JSONL 往返和黑板链有效，原 evidence 身份保留且失败不交付。更新 DEMO 说明。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：213 项通过。
+- 阶段锚点：stage=commit，repr-encode-separator-hashseed-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查默认对象 repr 地址规范化与 str 子类 encode 隔离同时出现时，地址标记和原文转义不会互相污染。
+- 2026-12-20 验证默认地址与 encode 隔离组合：在同一嵌套 tuple/frozenset key 中同时放入默认 repr 对象、返回自定义 str 子类 repr 且覆写 encode 抛错/改写的容器，确认默认对象地址变成稳定标记，自定义 repr 中字面地址样式、NUL、换行和孤立代理保留安全文本；嵌套 items/value 精确匹配，encode 覆写未调用，ASCII JSONL 与黑板链有效，原 evidence 不变且失败不交付。更新 DEMO。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：214 项通过。
+- 阶段锚点：stage=commit，address-encode-composition-v1 已完成，复跑可跳过本阶段。
+- 下一步：跨 Python 哈希种子复跑默认地址与 encode 隔离组合，确认嵌套 items 和字面地址样式文本稳定。
+- 2026-12-20 补默认地址/encode 组合跨种子回归：将字面含 object-at-hex 文本、NUL、U+0085/U+2028/U+2029、孤立代理的自定义 str repr，与动态默认 repr 地址对象放入嵌套 tuple/frozenset；4 个哈希种子各 3 种集合构造顺序共 12 次运行，精确检查各层 repr value、items、地址标记及 test 消息一致，encode 覆写零调用。ASCII JSONL/链验证、evidence 身份与失败门均通过。更新 DEMO。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：214 项通过。
+- 阶段锚点：stage=commit，address-encode-composition-hashseed-v1 已完成，复跑可跳过本阶段。
+- 下一步：复核跨种子组合回归的动态地址重建及重复对象引用是否有独立断言，避免字段级差异仅由消息整体相等发现。
+- 2026-12-20 收紧组合回归的独立字段断言：子进程每次重建动态 AddressMarker 后，测试从对象自身 repr 计算稳定地址标记，直接检查嵌套 key value 中标记出现次数、原始地址不泄漏、重复引用身份（tuple/frozenset/单元素容器）及各层 items；自定义 repr 的字面地址样式仍逐字保留，encode 覆写零调用。4 个哈希种子与 3 种构造顺序全通过，完整测试 214 项通过。
+- 阶段锚点：stage=commit，address-encode-composition-exact-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查组合回归中默认地址对象的 type 名或 repr 失败时，地址断言与错误降级不会互相覆盖。
+- 2026-12-20 验证地址/encode 组合中的怪异类型名与 repr 失败：默认对象类型名含 object-at-hex、尖括号及 U+2028 时地址规范化只替换实例 repr 尾部；同一组合让默认对象 repr 抛错时 direct value 降级为类型标记、外层 tuple value 降级，嵌套 items 仍分别保留 marker 和自定义 TextTuple 内容，encode 覆写零调用。ASCII JSONL/链验证、原 evidence 与失败不交付均通过，更新 DEMO。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：215 项通过。
+- 阶段锚点：stage=commit，address-encode-repr-failure-v1 已完成，复跑可跳过本阶段。
+- 下一步：跨哈希种子复跑地址/encode 组合中的 repr 抛错降级与怪异类型名，确认降级结构及地址文本不变。
+- 2026-12-20 补类型名/异常 repr 组合跨种子回归：复用既有字段级断言作为测试辅助，4 个独立 Python 哈希种子各运行两种类型名与正常/异常 repr 的 4 种组合，共 16 次工作流；逐项验证地址标记、类型名原文、tuple 降级结构、items、安全文本及 encode 覆写零调用，并比较各组 test 消息逐字一致。每次 ASCII JSONL/黑板链、原 evidence 身份和失败不交付均通过。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：216 项通过。
+- 阶段锚点：stage=commit，address-encode-repr-error-hashseed-v1 已完成，复跑可跳过本阶段。
+- 下一步：验证这类 repr 异常审计在后续成功验收、交付与跟进时不污染新证据，并保留失败消息快照。
+- 2026-12-20 验证 repr 失败审计与后续交付隔离：失败尝试使用 repr 抛错的 tuple 子类键，生成类型级标记且无 done/deliver/followup；调用方后续修改失败 evidence 后再用成功 evidence 运行演示，原失败 test 消息/JSONL 保持快照，新报告和跟进只引用成功内容，黑板链均有效。更新 DEMO 说明。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：217 项通过。
+- 阶段锚点：stage=commit，repr-failure-recovery-delivery-v1 已完成，复跑可跳过本阶段。
+- 下一步：补失败 evidence 与成功 evidence 共享可变嵌套对象的恢复回归，确认两份审计快照和交付报告仍彼此隔离。
+- 2026-12-20 补共享 metadata 的 repr 失败恢复回归：失败尝试含 BrokenKey repr 错误与嵌套共享 metadata，后续成功尝试复用同一 metadata 对象；确认两次 test 黑板消息分别保持失败/成功时快照，调用方再修改共享对象不改写历史 JSONL、成功 deliver 报告或 followup。成功报告深拷贝 evidence，失败不交付，成功交付/跟进直达，双方黑板链与 JSONL 均有效。更新 DEMO。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：218 项通过。
+- 阶段锚点：stage=commit，repr-failure-shared-evidence-recovery-v1 已完成，复跑可跳过本阶段。
+- 下一步：跨 Python 哈希种子复跑共享 metadata 的失败/成功恢复，确认两份快照隔离和交付字段稳定。
+- 2026-12-20 补共享 metadata 恢复跨哈希种子验证：4 个 Python 哈希种子重跑失败 repr 标记 + 共享 metadata、成功复用并交付/followup 的完整工作流；逐项比较失败 test 与 metadata 快照、成功 test、去掉动态 delivered_at 的交付字段及 followup payload，全部一致；每次成功/失败黑板链和 JSONL 校验仍在辅助断言中执行，交付深拷贝隔离通过。更新 DEMO。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：219 项通过。
+- 阶段锚点：stage=commit，repr-failure-shared-recovery-hashseed-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查恢复后成功 evidence 继续含共享子对象别名时，跨种子 delivery/followup 快照仍保留内部身份关系而不与输入共享。
+- 2026-12-20 扩共享 evidence 恢复为嵌套别名场景：失败与成功 evidence 复用同一 metadata 输入，其中两个分支又共享同一个 child；确认失败/成功 test 快照各自保留当时值，成功审计双分支内容一致，交付 deepcopy 保留报告内部别名但与输入及其列表分离，后续调用方改写不影响报告、deliver/followup 或失败历史。4 哈希种子辅助回归与完整工作流均通过，JSONL/黑板链有效；更新 DEMO。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：219 项通过。
+- 阶段锚点：stage=commit，repr-failure-shared-alias-recovery-v1 已完成，复跑可跳过本阶段。
+- 下一步：验证报告中的共享别名被 followup 事件序列化与读取后，结构值仍完整且不要求 JSON 文本保留对象身份。
+- 2026-12-20 补交付/followup JSON 往返边界：共享 metadata 的 delivery 事件 JSON 解析后，两个别名分支保持结构值相等但作为 JSON 数据为不同对象；原内存 delivery 报告仍保留共享 identity，followup 校验并记录同一结构报告对应的路由 payload，不依赖 JSON 保留对象身份。repr 失败/成功快照恢复、链校验及全套测试通过。更新 DEMO。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：219 项通过。
+- 阶段锚点：stage=commit，delivery-followup-alias-json-v1 已完成，复跑可跳过本阶段。
+- 下一步：跨 Python 哈希种子回归同时断言 delivery JSON 解析后的别名分支相等，以及内存报告别名 identity 被保留。
+- 2026-12-20 收紧跨种子 delivery 别名断言：恢复辅助函数现在回传独立布尔证据，逐种子断言内存 delivery deepcopy 保留左右 alias identity 且脱离调用方输入，并断言 deliver JSON 解析后左右结构值相等但对象 identity 不同；followup 结构校验仍通过。4 个哈希种子及完整工作流全绿，python3 -m unittest discover -s tests：219 项通过。更新 DEMO。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py。
+- 阶段锚点：stage=commit，delivery-alias-identity-hashseed-v1 已完成，复跑可跳过本阶段。
+- 下一步：检查同一共享子对象同时出现在 delivery 的 acceptance 与 evidence 字段时，跨种子快照是否保留跨字段 alias 且与输入隔离。
+- 2026-12-20 补恢复交付的跨字段别名回归：成功验收时将 acceptance.metadata 指向 evidence 两个分支共享的子对象，4 个独立 Python 哈希种子逐一验证内存交付保留跨字段 identity、报告及列表脱离输入、输入后续修改不影响快照，deliver JSON 重载后字段值相等但 identity 分离；失败历史、成功审计、交付与 followup 校验继续通过。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：219 项通过。
+- 阶段锚点：stage=commit，recovery-cross-field-alias-hashseed-v1 已完成，复跑可跳过本阶段。
+- 下一步：验证从 deliver JSON 重载的恢复报告可在内容相同的 done 任务上下文中继续 followup，跨字段别名断开不影响匹配且字段内容变更会被拒绝。
+- 2026-12-20 补 JSON 重载恢复报告的跟进正反例：直接从 ASCII JSONL 中读取 deliver 报告，确认 acceptance/evidence 的共享身份断开但结构值相等时仍路由至原 worker；分别修改两字段 metadata，报告 schema 仍合法但跟进门拒绝与当前 done 任务不符的内容，原报告和黑板无修改。复用恢复辅助断言覆盖 4 个哈希种子，保留快照隔离及黑板链验证。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：219 项通过。
+- 阶段锚点：stage=commit，restored-recovery-report-followup-v1 已完成，复跑可跳过本阶段。
+- 下一步：验证重载报告与 done 任务内容同时变更时，followup 仍依据最新 deliver 记录拒绝不一致内容。
+- 2026-12-20 补重载报告与任务同时变更的跟进反例：分别修改 acceptance/evidence metadata，并构造内容完全匹配的 done 任务副本，确认报告 schema 和黑板链有效时仍由最新 deliver 记录匹配门拒绝；拒绝不改写输入、原报告及历史黑板，原报告随后仍可路由至原 worker。恢复辅助回归覆盖 4 个哈希种子。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：219 项通过。
+- 阶段锚点：stage=commit，restored-followup-delivery-match-v1 已完成，复跑可跳过本阶段。
+- 下一步：将合法恢复跟进事件追加到重载黑板，验证历史事件前缀与交付快照保持不变，并重新生成可验证 JSONL。
+- 2026-12-20 补恢复跟进追加回归：合法 followup 追加到重载黑板后，仅增加一条事件，历史事件与 JSONL 前缀逐字不变，新事件连接原链尾并保留原 worker/task/dispatch 路由；ASCII JSONL 再解析后完整链有效，调用方后续修改共享 metadata 不改写历史交付快照。既有恢复辅助覆盖 4 个哈希种子；同步 DEMO 并明确 JSON 审计保留分支值、内存报告保留别名。对应文件：tests/test_workflow.py、DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：219 项通过。
+- 阶段锚点：stage=commit，restored-followup-append-jsonl-v1 已完成，复跑可跳过本阶段。
+- 下一步：在 DEMO.md 增加可执行的 JSONL 恢复跟进示例，覆盖重载报告、路由、追加与再序列化，并验证示例可复现。
+- 2026-12-20 新增可执行 JSONL 恢复跟进示例：演示先实际运行一次示例验收，再序列化并重载 done 任务与黑板，读取最新 deliver 报告、直达原 worker 跟进、追加事件并输出 ASCII JSONL；明确当前为内存快照恢复。新增文档代码块执行测试，确认历史前缀逐字不变、链有效、taskId/dispatchId 路由一致，且 test/deliver 各仅一次。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：220 项通过（含示例代码块及真实子进程验收）。
+- 阶段锚点：stage=commit，jsonl-followup-recovery-example-v1 已完成，复跑可跳过本阶段。
+- 下一步：为可执行恢复示例补交付缺失与任务尝试号过期的输入反例，确认不会追加跟进或重新执行验收。
+- 2026-12-20 补恢复示例输入反例：缺少当前任务 deliver 时改为明确抛出 ValueError；执行原文代码块测试交付缺失与 task dispatchId 过期两种有效黑板快照，确认均在追加前报错，原快照不变，chain_events、验收执行器和产物输出均未调用。既有真实子进程成功示例继续通过。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：221 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-example-invalid-context-v1 已完成，复跑可跳过本阶段。
+- 下一步：为恢复示例补多任务交付输入，验证只选择当前任务的最新 deliver，避免混用其他 worker 的交付报告。
+- 2026-12-20 补恢复示例多任务交付正反例：同一黑板保留当前任务旧尝试报告，追加新尝试及另一 worker 的交付，分别验证其他任务交付位于新报告前/后时都选择当前任务最新 dispatchId=2；仅有其他任务交付时明确报错，不追加跟进、不输出产物。原文代码块执行验证路由、历史前缀、黑板链及输入不变，恢复过程不调用验收。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：222 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-multitask-delivery-v1 已完成，复跑可跳过本阶段。
+- 下一步：补当前任务最新 deliver 与任务尝试号不符、但历史 deliver 匹配的反例，确认恢复不会回退旧交付继续跟进。
+- 2026-12-20 补恢复示例禁止回退旧交付反例：黑板保留与 done 任务 dispatchId=1 匹配的历史报告，再追加同任务 dispatchId=2 报告及其他 worker 交付；执行原文代码块，确认只选择当前任务最新报告并因尝试号不符报错，即使返回对象仍携带可匹配的旧报告也不回退。输入快照不变，不追加事件、不执行验收、不输出产物，既有匹配最新交付的正例继续通过。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：222 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-no-stale-fallback-v1 已完成，复跑可跳过本阶段。
+- 下一步：补当前任务最新 deliver 的 msg 不是有效 JSON、历史报告仍合法的恢复反例，验证解析失败时不回退旧交付。
+- 2026-12-20 补最新交付 JSON 解析失败反例：在合法、匹配当前 done 任务的历史 deliver 后追加 msg 为空、截断对象或非 JSON 文本的新交付，执行 DEMO 原文恢复代码块；确认黑板链有效时仍因最新 msg 解析失败终止，历史报告不被选为替代，跟进路由、事件追加、验收及产物输出均未调用，输入快照保持不变。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：223 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-malformed-latest-delivery-v1 已完成，复跑可跳过本阶段。
+- 下一步：补最新交付 msg 可解析为 JSON 但不符合报告 schema 的反例，确认验证失败时同样不回退历史报告或追加跟进。
+- 2026-12-20 补最新报告 schema 失败反例：最新 deliver.msg 分别为 JSON null、数组、缺字段对象、非 done 报告或空 evidence，历史交付仍合法且匹配当前任务；执行 DEMO 原文代码块，确认解析结果传入真实跟进验证器后明确拒绝，不回退历史报告、不追加事件、不执行验收或输出产物，输入快照与黑板链保持有效。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：224 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-invalid-report-schema-v1 已完成，复跑可跳过本阶段。
+- 下一步：补最新报告字段类型完整但 evidence 不满足 acceptance 的恢复反例，验证验收语义失败时不回退历史报告或追加跟进。
+- 2026-12-20 补恢复报告验收语义反例：最新报告保持完整字段与合法类型，分别设置 evidence 命令不匹配、退出码错误、acceptance 输出片段缺失；执行 DEMO 原文恢复代码块，真实跟进验证器均拒绝最新报告，不选历史有效交付作为替代，不追加事件、不执行验收或输出产物，输入快照不变且黑板链有效。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：224 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-acceptance-semantics-v1 已完成，复跑可跳过本阶段。
+- 下一步：补最新交付包含多个验收谓词但只满足其中一部分的恢复反例，验证逐条验收并拒绝证据缺失。
+- 2026-12-20 补多谓词恢复验收正反例：实际执行普通/verbose 两条示例测试命令生成完整证据，构造最新交付仅含首条、仅含末条及证据完整三种快照；DEMO 原文代码块拒绝两个部分证据报告，不回退历史有效报告、不追加或输出，完整证据允许直达原 worker 跟进并保持历史前缀及有效黑板链。三种恢复均不重跑验收、不改输入。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-all-acceptance-evidence-v1 已完成，复跑可跳过本阶段。
+- 下一步：补证据齐备但顺序与验收谓词相反的恢复正例，确认按 cmd 对应验证而非依赖列表位置。
+- 2026-12-20 补完整证据倒序恢复正例：普通/verbose 两条真实示例验收分别生成证据，为 verbose 谓词要求仅其输出具备的 test_ 片段；将 evidence 顺序反转后执行 DEMO 原文恢复代码块，确认按 cmd 匹配仍通过，输出报告保留倒序证据及对应内容，原任务/黑板快照不变，跟进只追加一条且不重跑验收。部分证据反例继续拒绝。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-reversed-evidence-v1 已完成，复跑可跳过本阶段。
+- 下一步：补完整倒序证据中任一记录退出码失败的恢复反例，确认不会因另一条证据成功而放行。
+- 2026-12-20 补倒序完整证据的逐条退出码反例：使用两条真实示例验收证据，分别将倒序首条、末条记录退出码设为失败，确认两条命令证据仍齐备且恰有一条成功；DEMO 原文恢复代码块均拒绝最新报告，不回退历史有效交付、不追加跟进、不输出产物，恢复执行器零调用、输入快照不变。完整倒序成功对照继续通过。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-reversed-exit-failure-v1 已完成，复跑可跳过本阶段。
+- 下一步：补倒序证据中仅错误命令的输出包含 expect_contains 时仍拒绝的反例，防止跨命令借用输出片段。
+- 2026-12-20 补倒序证据跨命令输出错配反例：保持两个 cmd 齐备、退出码均成功，交换普通/verbose 真实验收输出，使 test_ 片段仅出现在另一条命令证据中；DEMO 原文恢复代码块仍拒绝最新报告，不回退历史有效交付、不追加跟进、不输出产物，恢复执行器零调用、输入快照不变。完整倒序成功对照继续通过。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-command-output-isolation-v1 已完成，复跑可跳过本阶段。
+- 下一步：补完整证据中同一 cmd 重复出现且成功/失败顺序不同的恢复反例，确认重复证据被拒绝而非相互覆盖。
+- 2026-12-20 补重复命令证据恢复反例：两个验收命令均有证据时，额外加入 verbose 命令的重复记录，分别覆盖先失败后成功、先成功后失败及重复记录全部成功；逐项确认记录数、命令集合和重复退出码顺序，DEMO 原文代码块均拒绝最新报告，不通过覆盖记录或回退历史报告放行。恢复不追加事件、不执行验收、不输出产物，输入不变，正常完整证据对照通过。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-duplicate-command-evidence-v1 已完成，复跑可跳过本阶段。
+- 下一步：补重复命令记录退出码均成功、但仅一条输出满足 expect_contains 的不同排列，确认不会选择某条重复记录放行。
+- 2026-12-20 补重复命令输出部分合格的恢复反例：保持两个验收命令齐备、三个 evidence 退出码均成功，使重复 cmd 的两个输出仅一个满足 expect_contains，分别覆盖合格输出在前/在后；逐项确认输出匹配顺序，执行 DEMO 原文代码块均拒绝最新报告，不选取某条重复记录或回退历史报告放行。恢复不追加事件、不执行验收、不输出产物，输入快照不变，完整无重复证据对照继续通过。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-duplicate-output-partial-v1 已完成，复跑可跳过本阶段。
+- 下一步：验证重复证据被拒绝后，以去除重复项的完整报告重新恢复可成功，且此前拒绝未污染任务与历史黑板快照。
+- 2026-12-20 补重复证据拒绝后的修正恢复：五种重复证据排列被拒绝后，更新任务为完整且无重复的证据并追加修正 deliver，再执行 DEMO 原文代码块，均可直达原 worker 跟进；验证历史无效交付原样保留、只新增修正交付及跟进两条事件、ASCII JSONL 前缀不变且链有效，两次恢复输入均未被改写，验收执行器零调用。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-corrected-duplicate-evidence-v1 已完成，复跑可跳过本阶段。
+- 下一步：补仅更新返回对象 delivery 和任务证据、未追加修正 deliver 的反例，确认恢复仍以黑板最新交付为准拒绝。
+- 2026-12-20 补修正未记录交付的恢复反例：五种重复证据被拒绝后，只更新任务为完整证据及返回对象 delivery，保留黑板最新无效交付；执行 DEMO 原文代码块，确认真实跟进验证器仍收到黑板中的重复证据报告并拒绝，不追加事件、不重跑验收、不输出产物，修正任务与历史快照均不变。随后追加修正 deliver 的既有成功对照继续通过。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-unrecorded-correction-v1 已完成，复跑可跳过本阶段。
+- 下一步：补修正 deliver 已追加但任务仍保留旧重复证据的反例，确认跟进必须同时匹配当前任务与最新交付。
+- 2026-12-20 补修正交付与旧任务证据不一致反例：五种重复证据场景均追加合法修正 deliver，但恢复任务仍使用旧重复 evidence；执行 DEMO 原文代码块，确认真实跟进门收到最新合法报告后因与 done 任务不符而拒绝，验收、事件追加与输出均零调用，修正报告、任务和历史快照不变。任务证据同步后的既有成功对照继续通过。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-corrected-delivery-stale-task-v1 已完成，复跑可跳过本阶段。
+- 下一步：补任务证据与修正交付一致但任务状态非 done 的恢复反例，确认必须满足完成状态后才能继续跟进。
+- 2026-12-20 补修正交付后的未完成任务反例：五种重复证据修正场景中，任务 acceptance/evidence 与最新合法交付完全一致时，分别以 pending、claimed、doing、review、blocked 恢复，真实跟进门均拒绝；验收、事件追加与输出零调用，任务与历史快照不变。旧证据拒绝及 done 状态成功对照继续通过。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-requires-done-task-v1 已完成，复跑可跳过本阶段。
+- 下一步：补 done 任务 owner 与最新交付报告 worker 不一致的恢复反例，确认不会将跟进分派给其他会话。
+- 2026-12-20 补恢复任务 owner 不符反例：五种重复证据修正场景中，保持 done 状态、taskId/dispatchId、acceptance/evidence 与最新合法交付一致，仅将 owner 改为另一合法二级会话；执行 DEMO 原文代码块，真实跟进门均因任务 owner 与报告 worker 不符而拒绝，验收、追加和输出零调用，输入快照不变。原 owner 的成功跟进对照继续通过。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-owner-worker-match-v1 已完成，复跑可跳过本阶段。
+- 下一步：补最新 deliver 事件 session 与相互匹配的任务 owner、报告 worker 不一致的反例，确认恢复仍核对交付事件归属。
+- 2026-12-20 补最新交付事件归属不符反例：保持 done 任务、报告 worker、taskId/dispatchId 和验收证据相互匹配，仅将当前任务最新 deliver 的 session 设置为另一合法二级会话，并在其后保留其他任务交付；执行 DEMO 原文代码块，真实跟进门按最新记录归属拒绝，不追加事件、不重跑验收、不输出产物，历史前缀与输入快照不变。正常交付归属正例继续通过。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-delivery-session-match-v1 已完成，复跑可跳过本阶段。
+- 下一步：验证错误 session 的交付被拒绝后，追加原 worker 的合法交付可恢复跟进，同时保留原错误事件与历史前缀。
+- 2026-12-20 补交付归属修正后的恢复正例：错误 session 的最新交付被拒绝后，由原 worker 追加同任务、同尝试号的合法 deliver，DEMO 原文代码块恢复成功；确认只新增合法交付与 followup 两条事件，原错误交付和其他任务交付完整保留，历史 JSONL 前缀不变、链有效，原 worker/taskId/dispatchId 路由正确，验收未重跑且输入快照不变。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-corrected-delivery-session-v1 已完成，复跑可跳过本阶段。
+- 下一步：补同尝试合法交付之后又出现错误 session 交付的反例，确认不会借用此前同任务同尝试的正确归属放行。
+- 2026-12-20 补同尝试交付归属不得沿用反例：同一 done 任务的合法交付后追加内容逐字相同、taskId/dispatchId 一致但 session 为另一二级会话的 deliver，并保留其他任务尾部交付；执行 DEMO 原文代码块，确认真实跟进门核对最新事件归属而拒绝，验收、事件追加与输出零调用，历史前缀及输入快照不变，既有合法归属恢复对照通过。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-latest-session-no-fallback-v1 已完成，复跑可跳过本阶段。
+- 下一步：补最新 deliver 事件 task 与报告 taskId 不一致的恢复反例，确认不能将其他任务报告用于当前任务跟进。
+- 2026-12-20 补交付事件与报告任务号不符反例：最新 deliver 事件指向当前任务，但 msg 内合法报告的 taskId 改为另一任务，保持 session/worker、dispatchId、acceptance/evidence 与当前 done 任务一致；执行 DEMO 原文代码块，真实跟进门因任务号不符拒绝，不回退历史报告、不追加事件、不执行验收或输出产物，输入快照及历史前缀不变。正常任务号匹配对照继续通过。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-event-report-task-match-v1 已完成，复跑可跳过本阶段。
+- 下一步：补报告 taskId 匹配当前任务但 deliver 事件 task 指向其他任务、且无当前任务交付的反例，确认不能从其他任务事件借用报告恢复。
+- 2026-12-20 补其他任务事件不得借用报告反例：交付 msg 为完整合法的当前任务报告，worker/session、dispatchId 均匹配，但事件 task 指向其他任务且黑板无当前任务 deliver；执行 DEMO 原文代码块，明确报缺少交付，真实跟进路由、事件追加、验收及产物输出均未调用，历史前缀与输入快照不变。正常当前任务交付对照继续通过。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-requires-task-scoped-event-v1 已完成，复跑可跳过本阶段。
+- 下一步：补合法报告仅存在于当前任务 note 或 handoff 事件、没有 deliver 时的恢复反例，确认不会将普通记录当作交付。
+- 2026-12-20 补普通事件不得代替交付反例：完整合法报告仅位于当前任务 note/handoff 事件，worker/session、taskId/dispatchId 均匹配，黑板仍有其他任务 deliver；执行 DEMO 原文恢复代码块，明确报缺少当前任务交付，真实跟进路由、验收、事件追加与输出均零调用，历史前缀及输入快照不变。当前任务 deliver 的既有成功对照通过。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-requires-deliver-event-type-v1 已完成，复跑可跳过本阶段。
+- 下一步：补合法 deliver 之后追加含不同报告的 note/handoff 的恢复正例，确认普通记录不会遮蔽当前任务最新交付。
+- 2026-12-20 补普通记录不遮蔽交付正例：当前任务合法 deliver 后，追加同 worker、同 task、但报告 dispatchId 不同的 note/handoff，并保留其他任务交付；执行 DEMO 原文代码块，真实跟进门仍接收当前任务最新 deliver 报告，路由与尝试号正确，普通记录及历史 JSONL 前缀完整保留，黑板链有效，恢复不重跑验收、不改输入。普通事件无法代替交付的反例继续拒绝。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-ignore-later-nondelivery-v1 已完成，复跑可跳过本阶段。
+- 下一步：补合法 deliver 后 note/handoff 的 msg 为非 JSON 文本时的恢复正例，确认只解析被选中的交付报告。
+- 2026-12-20 补后续非 JSON 普通消息恢复正例：当前任务合法 deliver 后追加同 worker/task 的 note 与 handoff，msg 为含换行、U+2028 的非 JSON 文本；执行 DEMO 原文代码块，真实跟进门仍接收选中的合法交付报告，普通消息和其他任务交付完整保留，历史 JSONL 前缀不变、ASCII 往返及黑板链有效，恢复不重跑验收、不改输入。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过。
+- 阶段锚点：stage=commit，jsonl-recovery-ignore-nonjson-notes-v1 已完成，复跑可跳过本阶段。
+- 下一步：补合法 deliver 后新增当前任务 followup 事件的再次恢复正例，确认最新交付选择不被历史跟进遮蔽且只新增一条跟进。
+- 2026-12-20 补已有跟进后的再次恢复正例：合法 deliver 后由真实路由生成当前任务 followup，再执行 DEMO 原文恢复代码块；确认仍选择最新交付并路由原 worker，历史跟进与 JSONL 前缀完整保留，本轮仅追加一条跟进，任务/报告/输入快照不变、黑板链有效且验收零调用。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过，git diff --check 通过。
+- 阶段锚点：stage=commit，jsonl-recovery-existing-followup-v1 已完成，复跑可跳过本阶段。
+- 下一步：补合法 deliver 后追加其他任务 followup 的恢复正例，确认历史跟进不能改变当前任务路由且全部前缀保留。
+- 2026-12-20 补其他任务跟进的恢复正反例：用真实路由生成其他任务/worker 的末条 followup，执行 DEMO 原文恢复代码块；当前任务有合法 deliver 时仍向原 worker 追加一条跟进，其他任务事件及全部历史前缀不变、任务/报告/输入快照不变且链有效；缺少当前任务 deliver 时明确拒绝，路由、验收、追加及输出均零调用。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过，git diff --check 通过。
+- 阶段锚点：stage=commit，jsonl-recovery-foreign-followup-v1 已完成，复跑可跳过本阶段。
+- 下一步：补已有历史 followup、但当前任务最新 deliver 的尝试号不匹配的恢复反例，确认不回退旧交付、不追加跟进。
+- 2026-12-20 补历史跟进后最新尝试号失配的恢复反例：先由真实路由生成当前任务合法 followup，再追加同任务/worker、schema 合法但 dispatchId 不匹配的最新 deliver；执行 DEMO 原文代码块，真实跟进门仅接收最新失配报告并明确拒绝，不回退仍匹配的历史交付，验收、追加及输出均零调用，原任务/报告/跟进/JSONL 快照不变且链有效；已有合法交付与跟进的成功对照继续通过。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过，git diff --check 通过。
+- 阶段锚点：stage=commit，jsonl-recovery-followup-before-mismatched-delivery-v1 已完成，复跑可跳过本阶段。
+- 下一步：补尝试号失配被拒绝后，原 worker 追加当前尝试合法 deliver 的恢复正例，确认保留历史跟进及错误交付且只追加一条新跟进。
+- 2026-12-20 补尝试号失配后的追加交付恢复正例：复用先拒绝失配报告的真实跟进门，再由原 worker 追加当前尝试合法 deliver，执行 DEMO 原文代码块恢复；确认历史 followup 与错误交付完整保留，只新增一条跟进，任务/报告及两个输入快照不变，修正后的 JSONL 前缀完整保留、链有效且验收零调用，失配拒绝反例继续通过。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过，git diff --check 通过。
+- 阶段锚点：stage=commit，jsonl-recovery-repair-attempt-after-followup-v1 已完成，复跑可跳过本阶段。
+- 下一步：补修正交付后再次恢复的多条历史跟进边界，验证全部既有跟进按原顺序保留且单次只追加一条。
+- 2026-12-20 补修正交付后连续恢复边界：复用上次恢复产物，分别以含两条、三条历史 followup 的快照执行 DEMO 原文代码块；确认全部历史跟进按原顺序保留、每次仅追加一条，仍选最新合法交付并路由原 worker，错误交付与 JSONL 前缀完整保留，任务/报告及输入快照不变、链有效且验收零调用；失配拒绝反例继续通过。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过，git diff --check 通过。
+- 阶段锚点：stage=commit，jsonl-recovery-multiple-followups-after-repair-v1 已完成，复跑可跳过本阶段。
+- 下一步：补多次恢复后任务与最新合法交付共同推进 dispatchId 的正例，确认跟进使用新尝试号且保留旧跟进。
+- 2026-12-20 补多次恢复后的新尝试正反例：复用含四条历史 followup 的恢复产物，任务 dispatchId 推进但未追加对应交付时，真实跟进门拒绝旧报告，追加与输出零调用；补齐新尝试合法 deliver 后执行 DEMO 原文代码块，跟进切换到新尝试号，四条旧跟进原序保留、仅新增一条跟进，错误交付与历史前缀完整保留，任务/报告与输入快照不变、链有效且验收零调用。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过，git diff --check 通过。
+- 阶段锚点：stage=commit，jsonl-recovery-advanced-attempt-after-followups-v1 已完成，复跑可跳过本阶段。
+- 下一步：补新尝试由新 worker 接管的恢复正例，确认跟进切换到新 owner 并保留旧 worker 的历史记录。
+- 2026-12-20 补新 worker 接管的新尝试恢复正反例：复用含五条旧 worker 跟进的快照，任务推进尝试号并更换 owner；旧 worker 提交 schema 合法且尝试号匹配的报告仍被真实跟进门拒绝，追加与输出零调用；新 worker 合法交付后执行 DEMO 原文代码块，跟进直达新 owner 且携带新尝试号，五条旧跟进及历史交付原序保留、仅追加一条跟进，输入快照不变、历史前缀完整、链有效且验收零调用。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过，git diff --check 通过。
+- 阶段锚点：stage=commit，jsonl-recovery-reassigned-worker-after-followups-v1 已完成，复跑可跳过本阶段。
+- 下一步：补新 owner 接管后再次恢复的混合会话历史边界，确认新旧 worker 的跟进均保留且继续路由新 owner。
+- 2026-12-20 补接管后混合会话历史的连续恢复正例：测试快照沿用上轮恢复的最新任务与报告，分别以六条、七条历史 followup 执行 DEMO 原文代码块；确认五条旧 worker 跟进及后续新 owner 跟进按原序保留，每次仅向新 owner 追加一条并携带当前尝试号，任务/报告与输入快照不变、历史前缀完整、链有效且验收零调用；旧 worker 报告被拒绝的反例继续通过。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过，git diff --check 通过。
+- 阶段锚点：stage=commit，jsonl-recovery-mixed-workers-after-takeover-v1 已完成，复跑可跳过本阶段。
+- 下一步：补混合会话历史下快照错误沿用旧 owner 的拒绝反例，确认不回退旧 worker 交付或新增跟进。
+- 2026-12-20 补混合会话历史下旧 owner 快照的恢复正反例：复用含八条新旧 worker 跟进的同一历史，仅将任务 owner 还原为旧 worker，最新报告仍合法且任务其他字段不变；执行 DEMO 原文代码块，真实跟进门只接收最新报告并拒绝，不回退旧交付，验收、追加与输出零调用，输入快照不变；正确 owner 对照正常恢复，全部历史原序保留且仅向新 owner 追加一条。对应文件：DEMO.md、tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过，git diff --check 通过。
+- 阶段锚点：stage=commit，jsonl-recovery-stale-owner-with-mixed-history-v1 已完成，复跑可跳过本阶段。
+- 下一步：提取连续恢复场景的快照构造辅助函数，统一最新任务、报告与黑板的继承，避免多阶段用例字段回退，保留现有正反例覆盖。
+- 2026-12-20 提取连续恢复测试的快照构造辅助函数：按任务 ID 继承最新任务，同步最新报告、跟进与 JSONL，并从 JSONL 重建黑板，整体复制以隔离嵌套数据；移除各分支重复复制，新增上一轮恢复产物不变断言。新尝试、worker 接管、混合会话与旧 owner 拒绝等既有正反例全部保留。对应文件：tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过，git diff --check 通过。
+- 阶段锚点：stage=commit，jsonl-recovery-snapshot-helper-v1 已完成，复跑可跳过本阶段。
+- 下一步：提取连续恢复场景的文档代码执行辅助函数，集中真实路由与验收零调用校验，保留各场景成功追加及失败无产物断言。
+- 2026-12-20 提取连续恢复测试的文档代码执行辅助函数：修正交付与后续多阶段场景复用 DEMO 原文执行、真实跟进路由完整参数及验收零调用校验；成功分支仍要求仅一次追加与输出，拒绝分支仍校验明确错误且不追加、不输出。各场景的历史顺序、输入不变、链有效及新尝试/新 owner 断言保留。对应文件：tests/test_demo_docs.py；python3 -m unittest discover -s tests：225 项通过，git diff --check 通过。
+- 阶段锚点：stage=commit，jsonl-recovery-execution-helper-v1 已完成，复跑可跳过本阶段。
+- 下一步：将交付选择矩阵内的连续恢复流程拆为独立测试方法，复用快照与执行辅助函数并保留全部边界覆盖。
+- 2026-12-20 拆分独立连续恢复测试：将十个连续恢复场景从交付选择矩阵移出，以真实演示的交付与跟进产物独立初始化，并共享类内快照与执行辅助函数；原矩阵保留全部交付选择正反例，独立用例继续覆盖失配拒绝与修正、多次跟进、新尝试、worker 接管和旧 owner 拒绝，保留历史顺序、输入不变、链有效及验收零调用断言。对应文件：tests/test_demo_docs.py；python3 -m unittest discover -s tests：226 项通过，git diff --check 通过。
+- 阶段锚点：stage=commit，jsonl-recovery-independent-continuation-test-v1 已完成，复跑可跳过本阶段。
+- 下一步：补独立连续恢复流程中接管后最新交付 JSON 损坏及追加合法交付修复的对照，确认混合历史不触发回退、恢复不重跑验收。
