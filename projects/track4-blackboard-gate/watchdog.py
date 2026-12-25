@@ -1,6 +1,7 @@
 """Watchdog decisions over validated blackboard events."""
 
 from datetime import datetime, timedelta
+from fractions import Fraction
 from pathlib import Path
 
 from blackboard import read_events, validate_event
@@ -10,7 +11,8 @@ from metrics import summarize_attention
 _TERMINAL = frozenset({"done", "blocked", "handoff"})
 
 
-def observe_blackboard(path, *, now, timeout_seconds, exit_code_of, failure_limit=3):
+def observe_blackboard(path, *, now, timeout_seconds, exit_code_of, failure_limit=3,
+                      lock_timeout=None):
     """Inspect one validated log snapshot without sending messages or actions.
 
     Missing/damaged logs raise instead of being reported as healthy. The two
@@ -20,7 +22,7 @@ def observe_blackboard(path, *, now, timeout_seconds, exit_code_of, failure_limi
     path = Path(path)
     if not path.is_file():
         raise FileNotFoundError("observation requires an existing blackboard file")
-    events = read_events(path)
+    events = read_events(path, lock_timeout=lock_timeout)
     stalled = find_stalled(events, now=now, timeout_seconds=timeout_seconds)
     failures = find_repeated_failures(events, exit_code_of=exit_code_of,
                                       failure_limit=failure_limit)
@@ -44,9 +46,10 @@ def find_stalled(events, *, now, timeout_seconds):
     if timeout_seconds <= 0:
         raise ValueError("timeout_seconds must be a positive number")
     try:
-        timeout = timedelta(seconds=timeout_seconds)
+        timedelta(seconds=timeout_seconds)  # Validate the supported duration range.
     except (ValueError, OverflowError) as exc:
         raise ValueError("timeout_seconds must be finite and representable") from exc
+    timeout_microseconds = Fraction(str(timeout_seconds)) * 1_000_000
     active, previous = {}, None
     for event in events:
         timestamp = validate_event(event)
@@ -64,7 +67,9 @@ def find_stalled(events, *, now, timeout_seconds):
     stalled = []
     for (session, task), last_activity in active.items():
         idle = now - last_activity
-        if idle > timeout:
+        idle_microseconds = ((idle.days * 86400 + idle.seconds) * 1_000_000 +
+                             idle.microseconds)
+        if idle_microseconds > timeout_microseconds:
             stalled.append({"session": session, "task": task,
                             "reason": "no_progress",
                             "last_activity_at": last_activity.isoformat(),

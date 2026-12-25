@@ -41,7 +41,7 @@ class UpdateTests(unittest.TestCase):
                                   for p in source.iterdir()})
 
     def test_invalid_target_entry_rejects_check_without_mutation(self):
-        for kind, diagnostic in (("encoding", "安装失败:"),
+        for kind, diagnostic in (("encoding", "读取入口 CLAUDE.md 失败"),
                                  ("directory", "入口不是普通文件"),
                                  ("parent-file", "入口父路径不是目录"),
                                  ("symlink", "符号链接")):
@@ -73,7 +73,43 @@ class UpdateTests(unittest.TestCase):
         install_entries(root)
         with contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(main([str(root), "--check-updates"]), 0)
-        self.assertEqual(out.getvalue().count("current:"), 4)
+        self.assertEqual(out.getvalue().count("current:"), 8)
+
+    def test_bom_and_newline_differences_are_reported_without_normalization(self):
+        for relative in install.ENTRIES.values():
+            for style in ("bom", "crlf", "bom-crlf"):
+                with self.subTest(relative=relative, style=style):
+                    root = self.project()
+                    install_entries(root)
+                    self.assertTrue(all(action == "current" for action, _ in
+                                        install_entries(root, check_updates=True)))
+                    entry = root / relative
+                    canonical = entry.read_bytes()
+                    changed = canonical.replace(b"\n", b"\r\n") if "crlf" in style else canonical
+                    if "bom" in style:
+                        changed = b"\xef\xbb\xbf" + changed
+                    self.assertNotEqual(changed, canonical)
+                    entry.write_bytes(changed)
+                    before = {p: (p.read_bytes(), p.stat().st_mtime_ns)
+                              for p in root.rglob("*") if p.is_file()}
+                    original_open = Path.open
+
+                    def read_only_open(path, mode="r", *args, **kwargs):
+                        if any(flag in mode for flag in "wax+"):
+                            self.fail(f"update check opened for write: {path}")
+                        return original_open(path, mode, *args, **kwargs)
+
+                    with patch.object(Path, "open", read_only_open), \
+                            contextlib.redirect_stdout(io.StringIO()) as out, \
+                            contextlib.redirect_stderr(io.StringIO()) as err:
+                        self.assertEqual(main([str(root), "--check-updates"]), 1)
+                    expected = {f"different: {relative}"}
+                    expected.update(f"current: {path}" for path in install.ENTRIES.values()
+                                    if path != relative)
+                    self.assertEqual(set(out.getvalue().splitlines()), expected)
+                    self.assertEqual(err.getvalue(), "")
+                    self.assertEqual(before, {p: (p.read_bytes(), p.stat().st_mtime_ns)
+                                              for p in root.rglob("*") if p.is_file()})
 
     def test_custom_readme_is_reported_without_overwrite(self):
         root = self.project()
@@ -88,11 +124,31 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual(snapshot, {p: (p.read_bytes(), p.stat().st_mtime_ns)
                                     for p in root.rglob("*") if p.is_file()})
 
+    def test_update_check_flags_missing_first_read_gate_without_rewriting(self):
+        for relative in ("AGENTS.md", "GEMINI.md"):
+            with self.subTest(relative=relative):
+                root = self.project()
+                install_entries(root)
+                entry = root / relative
+                current = entry.read_bytes()
+                stale = current.replace("读取的原始文件字节计算 SHA-256".encode(),
+                                        "登记哈希".encode())
+                self.assertNotEqual(stale, current)
+                entry.write_bytes(stale)
+                snapshot = {p: (p.read_bytes(), p.stat().st_mtime_ns)
+                            for p in root.rglob("*") if p.is_file()}
+
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    self.assertEqual(main([str(root), "--check-updates"]), 1)
+                self.assertIn(f"different: {relative}", out.getvalue())
+                self.assertEqual(snapshot, {p: (p.read_bytes(), p.stat().st_mtime_ns)
+                                            for p in root.rglob("*") if p.is_file()})
+
     def test_missing_target_and_conflicting_modes_do_not_write(self):
         root = self.project() / "missing"
         with contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(main([str(root), "--check-updates"]), 1)
-        self.assertEqual(out.getvalue().count("missing:"), 4)
+        self.assertEqual(out.getvalue().count("missing:"), 8)
         with contextlib.redirect_stderr(io.StringIO()):
             with self.assertRaises(SystemExit) as raised:
                 main([str(root), "--check-updates", "--dry-run"])

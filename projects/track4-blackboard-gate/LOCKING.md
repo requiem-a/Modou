@@ -19,7 +19,14 @@
 POSIX 分支已通过本地多线程和 spawn 多进程真实追加测试；
 Windows 分支在本环境用标准库 mock 验证字节位置、初始化、释放和失败路径，
 尚未在 Windows 主机实测。Windows 的 LK_LOCK 按系统有限重试行为运行，
-持续占锁会抛 OSError；POSIX 当前为阻塞等待，尚无统一的超时配置。
+持续占锁会抛 OSError；POSIX 默认阻塞等待。
+
+`read_events`、`query_events`、`append_event` 支持可选
+`lock_timeout`（秒）：默认 None 保留上述行为；有限非负值将线程锁及文件锁
+共用一个 monotonic 等待预算。0 表示立即尝试，锁竞争时抛 TimeoutError；
+其他 I/O 错误仍直接传播。超时不进入读写临界区，不写日志。
+该预算只限制锁竞争等待，不限制路径解析、文件打开或实际读写耗时。
+Windows 有限预算使用 LK_NBLCK 重试，本环境仍仅 mock 验证。
 
 相关测试：`tests/test_blackboard.py`、`tests/test_blackboard_locks.py`。
 这些测试不更改共享契约，CLI 层应将锁错误作为观测/写入失败处理，

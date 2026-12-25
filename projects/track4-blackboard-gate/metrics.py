@@ -32,7 +32,12 @@ def summarize_attention(decisions):
         if reason == "no_progress":
             field, count, metric = "last_activity_at", None, "no_progress_decisions"
             idle = decision.get("idle_seconds")
-            if type(idle) not in (int, float) or idle <= 0 or not math.isfinite(idle):
+            try:
+                valid_idle = (type(idle) in (int, float) and
+                              idle > 0 and math.isfinite(idle))
+            except OverflowError:
+                valid_idle = False
+            if not valid_idle:
                 raise ValueError("idle_seconds must be finite and positive")
         elif reason == "repeated_failures":
             field, metric = "last_failure_at", "escalation_decisions"
@@ -135,19 +140,24 @@ def render_markdown(report, *, provenance="unspecified"):
     def rate(value):
         return "n/a" if value is None else f"{value:.1%}"
 
-    lines = ["# Agent run report", "", f"Source: {provenance}", "",
+    def literal_text(value):
+        value = escape(value, quote=False)
+        return "".join(f"&#{ord(char)};" if char in "\\|`*_[]!~\r\n" else char
+                       for char in value)
+
+    lines = ["# Agent run report", "", f"Source: {literal_text(provenance)}", "",
              f"Events: {report['events']}  |  Test pass rate: {rate(report['test_pass_rate'])}  |  "
              f"Blocked: {report['blocked_seconds']:.1f}s", "",
              "| Session | Events | Test pass rate | Blocked |",
              "| --- | ---: | ---: | ---: |"]
     for session, stats in report["sessions"].items():
-        lines.append(f"| {session} | {stats['events']} | {rate(stats['test_pass_rate'])} | "
+        lines.append(f"| {literal_text(session)} | {stats['events']} | {rate(stats['test_pass_rate'])} | "
                      f"{stats['blocked_seconds']:.1f}s |")
     lines.extend(["", "## Task progress", "",
                   "| Session | Task | Observed status | Last event | Events |",
                   "| --- | --- | --- | --- | ---: |"])
     for task in report["tasks"]:
-        lines.append(f"| {task['session']} | {task['task']} | "
+        lines.append(f"| {literal_text(task['session'])} | {task['task']} | "
                      f"{task['status'] or 'unknown'} | {task['last_event_type']} | {task['events']} |")
     return "\n".join(lines)
 
@@ -191,7 +201,7 @@ def render_html(report, *, provenance="unspecified"):
 
 
 def export_report(blackboard_path, output_path, *, format, now, provenance="unspecified",
-                  test_result_of=None):
+                  test_result_of=None, lock_timeout=None, sync_directory=False):
     """Validate, render, then exclusively create a report inside the project.
 
     Both paths must resolve under the current project directory. Existing
@@ -203,36 +213,61 @@ def export_report(blackboard_path, output_path, *, format, now, provenance="unsp
     creates the final name without overwriting. Pending files are retained
     for diagnosis (no deletion); after success both names share an inode and
     must be treated as immutable. Filesystems without hard links raise OSError.
-    This does not guarantee directory-entry durability across a machine crash.
+    sync_directory=True additionally fsyncs the parent after linking (POSIX).
+    If that sync fails the final name already exists, but no success is
+    returned. The default does not sync directory entries.
     """
-    if format not in {"markdown", "html"}:
+    if not isinstance(format, str) or format not in {"markdown", "html"}:
         raise ValueError("format must be markdown or html")
+    if type(sync_directory) is not bool:
+        raise ValueError("sync_directory must be a boolean")
+    if sync_directory and os.name != "posix":
+        raise NotImplementedError("directory fsync requires POSIX support")
     root = Path.cwd().resolve()
     try:
         source_path = Path(blackboard_path).resolve()
-        target = Path(output_path).resolve()
+        raw_target = os.fspath(output_path)
+        separators = tuple(separator for separator in (os.sep, os.altsep) if separator)
+        if isinstance(raw_target, str) and raw_target.endswith(separators):
+            raise ValueError("report output path must name a file")
+        target_entry = Path(output_path)
+        target = target_entry.resolve()
         source_path.relative_to(root)
         target.relative_to(root)
-    except (OSError, TypeError, ValueError) as exc:
+    except (OSError, TypeError, ValueError, RuntimeError) as exc:
         raise ValueError("report paths must stay inside the project directory") from exc
-    if not source_path.is_file():
-        raise FileNotFoundError("cannot export a report without an existing blackboard")
-    report = summarize_blackboard(read_events(source_path), now=now,
-                                  test_result_of=test_result_of)
     if not isinstance(provenance, str) or not provenance.strip():
         raise ValueError("provenance must be a nonblank string")
+    if not source_path.is_file():
+        raise FileNotFoundError("cannot export a report without an existing blackboard")
+    report = summarize_blackboard(read_events(source_path, lock_timeout=lock_timeout), now=now,
+                                  test_result_of=test_result_of)
     content = (render_markdown(report, provenance=provenance) if format == "markdown"
                else render_html(report, provenance=provenance))
     encoded = content.encode("utf-8")
-    if os.path.lexists(target):
+    if os.path.lexists(target_entry) or os.path.lexists(target):
         raise FileExistsError(f"report already exists: {target}")
     pending = target.with_name(f".{target.name}.{uuid4().hex}.pending")
     descriptor = os.open(pending, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    with os.fdopen(descriptor, "wb") as stream:
+    try:
+        stream = os.fdopen(descriptor, "wb")
+    except BaseException:
+        try:
+            os.close(descriptor)
+        except OSError:
+            pass
+        raise
+    with stream:
         if stream.write(encoded) != len(encoded):
             raise OSError("report write was incomplete")
         stream.flush()
         os.fsync(stream.fileno())
     os.link(pending, target)
+    if sync_directory:
+        directory_fd = os.open(target.parent, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
+        try:
+            os.fsync(directory_fd)
+        finally:
+            os.close(directory_fd)
     return {"path": str(target.relative_to(root)), "format": format,
             "bytes_written": len(encoded)}
