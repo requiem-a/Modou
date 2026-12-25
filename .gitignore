@@ -5,3 +5,11 @@ __pycache__/
 *.pyc
 projects/*/.codex-home/
 projects/*/.session-started
+tmp*/
+*.tmp
+
+.delivery-audit-chain-*/
+.distribution-copy-*/
+.test-runs/
+.distribution-*/
+projects/*/.*/
