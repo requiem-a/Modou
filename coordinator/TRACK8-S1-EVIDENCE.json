@@ -1,0 +1,131 @@
+{
+  "track": "track8-docs",
+  "stage": "S1 文档成稿",
+  "date": "2026-12-21",
+  "starting_head": "604f732",
+  "acceptance": "passed",
+  "scope": "文档与示例校验；不代表 S2 真实模块集成或 S3 自举通过",
+  "temporary_directory_policy": "仅通过未提交的 coordinator/.acceptance-track8/sitecustomize.py 保留 TemporaryDirectory，所有临时目录留在本仓库；未修改被测实现或测试用例",
+  "source_sha256": {
+    "projects/track8-docs/docs/adapters.md": "cc919fce6cfa952451da7b36e27256060c81d61d3366307a43d15d1725a8292e",
+    "projects/track8-docs/docs/automation-faq.md": "f3cac49fddf7fb249a43d2dd36a27664199164d52f77715f5f045a045b7959a0",
+    "projects/track8-docs/docs/examples/observe-task.json": "6b9e37f1b5b3e47df1ab6b3ecb181b0d11684941714a72489879de10d954ed0f",
+    "projects/track8-docs/docs/guide_io.py": "805cd2ce30abce06751c2a4b2e1d7e5bd0e1121ed7c3d9b96e43ba19a3d2fda5",
+    "projects/track8-docs/docs/quickstart.md": "30347924dc89a6185494f5d9accd61c94d5b09878e06f35fc9bf53fee5597d5d",
+    "projects/track8-docs/docs/verify_adapters.py": "3542b1530b0dd578f1a8bb925761dfcc47dd483d617eb6ad23a9fbaf7469c7d0",
+    "projects/track8-docs/docs/verify_all.py": "48e0db8b87793fb4a972f5b4a609e883958a6cd7d9e2ed3a0d8fe47db72def81",
+    "projects/track8-docs/docs/verify_faq.py": "c32d18d140847b6ef14385102a02709cf22102d45d268e590dd97cb5ff236402",
+    "projects/track8-docs/docs/workflow-reference.md": "45273c2dd2a4808d903ca5dc5d9fed64569b428b71effd4e52fc28dfbc567fdc",
+    "projects/track8-docs/tests/test_adapters_guide.py": "96cbe32e3ac09309b07223e49644f5fafe6fe1f2afdaed4e0dd45eec6dd43f75",
+    "projects/track8-docs/tests/test_automation_faq.py": "1d56ca47fdd1396c0e1f923c05d8501bdbce31d5abde256d3414efa293c5135b",
+    "projects/track8-docs/tests/test_guide_io.py": "6ee02c5152bd2a5292d7ec3cfa8a1b11431a847898c47737c378f73140bbaab6",
+    "projects/track8-docs/tests/test_quickstart.py": "075e37e123e18dddb9e183f7b20480e767649f5060d607a236ee44d92f0c0e10",
+    "projects/track8-docs/tests/test_verify_all.py": "fe74f0e6312d8fff1254bae93d9c848be47d18bd092ec601beadd2a645167792"
+  },
+  "directed": {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-k",
+      "test_example_matches_ticket_contract",
+      "-k",
+      "test_acceptance_predicate_types_and_optional_defaults",
+      "-k",
+      "test_observe_predicate_validation_never_launches_card_commands",
+      "-k",
+      "test_documented_adapters_and_templates_pass",
+      "-k",
+      "test_missing_adapter_is_rejected",
+      "-k",
+      "test_faq_covers_required_automation_cases",
+      "-k",
+      "test_faq_without_dispatch_attempt_guard_is_rejected",
+      "-k",
+      "test_default_cli_runs_all_checks_in_order_and_exits_zero",
+      "-k",
+      "test_default_cli_propagates_each_check_failure_exit_code",
+      "-k",
+      "test_real_cli_stops_after_faq_transcript_failure_and_passes_after_fix",
+      "-v"
+    ],
+    "test_names": [
+      "test_example_matches_ticket_contract",
+      "test_acceptance_predicate_types_and_optional_defaults",
+      "test_observe_predicate_validation_never_launches_card_commands",
+      "test_documented_adapters_and_templates_pass",
+      "test_missing_adapter_is_rejected",
+      "test_faq_covers_required_automation_cases",
+      "test_faq_without_dispatch_attempt_guard_is_rejected",
+      "test_default_cli_runs_all_checks_in_order_and_exits_zero",
+      "test_default_cli_propagates_each_check_failure_exit_code",
+      "test_real_cli_stops_after_faq_transcript_failure_and_passes_after_fix"
+    ],
+    "tests": 10,
+    "exit_code": 0,
+    "unittest_seconds": 6.117,
+    "wall_seconds": 6.360607,
+    "sources_unchanged": true
+  },
+  "discovery": {
+    "tests": 291,
+    "loader_errors": []
+  },
+  "full": {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "docs/verify_all.py"
+    ],
+    "tests": 291,
+    "exit_code": 0,
+    "wall_seconds": 9.503901,
+    "timing_scope": "统一验证入口总墙钟，包含唯一一次全量 unittest 及 JSON/适配器/FAQ 检查",
+    "stdout_lines": [
+      "PASS: documented command coverage",
+      "PASS: task card JSON",
+      "PASS: adapter guide",
+      "PASS: automation FAQ",
+      "PASS: unit tests"
+    ],
+    "stderr_empty": true,
+    "sources_unchanged": true,
+    "suite_runs": 1
+  },
+  "review": {
+    "criteria": [
+      {
+        "item": "快速开始与任务卡/observe 正反例",
+        "result": "passed",
+        "evidence": "projects/track8-docs/tests/test_quickstart.py:27-68"
+      },
+      {
+        "item": "四种 agent 接入入口与缺项反例",
+        "result": "passed",
+        "evidence": "projects/track8-docs/tests/test_adapters_guide.py:532-534,603-611; docs/adapters.md:5-12,28-36"
+      },
+      {
+        "item": "FAQ 授权/重试/交付约束正反例",
+        "result": "passed",
+        "evidence": "projects/track8-docs/tests/test_automation_faq.py:10-18,259-272"
+      },
+      {
+        "item": "八阶段规范速查",
+        "result": "passed",
+        "evidence": "projects/track8-docs/docs/workflow-reference.md:5-14; full suite"
+      },
+      {
+        "item": "统一入口真实 CLI 成功、失败与修复恢复",
+        "result": "passed",
+        "evidence": "projects/track8-docs/tests/test_verify_all.py:1687-1728,1856-1958"
+      }
+    ],
+    "scope_limit": "文档交付验收不代表 S2 真实兄弟轨分发集成或 S3 自举通过",
+    "progress_ready": true,
+    "track_code_or_tests_modified_by_acceptor": false
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-25",
+  "recorded_at_utc": "2026-12-25T02:14:33.214738+00:00",
+  "start_head": "3c9fbd2529a142fdd54255ba7636435de644e138",
+  "scope": "One track6 instruction answering the newly recorded blocked-parent claim question using existing parent/deps rules; no stage reacceptance or new contract rule.",
+  "step0": {
+    "status_real_commit_references_in_HEAD": 135,
+    "non_commit_date_literals": [
+      "20261224",
+      "20261225"
+    ],
+    "initial_index_empty": true,
+    "initial_status_diff_empty": true,
+    "pending_accepted_stage_commit": false
+  },
+  "required_reading": [
+    "coordinator/STATUS.md",
+    "coordinator/ROUNDS.md last 3 entries",
+    "DECISIONS.md decisions 9-12",
+    "PLAN.md stage definitions",
+    "projects/*/PROGRESS.md first 10 lines",
+    "supervisor.py:90-129"
+  ],
+  "existing_rule_evidence": [
+    {
+      "path": "projects/track6-demo/CONTRACT.md",
+      "lines": [
+        48,
+        49
+      ],
+      "fact": "Dependency completion and parent identity are separate constraints."
+    },
+    {
+      "path": "projects/track1-spec-core/spec.md",
+      "lines": [
+        99,
+        100,
+        102
+      ],
+      "fact": "parent represents decomposition ownership; deps represents completion prerequisites."
+    },
+    {
+      "path": "projects/track2-cli-enforce/agentspec.py",
+      "lines": [
+        1493,
+        1494,
+        1495,
+        1497,
+        1498,
+        1503,
+        1504
+      ],
+      "fact": "claim checks the card status, owner, authorization and explicit deps; no implicit blocked-parent cascade."
+    },
+    {
+      "path": "projects/track1-spec-core/agentspec_core.py",
+      "lines": [
+        406,
+        418,
+        419,
+        432,
+        439,
+        440
+      ],
+      "fact": "The existing composition validates dependencies separately from the level-1 main-goal parent identity."
+    }
+  ],
+  "new_question": {
+    "path": "projects/track6-demo/PROGRESS.md",
+    "lines": [
+      6,
+      666
+    ],
+    "new_stage_dependency": "wait for a ruling on a blocked parent and claimed child",
+    "new_question_not_covered_by_prior_instruction": true
+  },
+  "read_only_live_snapshot": {
+    "task_cards": {
+      "G-0001": {
+        "id": "G-0001",
+        "parent": null,
+        "deps": [],
+        "status": "blocked",
+        "owner": "主会话"
+      },
+      "T-0001": {
+        "id": "T-0001",
+        "parent": "G-0001",
+        "deps": [],
+        "status": "claimed",
+        "owner": "一级-开发"
+      },
+      "T-0002": {
+        "id": "T-0002",
+        "parent": "T-0001",
+        "deps": [],
+        "status": "pending",
+        "owner": "二级-开发-01"
+      }
+    },
+    "project_modou_exists": false,
+    "artifact_verifier_exists": false,
+    "claim_observation_path": "projects/track6-demo/demo/s3-bootstrap/s3-evidence/parent-claim-observation.json",
+    "historical_claim_exit_not_rerun": 0,
+    "historical_check_report_exits_not_rerun": [
+      0,
+      0
+    ]
+  },
+  "instruction": {
+    "path": "projects/track6-demo/AUTOMATION.md",
+    "heading": "## 【主智能体指令 2026-12-25】父任务阻塞领取疑问的阶段范围澄清",
+    "start_line": 120,
+    "appended_once": true,
+    "existing_handoff_lines": [
+      110,
+      118
+    ],
+    "action": "Record the existing parent/deps distinction, remove the new wait-for-ruling dependency, preserve the claim and other runtime evidence, and retain the original project-package handoff sequence. No cascading-state feature, new tests or reruns."
+  },
+  "accepted_source_comparisons_monitor_only": {
+    "track7": {
+      "matched": 10,
+      "total": 10,
+      "changed": []
+    },
+    "track9": {
+      "matched": 7,
+      "total": 7,
+      "changed": []
+    },
+    "track5_own": {
+      "matched": 28,
+      "total": 28,
+      "changed": []
+    },
+    "track11": {
+      "matched": 34,
+      "total": 34,
+      "changed": []
+    }
+  },
+  "frozen_queue_monitor_only": {
+    "track7_changed_since_209004f": [
+      "projects/track7-control-plane/PROGRESS.md"
+    ],
+    "track13_changed_since_2d7b32b": [
+      "projects/track13-release/PROGRESS.md"
+    ],
+    "track2_code_tests_diff": [],
+    "track4_diff": [],
+    "track3_target_tests_diff": []
+  },
+  "coordinator_tests_run": 0,
+  "full_suite_runs": 0,
+  "build_probe_init_resume_claim_check_report_executed": false,
+  "stage_acceptance_passed": false,
+  "new_READY": false,
+  "track6_status": "S3-BLOCKED",
+  "result": "The existing claim observation does not establish a contract violation or a new prerequisite ruling. Existing package/probe-source and S3 delivery gaps remain; only the new scope question is resolved.",
+  "source_sha256_at_instruction": {
+    "projects/track6-demo/AUTOMATION.md": "63fb283725183036eacf0ee9ff2853b0119d7966f53bcdf8f810d43ed3147f82",
+    "projects/track6-demo/PROGRESS.md": "a64b755c7afbb129405245792bee732cc709228ea1f9c912c0ee6cc35e6cfa19",
+    "projects/track6-demo/CONTRACT.md": "2a6c2757fd19f9f3c69b5cf3208a5ee6ca687a5d3dfdea799a1145f3ab39f693",
+    "projects/track1-spec-core/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+    "projects/track1-spec-core/agentspec_core.py": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252",
+    "projects/track2-cli-enforce/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track6-demo/demo/probe_s2_hierarchy.py": "3764f8aa3cf99fa3afea7f9e7630ee8e28db45fb02a27f0f5b8e1b11cfad45cc",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/parent-claim-observation.json": "d9a1c0de745c0be4b95a5ead180a1348b26a56e5489e4e1c412bb78b6519312a",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.jsonl": "0a34eea68d6de8917e678a933aa2d071d1b92e8e319ab80023318a7e340ea92e",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.head": "a3bc3979f1e955aa9cd581dcd36b19ec0b51703840c2a480e1bce04797573eb0",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/G-0001.json": "0ee74e829ef18d962858565e49d486b68df50ef6c8870fa587cf2d85ac004662",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/T-0001.json": "ea78757c4f02adec8214f2117942bc5dffc925b81296586bd4125c45520c3151",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/T-0002.json": "1d7fbbd4faf4b58021d13de5ca6334b413a8bb02e24b7d7c28878ea0bd740124"
+  },
+  "track_code_or_tests_edited_by_coordinator": false,
+  "CONTRACT_edited": false,
+  "runtime_edited_by_coordinator": false,
+  "commit_paths": [
+    "projects/track6-demo/AUTOMATION.md",
+    "coordinator/STATUS.md",
+    "coordinator/TRACK6-PARENT-CLAIM-SCOPE-CORRECTION-20261225.json"
+  ],
+  "excluded_from_commit": [
+    "coordinator/ROUNDS.md",
+    "all pre-existing track edits",
+    "root .agent and project runtime",
+    "candidate and temporary directories",
+    "logs/",
+    "state/",
+    ".codex-home/",
+    ".session-started",
+    "secrets"
+  ],
+  "push_performed": false,
+  "next_action": "Rotate to actual track12 target-test changes, then changed original track10 or track9 corrections; resume track6 acceptance only after the existing project package/probe-source handoff actually changes."
+}

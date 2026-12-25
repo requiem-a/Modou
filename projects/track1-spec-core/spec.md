@@ -50,6 +50,9 @@ off 只在明确指令时放行；observe 对明确指令或规则通过的候�
 title 必须是非空字符串；acceptance 支持非空的旧字符串数组或 DECISIONS.md 的 S1 谓词对象数组，不能混用，任一非法谓词均拒绝。纯空白按空值拒绝，不裁剪合法字符串、不自动将旧文本转换成命令。正反例见 tests/test_ticket_intent.py 及 tests/test_task_schema.py。
 任务卡 schema 及领取入口复用此检查，S1 对象谓词可经建票、领取、review→done 证据门完成验证；旧字符串数组仅保留基础读取/领取兼容，完成前须由调用方显式迁移为谓词，不能绕过 done 门。授权依据可经独立的 validate_authorization_basis 校验；执行放行使用下述 S1 组合授权门。
 
+迁移示例：调用方将旧标准 `["测试通过", "报告已生成"]` 显式改为 `[{"cmd":"local-check","expect_contains":"测试通过"},{"cmd":"report-check","expect_contains":"报告已生成"}]`，两项默认要求退出码 0。仅迁移一项会留下混合数组，建票检查和完成门均拒绝。
+迁移后按每条原文 cmd 提供证据；缺少测试或报告结果、命令错配、报告非零退出或输出不符均拒绝完成，保留 review 后重试，补齐满足全部谓词的结果才通过。现有集成正反例及输入不变性检查见 tests/test_s1_workflow.py 的 test_legacy_task_needs_explicit_predicate_migration_before_done。
+
 ## 任务卡结构校验
 按 DECISIONS.md，主目标身份由 `validate_main_goal(goal)` 单独检查：goal 须为对象、id 符合 `G-` 加四位数字、level 为精确整数 0、owner 为 `主会话`；允许额外字段。成功返回 None，失败抛 ValueError，不修改输入。该 helper 只校验裁决中明确的身份字段，不替主目标补写未裁决的任务卡 schema。正反例见 tests/test_main_goal.py。
 `validate_task_domain(task, *, registered_domains=BUILTIN_DOMAINS)` 组合任务卡 schema、领域登记和 owner 领域/层级一致性检查；成功返回 None，失败抛出 ValueError。主会话没有领域，不能作为任务 owner；level=1 必须由一级会话负责，level=2 必须由二级会话负责，即使同领域也拒绝跨层分派。基础 schema 仅检查 owner 命名，分派和领取入口执行层级门。扩展领域由调用方显式传入登记集合，并与内置领域合并；不读取文件或修改输入。正例为已登记开发领域并由开发会话负责的任务；反例为未登记领域或 domain/owner 不一致，见 tests/test_task_domain.py。
@@ -60,7 +63,9 @@ id/deps 使用 T-四位数字格式；按 DECISIONS.md，一级 parent 使用 G-
 ## 任务状态转移
 `validate_task_transition(current, target, *, reason=None, acceptance=None, evidence=None)` 依照 CONTRACT.md 拒绝非法转移；成功返回 None。review→doing 须非空 reason；review→done 须显式提供 S1 acceptance 谓词数组和 evidence 快照，并通过 validate_acceptance_evidence。缺证据、缺验收项或任一谓词不符均拒绝；证据不能绕过状态机。其他合法转移不需要证据。函数不修改输入，正反例见 tests/test_task_transitions.py。
 
-完成门成功返回 None，不能把返回值当作布尔许可；应在调用正常结束后才构造下一状态，抛出 ValueError 时保留原状态并进入打回/重试流程。下面只生成通过校验的目标状态，不修改任务卡或写黑板；证据由调用方实际执行后提供。
+每层任务都按自身声明的 acceptance 验收。例如一级父任务要求 `domain-check` 返回 0 且输出包含“领域通过”时，缺少该命令证据、退出码非零或输出不符均拒绝完成，二级子任务已 done 且 `unit-check` 成功不改变判断；补齐满足父任务谓词的领域证据后才通过完成门。关系校验与状态转移的集成正反例见 tests/test_s1_workflow.py 的 test_parent_completion_requires_declared_domain_command_evidence。
+
+完成门成功返回 None，不能把返回值当作布尔许可；应在调用正常结束后才构造下一状态，抛出 ValueError 时保留原状态并进入打回/重试流程。下面的 helper 返回目标状态，调用方在校验通过后更新本地 task 对象，不写文件或黑板；证据由调用方实际执行后提供。重试须读取当前状态，已完成任务即使证据有效也不能再次转为 done。
 
 ```python
 from agentspec_core import validate_task_transition
@@ -71,7 +76,9 @@ def completion_target(current, acceptance, evidence):
 
 acceptance = [{"cmd": "local-check", "expect_contains": "通过"}]
 evidence = [{"cmd": "local-check", "exit": 0, "output_tail": "检查通过"}]
-next_status = completion_target("review", acceptance, evidence)
+task = {"status": "review"}
+next_status = completion_target(task["status"], acceptance, evidence)
+task["status"] = next_status
 ```
 
 ## 测试证据值检查
@@ -81,6 +88,8 @@ next_status = completion_target("review", acceptance, evidence)
 ## Claim 依赖门
 领取任务前调用 `validate_claim_dependencies(dependencies, tasks_by_id)`。每个依赖 id 必须存在于任务索引且对应状态为 done；缺失、非对象记录或其他状态均抛出 ValueError。无依赖允许通过。函数仅读取输入，不修改任务状态；正反例见 tests/test_claim_dependencies.py。
 依赖记录的 id 必须与索引键及请求的依赖 id 一致，缺失或错配时拒绝领取；避免把其他任务的 done 状态当作当前依赖已完成。领取组合入口同样执行此检查，见 tests/test_task_claim.py。
+
+验收→后续领取的衔接示例使用同一任务对象和索引：前置任务完成门通过后，索引记录仍为 review 时，依赖它的后续任务领取仍被拒绝；流程层记录 done 后，再用该索引校验后续领取即可通过。两次领取校验均不修改任务索引，正反例见 tests/test_s1_workflow.py 的 test_authorized_hierarchy_acceptance_and_delivery_audit；冲突快照的权威来源继续见 PROGRESS.md 的契约疑问 6。
 
 ## 任务领取校验入口
 `validate_task_claim(task, tasks_by_id, *, registered_domains=BUILTIN_DOMAINS)` 组合任务卡 schema、领域登记与 owner 一致性、pending→claimed 转移、依赖完成及父任务关系检查，并拒绝直接自依赖；成功返回 None，失败抛出 ValueError。扩展领域清单由调用方显式传入，不读取文件。
@@ -107,7 +116,10 @@ validate_task_claim(child, tasks_by_id)  # 父任务执行中，子任务仍可�
 ```
 
 ## 黑板事件校验
-`validate_blackboard_event(event)` 校验 ts、session、type、task、msg、prev_hash 六个必填字段；事件类型采用 CONTRACT.md 原九种枚举及 DECISIONS.md 扩展的 trigger、assess、decision、deliver、followup，须精确匹配，task 可为 null 或 T-四位数字，ts 必须带时区的 ISO 时间字符串，prev_hash 为非空字符串。`validate_blackboard_events(events)` 逐条校验并拒绝时间倒退，允许相同时间戳。`validate_prev_hash_link(event, expected_prev_hash)` 比较链接值与调用方提供的前一事件摘要。正反例见 tests/test_blackboard_events.py 与 tests/test_event_task_reference.py。
+`validate_blackboard_event(event)` 校验 ts、session、type、task、msg、prev_hash 六个必填字段；事件类型采用 CONTRACT.md 原九种枚举及 DECISIONS.md 扩展的 trigger、assess、decision、deliver、followup，须精确匹配，task 可为 null 或 T-四位数字，ts 必须带时区的 ISO 时间字符串，时区偏移的分钟和秒分量须小于 60，偏移小数只能跟随秒分量，prev_hash 为非空字符串。`validate_blackboard_events(events)` 逐条校验并拒绝时间倒退，允许相同时间戳；时间精度运算使用独立 Decimal 上下文，不继承调用方指数范围或陷阱设置。`validate_prev_hash_link(event, expected_prev_hash)` 比较链接值与调用方提供的前一事件摘要。正反例见 tests/test_blackboard_events.py 与 tests/test_event_task_reference.py。
+时间戳按原文校验，拒绝首尾空白或任何 NUL 字符；日历日期与周日期均支持基本和扩展写法，周日期可省略日字段，日期与时间仅接受 `T` 或 ASCII 空格分隔。单事件、序列和哈希链入口执行相同词法检查，自动化事件采集方可直接捕获 ValueError 进入既有失败处理路径。
+正例：`2026W51T000000Z`、`2026-W51 00:00:00Z`；反例：`2026-W51X00:00:00Z`、时间戳尾随空格或 NUL。已有正反例与输入不变性回归见 tests/test_blackboard_events.py 的周日期、outer_whitespace 和 timestamp_nul 用例。
+
 `canonical_blackboard_event_hash(event)` 按 DECISIONS.md 的 S1 规则复制事件并移除 `hash` 字段，以 sort_keys、紧凑分隔符、ensure_ascii=False 编成 UTF-8 JSON，再返回 SHA256 十六进制摘要；其他字段（包括 prev_hash）均参与摘要。`validate_blackboard_hash_chain(events, expected_head=None)` 从 64 个零字符 genesis 开始逐条校验 prev_hash 与摘要，可校验事件自带 hash 及持久化 head；不执行 I/O。事件 schema 或 JSON 编码失败（含编码器递归上限异常）时统一抛出 ValueError；不修改输入。正反例见 tests/test_blackboard_events.py。
 
 事件 type 必须为字符串；数组或对象等非法值统一抛出 ValueError，单条与序列入口行为一致，调用方可沿用校验失败处理路径。边界正反例见 tests/test_blackboard_events.py。
@@ -168,7 +180,7 @@ validate_blackboard_hash_chain(events, expected_head=trusted_head)
 
 此映射仅是库内 Python 元数据，不定义共享持久化 schema 或 CLI 命令；S1 done 门、一级主目标关系、哈希链及授权依据独立校验已实现，授权依据与模式/矩阵执行决策已通过独立组合门衔接。
 
-`validate_rule_executor_documentation(spec_text)` 校验本章节的两列表格与实际代码绑定一致，拒绝漏项、重复规则、未知规则、错误函数名和无效表格；成功返回 None，失败抛出 ValueError，不读写文件。测试读取项目 spec.md，并用变更后的副本覆盖正反例，见 tests/test_rule_executor_documentation.py。
+`validate_rule_executor_documentation(spec_text)` 校验本章节的两列表格与实际代码绑定一致，拒绝漏项、重复规则、未知规则、错误函数名和无效表格；章节须使用完整行的二级标题，允许行尾空格/制表符及 CRLF，正文中提及标题或标题加后缀不算该章节；反引号/波浪号代码围栏中的标题及表格均不作为正式规则映射，围栏必须闭合且闭合标记须使用相同字符、长度不少于开启围栏。未闭合围栏会抛出 ValueError，避免截断后续规则章节导致完整性检查漏过。成功返回 None，失败抛出 ValueError，不读写文件。正反例见 tests/test_rule_executor_documentation.py。
 
 ## 可逆性授权矩阵配置
 `validate_authorization_matrix(matrix)` 校验调用方提供的 Python 配置：三行精确为 off、observe、auto，每行两列精确为 reversible、irreversible，六格均为布尔值；缺项、未知项、错误类型或 observe 任一格为 True 时抛出 ValueError，成功返回 None，不修改输入。

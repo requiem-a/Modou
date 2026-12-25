@@ -1,0 +1,353 @@
+{
+  "date": "2026-12-24",
+  "start_head": "f10a2be6fc8ef4a9d074922765a637f8fa6dc911",
+  "scope": "One track6 handoff correction for committed track5 G-goal-compatible builder; no S3 acceptance or live-scene execution.",
+  "phase": "handoff_correction_completed",
+  "accepted_track5_commit": "f04fa94897ee44246919a10f712abb826f17eb20",
+  "source_sha256_before": {
+    "projects/track1-spec-core/agentspec_core.py": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252",
+    "projects/track1-spec-core/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+    "projects/track2-cli-enforce/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track4-blackboard-gate/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+    "projects/track4-blackboard-gate/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+    "projects/track3-adapters/distribution/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+    "projects/track3-adapters/distribution/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track3-adapters/automation_guidance.py": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+    "projects/track3-adapters/role_mapping_template.py": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+    "projects/track3-adapters/template_sync.py": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab",
+    "projects/track3-adapters/verification_template.py": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+    "projects/track3-adapters/install.py": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+    "projects/track3-adapters/templates/AGENTS.md": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+    "projects/track3-adapters/templates/CLAUDE.md": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+    "projects/track3-adapters/templates/GEMINI.md": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+    "projects/track3-adapters/templates/README-片段.md": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+    "projects/track3-adapters/templates/ROLE-MAP.md": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+    "projects/track3-adapters/templates/VERIFY.md": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+    "projects/track3-adapters/templates/copilot-instructions.md": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+    "projects/track3-adapters/templates/cursor-rules.md": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+    "projects/track5-integration/package/build_real.py": "297fd3eb612db7cdc7b9b377f0a0078b76ab0786d04140f37a6ff3459e9d6afa"
+  },
+  "all_21_builder_and_upstream_inputs_equal_HEAD": true,
+  "live_project_modou_missing_before": true,
+  "protected_scene_sha256_before": {
+    "projects/track6-demo/demo/s3-bootstrap/.agent/sessions.json": "9f5e57ffb596c9d79df2c4dde59954383e9729fdfc87be2413d2e06c26575a92",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/authorization.json": "7fde93bd9cbd0669784692088bd768cf46e154611c08cbbfe69fbb3d32423594",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/domains.json": "2130ac465ac202d4ea05d5920e5c261a72fa0f060bfab889fef5aec0a8e2d015",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.jsonl": "61bb1a73ce9bcf1bcce0921f577c6501f3cf09c037e271e2192a0c01aeebe335",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.head": "26e247cafda1ce515a196b2fe7295017670c5c818679621db3ccf76767930f9a",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/G-0001.json": "0ee74e829ef18d962858565e49d486b68df50ef6c8870fa587cf2d85ac004662",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/T-0001.json": "75850e132b32ea5ea728dc46d60f0a18ac8f8b2d06ac381cc07f6c55ee2fee00",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/T-0002.json": "1d7fbbd4faf4b58021d13de5ca6334b413a8bb02e24b7d7c28878ea0bd740124",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-141825.json": "2a700bdb44f94acfdfca53124c69aa33e8d003ed30e3acdb828b510b5a1b2ee2",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-142007.json": "2a700bdb44f94acfdfca53124c69aa33e8d003ed30e3acdb828b510b5a1b2ee2",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-144024.json": "2a700bdb44f94acfdfca53124c69aa33e8d003ed30e3acdb828b510b5a1b2ee2",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-151252.json": "2a700bdb44f94acfdfca53124c69aa33e8d003ed30e3acdb828b510b5a1b2ee2",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-152648.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-152907.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-164625.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-175109.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-175453.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-184746.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-185230.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-185644.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-185900.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-190242.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-190457.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-190704.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-191018.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-191301.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-191606.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-191900.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-192534.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-192718.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-193128.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-193238.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-193451.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-193816.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-194239.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-194639.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-194953.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-195103.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-195321.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-195550.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-200516.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/project-20261224-141105.json": "8c0c2f2e00dc1d7e877c322760d533c386e31a955a6478b74a5fb513471e7c6b",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/check.json": "7bdf71be5b9334ad218bc9c70666b97ab4abb2886e6bb0ca0db4727e4125ac19",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/commands.json": "0e7c2fc31d70a24c0f6b76af6943058e0157d2a812fd7f893e843412bf8670a7",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/hierarchy-commands.json": "7c88accee91c6a6b0f4b3da21684684486f68b0e898eed19193e62f121275eee",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/hierarchy-probe.json": "5a1a39bbaa915b05004b990fb58b8926546c1b2602ba15605d0950246179ed51",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/report.txt": "8c0c2f2e00dc1d7e877c322760d533c386e31a955a6478b74a5fb513471e7c6b",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001"
+  },
+  "isolated_directory": "coordinator/.acceptance-track6-g-handoff-yk9bb9xc",
+  "runs": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-E",
+        "-s",
+        "projects/track5-integration/package/build_real.py",
+        "coordinator/.acceptance-track6-g-handoff-yk9bb9xc"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "wall_seconds": 0.028006,
+      "stdout": "assembled /data/home/ziro-loop/coordinator/.acceptance-track6-g-handoff-yk9bb9xc/modou\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-E",
+        "-s",
+        "-c",
+        "from pathlib import Path\nimport json\nfrom modou import agentspec_core, blackboard, gate\nmodules = {m.__name__: str(Path(m.__file__).resolve()) for m in (agentspec_core, blackboard, gate)}\nassert all(Path(p).parent == Path.cwd() / 'modou' for p in modules.values())\nevents = blackboard.read_events(Path('copied-history/.agent/blackboard.jsonl'))\ngoals = [{'line': i, 'task': e['task'], 'type': e['type']} for i, e in enumerate(events, 1) if str(e['task']).startswith('G-')]\nassert goals\nassert gate.TASK is blackboard.TASK and gate.validate_event is blackboard.validate_event\nassert blackboard.TASK.fullmatch('G-0001') and blackboard.TASK.fullmatch('T-0001')\nassert blackboard.TASK.fullmatch('X-0001') is None\nprint(json.dumps({'module_files': modules, 'event_count': len(events), 'goal_events': goals, 'task_pattern': blackboard.TASK.pattern, 'gate_uses_same_blackboard_validator': True}, ensure_ascii=False))\n"
+      ],
+      "cwd": "coordinator/.acceptance-track6-g-handoff-yk9bb9xc",
+      "exit": 0,
+      "wall_seconds": 0.045953,
+      "stdout": "{\"module_files\": {\"modou.agentspec_core\": \"/data/home/ziro-loop/coordinator/.acceptance-track6-g-handoff-yk9bb9xc/modou/agentspec_core.py\", \"modou.blackboard\": \"/data/home/ziro-loop/coordinator/.acceptance-track6-g-handoff-yk9bb9xc/modou/blackboard.py\", \"modou.gate\": \"/data/home/ziro-loop/coordinator/.acceptance-track6-g-handoff-yk9bb9xc/modou/gate.py\"}, \"event_count\": 8, \"goal_events\": [{\"line\": 6, \"task\": \"G-0001\", \"type\": \"claim\"}, {\"line\": 7, \"task\": \"G-0001\", \"type\": \"progress\"}, {\"line\": 8, \"task\": \"G-0001\", \"type\": \"blocked\"}], \"task_pattern\": \"[TG]-\\\\d{4}\", \"gate_uses_same_blackboard_validator\": true}\n",
+      "stderr": ""
+    }
+  ],
+  "unittest_count": 0,
+  "full_suite_runs": 0,
+  "live_probe_init_resume_report_executed": false,
+  "stage_acceptance_passed": false,
+  "push_performed": false,
+  "isolated_import_and_copied_history": {
+    "module_files": {
+      "modou.agentspec_core": "/data/home/ziro-loop/coordinator/.acceptance-track6-g-handoff-yk9bb9xc/modou/agentspec_core.py",
+      "modou.blackboard": "/data/home/ziro-loop/coordinator/.acceptance-track6-g-handoff-yk9bb9xc/modou/blackboard.py",
+      "modou.gate": "/data/home/ziro-loop/coordinator/.acceptance-track6-g-handoff-yk9bb9xc/modou/gate.py"
+    },
+    "event_count": 8,
+    "goal_events": [
+      {
+        "line": 6,
+        "task": "G-0001",
+        "type": "claim"
+      },
+      {
+        "line": 7,
+        "task": "G-0001",
+        "type": "progress"
+      },
+      {
+        "line": 8,
+        "task": "G-0001",
+        "type": "blocked"
+      }
+    ],
+    "task_pattern": "[TG]-\\d{4}",
+    "gate_uses_same_blackboard_validator": true
+  },
+  "manifest": {
+    "sources": [
+      "agentspec_core.py",
+      "spec.md",
+      "agentspec.py",
+      "blackboard.py",
+      "gate.py",
+      "distribution/spec.md",
+      "distribution/agentspec.py",
+      "automation_guidance.py",
+      "role_mapping_template.py",
+      "template_sync.py",
+      "verification_template.py",
+      "install.py",
+      "templates/AGENTS.md",
+      "templates/CLAUDE.md",
+      "templates/GEMINI.md",
+      "templates/README-片段.md",
+      "templates/ROLE-MAP.md",
+      "templates/VERIFY.md",
+      "templates/copilot-instructions.md",
+      "templates/cursor-rules.md",
+      "__init__.py",
+      "__main__.py"
+    ],
+    "adaptations": [
+      {
+        "path": "blackboard.py",
+        "source": "track4-blackboard-gate/blackboard.py",
+        "source_sha256": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "adapted_sha256": "57c61bb3b40dbbe8c01f39f2153557714f9c65f4fbf256ccd5442cd965d62e5f",
+        "change": "TASK accepts T-#### and G-#### for main-goal event interoperability"
+      }
+    ]
+  },
+  "protected_scene_sha256_after": {
+    "projects/track6-demo/demo/s3-bootstrap/.agent/sessions.json": "9f5e57ffb596c9d79df2c4dde59954383e9729fdfc87be2413d2e06c26575a92",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/authorization.json": "7fde93bd9cbd0669784692088bd768cf46e154611c08cbbfe69fbb3d32423594",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/domains.json": "2130ac465ac202d4ea05d5920e5c261a72fa0f060bfab889fef5aec0a8e2d015",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.jsonl": "61bb1a73ce9bcf1bcce0921f577c6501f3cf09c037e271e2192a0c01aeebe335",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.head": "26e247cafda1ce515a196b2fe7295017670c5c818679621db3ccf76767930f9a",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/G-0001.json": "0ee74e829ef18d962858565e49d486b68df50ef6c8870fa587cf2d85ac004662",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/T-0001.json": "75850e132b32ea5ea728dc46d60f0a18ac8f8b2d06ac381cc07f6c55ee2fee00",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/T-0002.json": "1d7fbbd4faf4b58021d13de5ca6334b413a8bb02e24b7d7c28878ea0bd740124",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-141825.json": "2a700bdb44f94acfdfca53124c69aa33e8d003ed30e3acdb828b510b5a1b2ee2",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-142007.json": "2a700bdb44f94acfdfca53124c69aa33e8d003ed30e3acdb828b510b5a1b2ee2",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-144024.json": "2a700bdb44f94acfdfca53124c69aa33e8d003ed30e3acdb828b510b5a1b2ee2",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-151252.json": "2a700bdb44f94acfdfca53124c69aa33e8d003ed30e3acdb828b510b5a1b2ee2",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-152648.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-152907.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-164625.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-175109.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-175453.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-184746.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-185230.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-185644.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-185900.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-190242.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-190457.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-190704.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-191018.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-191301.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-191606.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-191900.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-192534.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-192718.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-193128.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-193238.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-193451.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-193816.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-194239.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-194639.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-194953.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-195103.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-195321.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-195550.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/G-0001-20261224-200516.json": "d8e842fb78e529bb82847a35041ac6b1d7509ce98df52440b61b7f6122a31afa",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/reports/project-20261224-141105.json": "8c0c2f2e00dc1d7e877c322760d533c386e31a955a6478b74a5fb513471e7c6b",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/check.json": "7bdf71be5b9334ad218bc9c70666b97ab4abb2886e6bb0ca0db4727e4125ac19",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/commands.json": "0e7c2fc31d70a24c0f6b76af6943058e0157d2a812fd7f893e843412bf8670a7",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/hierarchy-commands.json": "7c88accee91c6a6b0f4b3da21684684486f68b0e898eed19193e62f121275eee",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/hierarchy-probe.json": "5a1a39bbaa915b05004b990fb58b8926546c1b2602ba15605d0950246179ed51",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/report.txt": "8c0c2f2e00dc1d7e877c322760d533c386e31a955a6478b74a5fb513471e7c6b",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001"
+  },
+  "source_sha256_after": {
+    "projects/track1-spec-core/agentspec_core.py": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252",
+    "projects/track1-spec-core/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+    "projects/track2-cli-enforce/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track4-blackboard-gate/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+    "projects/track4-blackboard-gate/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+    "projects/track3-adapters/distribution/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+    "projects/track3-adapters/distribution/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track3-adapters/automation_guidance.py": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+    "projects/track3-adapters/role_mapping_template.py": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+    "projects/track3-adapters/template_sync.py": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab",
+    "projects/track3-adapters/verification_template.py": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+    "projects/track3-adapters/install.py": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+    "projects/track3-adapters/templates/AGENTS.md": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+    "projects/track3-adapters/templates/CLAUDE.md": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+    "projects/track3-adapters/templates/GEMINI.md": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+    "projects/track3-adapters/templates/README-片段.md": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+    "projects/track3-adapters/templates/ROLE-MAP.md": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+    "projects/track3-adapters/templates/VERIFY.md": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+    "projects/track3-adapters/templates/copilot-instructions.md": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+    "projects/track3-adapters/templates/cursor-rules.md": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+    "projects/track5-integration/package/build_real.py": "297fd3eb612db7cdc7b9b377f0a0078b76ab0786d04140f37a6ff3459e9d6afa"
+  },
+  "protected_scene_unchanged": true,
+  "all_21_sources_unchanged": true,
+  "copied_history_and_head_unchanged": true,
+  "live_task_statuses_not_executed": {
+    "G-0001": "blocked",
+    "T-0001": "pending",
+    "T-0002": "pending"
+  },
+  "installed_CLI_equals_committed_upstream": true,
+  "queue_source_comparisons_monitor_only": {
+    "track7": {
+      "baseline": "coordinator/TRACK7-S1-EVIDENCE.json",
+      "total": 10,
+      "unchanged": 10,
+      "changed": [],
+      "symlinks_hashed_as_link_target_text": true
+    },
+    "track9": {
+      "baseline": "coordinator/TRACK9-S2-RECHECK-EVIDENCE.json",
+      "total": 7,
+      "unchanged": 7,
+      "changed": [],
+      "symlinks_hashed_as_link_target_text": true
+    },
+    "track11": {
+      "baseline": "coordinator/TRACK11-S1-EVIDENCE.json",
+      "total": 34,
+      "unchanged": 34,
+      "changed": [],
+      "symlinks_hashed_as_link_target_text": true
+    },
+    "track5": {
+      "baseline": "coordinator/TRACK5-GOAL-INTEROP-ACCEPTANCE.json",
+      "total": 48,
+      "unchanged": 48,
+      "changed": [],
+      "symlinks_hashed_as_link_target_text": true
+    },
+    "track10-bootstrap": {
+      "baseline": "coordinator/TRACK12-TRACK1-HANDOFF-FOLLOWUP-EVIDENCE.json",
+      "total": 7,
+      "unchanged": 7,
+      "changed": []
+    },
+    "track12-e2e-tests": {
+      "baseline": "coordinator/TRACK12-TRACK1-HANDOFF-FOLLOWUP-EVIDENCE.json",
+      "total": 15,
+      "unchanged": 15,
+      "changed": []
+    }
+  },
+  "step0": {
+    "starting_head": "f10a2be6fc8ef4a9d074922765a637f8fa6dc911",
+    "STATUS_real_commit_references_in_HEAD": 57,
+    "missing_commits": [],
+    "initial_index_empty": true,
+    "accepted_stage_awaiting_commit": false
+  },
+  "required_reading": [
+    "coordinator/STATUS.md",
+    "coordinator/ROUNDS.md last 3 entries",
+    "DECISIONS.md rulings 9-12",
+    "PLAN.md stage definitions",
+    "projects/*/PROGRESS.md first 12 lines",
+    "supervisor.py:90-129",
+    "projects/track6-demo/SPEC.md"
+  ],
+  "instruction": {
+    "path": "projects/track6-demo/AUTOMATION.md",
+    "line": 110,
+    "end_line": 118,
+    "title": "【主智能体指令 2026-12-24】G/T 兼容已提交入口交接（f04fa94）",
+    "same_title_count": 1,
+    "sha256_after": "bc37b9d9dac0287c6086d559667372cd158d17e344731a877959d74fae827d27"
+  },
+  "coordinator_edited_track_code_tests_progress_or_contract": false,
+  "new_instruction_targets": [
+    "track6-demo existing S3 integration only"
+  ],
+  "stage_acceptance_commit": null,
+  "correction_commit": "cc7b6006b9e77f8fcdee3abe0a7d3df32abe655e",
+  "commit_paths": [
+    "projects/track6-demo/AUTOMATION.md",
+    "coordinator/STATUS.md",
+    "coordinator/TRACK6-GOAL-INTEROP-HANDOFF.json"
+  ],
+  "next_action": "Check actual project-local modou files and existing probe source switch; if unchanged rotate to track12 actual target-test edits or track10 shared-CLI compatibility changes without repeated failures or duplicate instructions.",
+  "committed_paths_verified": [
+    "coordinator/STATUS.md",
+    "coordinator/TRACK6-GOAL-INTEROP-HANDOFF.json",
+    "projects/track6-demo/AUTOMATION.md"
+  ]
+}

@@ -7,7 +7,9 @@ from automation_guidance import (GUIDANCE, SPEC_ADMISSION, has_spec_reference,
 class AutomationGuidanceTests(unittest.TestCase):
     def test_all_entries_share_canonical_guidance(self):
         root = Path(__file__).resolve().parents[1] / "templates"
-        for name in ("AGENTS.md", "CLAUDE.md", "cursor-rules.md", "README-片段.md"):
+        for name in ("AGENTS.md", "CLAUDE.md", "GEMINI.md",
+                     "copilot-instructions.md",
+                     "cursor-rules.md", "README-片段.md"):
             with self.subTest(name=name):
                 validate_entry((root / name).read_text(encoding="utf-8"))
 
@@ -28,9 +30,18 @@ class AutomationGuidanceTests(unittest.TestCase):
         for text, expected in (
                 ("See `.agent/spec.md`.", True),
                 ("See (.agent/spec.md)!", True),
+                ("See [shared](.agent/spec.md).", True),
+                ("See [shared](.agent/spec.md#first-read).", True),
+                ("See [shared](https://example.invalid/.agent/spec.md).", False),
+                ("See https://example.invalid/docs/.agent/spec.md", False),
                 ("See .agent/spec.md.bak", False),
+                ("See `.agent/spec.md~`.", False),
+                ("See `.agent/spec.md~~`.", False),
+                ("See `.agent/spec.md~` then `.agent/spec.md`.", True),
                 ("See .agent/spec.mdx", False),
                 ("See x.agent/spec.md", False),
+                (r"See C:\cache\.agent/spec.md", False),
+                (r"See .agent/spec.md\backup", False),
                 ("See 文.agent/spec.md文", False)):
             with self.subTest(text=text):
                 self.assertEqual(has_spec_reference(text), expected)
@@ -40,6 +51,15 @@ class AutomationGuidanceTests(unittest.TestCase):
         text = "x.agent/spec.md 黑板登记\\n" + invalid_admission + "\\n" + GUIDANCE
         with self.assertRaises(ValueError):
             validate_entry(text)
+
+    def test_combining_marks_are_path_characters_not_reference_boundaries(self):
+        # Unicode Mn、Mc、Me 都可能出现在文件名中，但不属于正则的 \w。
+        for mark in ("\u0301", "\u093e", "\u20dd"):
+            for path in (mark + ".agent/spec.md", ".agent/spec.md" + mark):
+                with self.subTest(path=repr(path)):
+                    text = f"See `{path}`."
+                    self.assertFalse(has_spec_reference(text))
+                    self.assertTrue(has_spec_reference(text + " Also read `.agent/spec.md`."))
 
     def test_validator_requires_hash_registration_and_authorization_boundary(self):
         prefix = ".agent/spec.md 黑板登记\\n"

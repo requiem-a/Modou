@@ -1,4 +1,6 @@
 import os
+import errno
+import threading
 from pathlib import Path
 import tempfile
 from types import SimpleNamespace
@@ -78,3 +80,85 @@ class LockBoundaryTests(unittest.TestCase):
                 with bb._exclusive_log_lock(self.path):
                     self.fail("must not enter")
             self.assertEqual(locking.call_count, 1)
+
+    def test_thread_contention_times_out_and_allows_retry(self):
+        held, release = threading.Event(), threading.Event()
+
+        def holder():
+            with bb._exclusive_log_lock(self.path):
+                held.set()
+                release.wait(5)
+
+        worker = threading.Thread(target=holder)
+        worker.start()
+        try:
+            self.assertTrue(held.wait(2))
+            with self.assertRaises(TimeoutError):
+                with bb._exclusive_log_lock(self.path, 0.02):
+                    self.fail("must not acquire")
+        finally:
+            release.set()
+            worker.join(2)
+        with bb._exclusive_log_lock(self.path, 0):
+            pass
+
+    def test_windows_timed_lock_retries_contention_and_propagates_other_errors(self):
+        fake = SimpleNamespace(LK_LOCK=1, LK_NBLCK=2, LK_UNLCK=0,
+                               locking=Mock(side_effect=[OSError(errno.EACCES, "busy"), None, None]))
+        with patch.object(bb, "os", SimpleNamespace(name="nt", SEEK_END=os.SEEK_END)), patch.dict(
+                "sys.modules", msvcrt=fake):
+            with bb._exclusive_log_lock(self.path, 1):
+                pass
+            self.assertEqual([c.args[1] for c in fake.locking.call_args_list], [2, 2, 0])
+            fake.locking = Mock(side_effect=OSError(errno.EACCES, "busy"))
+            with self.assertRaises(TimeoutError):
+                with bb._exclusive_log_lock(self.path, 0):
+                    self.fail("must not enter")
+            self.assertEqual(fake.locking.call_count, 1)
+            fake.locking = Mock(side_effect=OSError(errno.EIO, "disk error"))
+            with self.assertRaisesRegex(OSError, "disk error"):
+                with bb._exclusive_log_lock(self.path, 1):
+                    self.fail("must not enter")
+
+    @unittest.skipIf(os.name == "nt", "real flock test requires POSIX")
+    def test_posix_file_contention_rejects_append_without_mutating_log(self):
+        import fcntl
+        self.path.write_bytes(b"")
+        event = {"ts": "2026-12-16T12:00:00Z", "session": "主会话",
+                 "type": "note", "task": None, "msg": "test"}
+        with self.lock_path.open("a+b") as holder:
+            fcntl.flock(holder.fileno(), fcntl.LOCK_EX)
+            for operation in (lambda: bb.read_events(self.path, lock_timeout=0),
+                              lambda: bb.query_events(self.path, lock_timeout=0),
+                              lambda: bb.append_event(self.path, event, lock_timeout=0)):
+                with self.assertRaises(TimeoutError):
+                    operation()
+            self.assertEqual(self.path.read_bytes(), b"")
+        self.assertEqual(bb.read_events(self.path, lock_timeout=0), [])
+        bb.append_event(self.path, event, lock_timeout=0)
+        self.assertEqual(len(bb.read_events(self.path)), 1)
+
+    def test_invalid_timeout_is_rejected_even_for_missing_log(self):
+        for value in (True, -1, "1", float("inf"), float("nan"), 1e100):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                bb.read_events(self.path, lock_timeout=value)
+        self.assertFalse(self.lock_path.exists())
+
+    def test_huge_integer_timeout_rejects_all_entries_before_file_creation(self):
+        event = {"ts": "2026-12-16T12:00:00Z", "session": "主会话",
+                 "type": "note", "task": None, "msg": "timeout boundary"}
+        budget = 10 ** 1000
+        operations = (
+            lambda: bb.read_events(self.path, lock_timeout=budget),
+            lambda: bb.query_events(self.path, lock_timeout=budget),
+            lambda: bb.append_event(self.path, event, lock_timeout=budget),
+        )
+        for operation in operations:
+            with self.subTest(operation=operation):
+                with self.assertRaisesRegex(ValueError, "lock_timeout"):
+                    operation()
+                self.assertFalse(self.path.exists())
+                self.assertFalse(self.lock_path.exists())
+                self.assertFalse(self.path.with_name("blackboard.head").exists())
+        stored = bb.append_event(self.path, event, lock_timeout=0)
+        self.assertEqual(bb.read_events(self.path, lock_timeout=0), [stored])

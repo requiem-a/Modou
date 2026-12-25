@@ -1,0 +1,723 @@
+{
+  "date": "2026-12-24",
+  "recorded_at_utc": "2026-12-24T17:08:35.211626+00:00",
+  "start_head": "f4b530d2df4f2abf33c164799e5e4a6772c020b3",
+  "scope": "Recheck the already accepted track9 S2 real distribution only; no new stage or READY designation.",
+  "step0": {
+    "status_commit_references": [
+      "0755bfb",
+      "160c0aa",
+      "209004f",
+      "241fb6a",
+      "2d7b32b",
+      "3100fdf",
+      "336141f",
+      "33cc9f9",
+      "39dcb4b",
+      "408eb66",
+      "490d1b7",
+      "604f732",
+      "6990710",
+      "6d6e00a",
+      "7297c03",
+      "72bca1b",
+      "74f01e6",
+      "7510a82",
+      "77a0fdd",
+      "7f2dbc4",
+      "8faa7e1",
+      "90fa3e2",
+      "9142136",
+      "9f11197",
+      "a1e8200",
+      "a9b34e7",
+      "ac6d129",
+      "ae133b1",
+      "af93634",
+      "c46cafd",
+      "ca054c3",
+      "cf4663f",
+      "dd06ab4",
+      "f3b2ca8",
+      "f5a04ca",
+      "f737456",
+      "f804fa8",
+      "ff43fcf"
+    ],
+    "reference_count": 38,
+    "all_in_head": true,
+    "initial_index_empty": true,
+    "accepted_stage_awaiting_commit": false
+  },
+  "required_reading": [
+    "coordinator/STATUS.md",
+    "coordinator/ROUNDS.md last four rounds",
+    "DECISIONS.md:27-58 rulings 9-12",
+    "PLAN.md:57-85 stage gates",
+    "all thirteen projects/*/PROGRESS.md top sections",
+    "supervisor.py:90-129 overrides and freeze",
+    "projects/track9-package/SPEC.md",
+    "projects/track9-package/AUTOMATION.md:85-93"
+  ],
+  "queue_source_comparisons_monitor_only": {
+    "track5": {
+      "baseline": "coordinator/TRACK5-CORRECTION-FOLLOWUP-EVIDENCE.json",
+      "file_count": 15,
+      "changed_paths": [],
+      "source_sha256": {
+        "projects/track5-integration/package/__init__.py": "eb06b190e5699071e778d954033b074468a10e37cf9127c72067728939eafe36",
+        "projects/track5-integration/package/__main__.py": "8c4d5127f3a4992f8b196f4d56b71fae7ae93063a211ae9dd4a4a74128c51dbe",
+        "projects/track5-integration/package/agentspec.py": "1925761977554dae8bc8bfe377df3c091d08e3c90275dca5df2b1e17f8fb4b61",
+        "projects/track5-integration/package/build_real.py": "b3815e589eff67aba47ad12f4bd5bf54d16155711790366dca8bcab5b5d532e5",
+        "projects/track5-integration/tests/test_component_loader.py": "413b76608bcbece1e7c7dc89ddc8ca6a8b9bba94037cff7e940a152c9b44c33e",
+        "projects/track5-integration/tests/test_component_transaction.py": "d34ba737268c7bfdf6ecee1be854892fe0038c374e16047adc7a443801aba3b9",
+        "projects/track5-integration/tests/test_distribution_copy.py": "5847ee6a58c3d6097f2be9cd344daf85f8352975878ac83926645fa32a5b4753",
+        "projects/track5-integration/tests/test_dynamic_entrypoint.py": "11eb241926833f17ae8339bd53842dd1da509ecf90fdd6be606044f6e3df2670",
+        "projects/track5-integration/tests/test_executable_entry.py": "f7f02e2986d4c19a60eb4d9e0960b83ffa124da3482de6d5a4f3fbd495590592",
+        "projects/track5-integration/tests/test_package_entry.py": "079305b733360c03b2f9afb9df231767c21a64734e29a6c8afcc526dee75ddf0",
+        "projects/track5-integration/tests/test_real_distribution.py": "55319d84d47dab51ef9fb6b789844203c478512e224ebf7b0ef4fc62fcd12e15",
+        "projects/track5-integration/tests/test_workflow_integration.py": "dc6de06b2d0f144d3fe0a1842efcf26d8c4527ece30ba71d2cc5b251fb6344f2",
+        "projects/track2-cli-enforce/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "projects/track4-blackboard-gate/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "projects/track4-blackboard-gate/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+      }
+    },
+    "track6": {
+      "baseline": "coordinator/TRACK5-CORRECTION-FOLLOWUP-EVIDENCE.json",
+      "file_count": 10,
+      "changed_paths": [],
+      "source_sha256": {
+        "projects/track6-demo/demo/probe_s2_hierarchy.py": "316a6c7b7eccd160fbbf5ce5d06d6a33ef702bcf0f869a8d1be49a6b1226eac6",
+        "projects/track6-demo/tests/test_s2_probe_authorization.py": "87ef95fc92d7547629727faa575faea737bdb626a9042c9a1c02b41d3303ccfa",
+        "projects/track6-demo/PROGRESS.md": "e90380a4663af802ba9267497c10abaa1b7dd091acf004e30b4e38df7c2243f9",
+        "projects/track6-demo/DEMO.md": "5ed6f2cf564462b84f14b3253e73b9031dac0e9bd22030f35370c79de40d4ab9",
+        "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/__init__.py": "06174c352587b13669f16fbe7fac133158511f71d7fd3972526acab16e08d8a4",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+        "projects/track6-demo/tests/test_demo_docs.py": "9974d9369c7e2948a1df0e6b379cd345e9c2e3c31049c9840ee26c6f19b27110",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/agentspec_core.py": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252"
+      }
+    },
+    "track10": {
+      "baseline": "coordinator/TRACK5-CORRECTION-FOLLOWUP-EVIDENCE.json",
+      "file_count": 7,
+      "changed_paths": [],
+      "source_sha256": {
+        "projects/track10-bootstrap/bootstrap.py": "c6e2cf82651ebabd56ff343b350daf43b1c11e34ecf78279e6bec20bef81bf9c",
+        "projects/track10-bootstrap/tests/test_bootstrap.py": "ca2a6c1be655e22023328d65ff756452688325969d9b6ebecb9576f45f247efa",
+        "projects/track10-bootstrap/BOOTSTRAP.md": "55270f8104c99a33790f23d652f8ce90a792d730a6c8cfadc46f908dd0206cb1",
+        "projects/track10-bootstrap/DELIVERY.md": "4ea093d3240d964141175f2244bdbfcdbdda251053ddb853bbf4dfa3e4805cff",
+        "projects/track10-bootstrap/SPEC.md": "b786eb98f24ab42bcd8c89a55bab44a2035bfb814a2bcc6a2ad020936a19270d",
+        "projects/track10-bootstrap/CONTRACT.md": "2a6c2757fd19f9f3c69b5cf3208a5ee6ca687a5d3dfdea799a1145f3ab39f693",
+        "projects/track10-bootstrap/DECISIONS.md": "715ad9e82d831f61e0cce9306edcc44fb0efea45582d5eaafdb03279748e38d2"
+      }
+    },
+    "track12_monitor_only": {
+      "baseline": "coordinator/TRACK5-CORRECTION-FOLLOWUP-EVIDENCE.json",
+      "file_count": 10,
+      "changed_paths": [
+        "projects/track12-e2e-tests/PROGRESS.md"
+      ],
+      "source_sha256": {
+        "projects/track12-e2e-tests/AUTOMATION.md": "2309f3318ec66952211f0558964e1a1cbb230f656fdf78081252cf1cd842c832",
+        "projects/track12-e2e-tests/CLEANUP-DELIVERY.md": "4ed309b5e6d1156902e1016ec8173eef9cece5928eec5f34ede3685c938cbd6f",
+        "projects/track12-e2e-tests/PROGRESS.md": "929604918f2cb701b8b4e8602d5131b11f9f26e1291abbbd9eaf00ad8e98aae8",
+        "projects/track12-e2e-tests/cleanup-delivery.json": "fc29bf290f9fa9e5984767df0e8a64520b7b844f4684c17f56e38f4ec11f6777",
+        "projects/track12-e2e-tests/cleanup_evidence.py": "102b89e157ede211e37500f540db7a0c72b397cc36ebedcaef0d363d0ad9d2ea",
+        "projects/track12-e2e-tests/tests/test_cleanup_evidence.py": "3978e937ab7b783df06f1225ea34ff133118dab7d6b95e13cb6814732c874458",
+        "projects/track12-e2e-tests/track3-cleanup-manifest.json": "5740a2f064951786030f3f7a07d67730dd307ba681b63f0f325021bc3df86a61",
+        "projects/track3-adapters/tests/test_progress.py": "58e78c12687808855d148a64aa44fd38f4309943a493ed732ea18d4c291dfd28",
+        "projects/track3-adapters/tests/test_readme.py": "dee82adecb65aa3d5f3da81794ede311785915f4a480427d46887a89a24e79c0",
+        "projects/track3-adapters/tests/test_templates.py": "70367c1ddc0951219e9f117086b8b237c09833b7ab163a8819721717165a7447"
+      }
+    }
+  },
+  "tracked_source_diff_before_and_after": [],
+  "source_sha256_after": {
+    "projects/track9-package/build_package.py": "c4ca21b0f72711ecfed821d8836f64e93fd12e3ce285c38e37b9b1ff2c982554",
+    "projects/track9-package/stage_sources.py": "240b1a67379ffd91c05e62ac77edfa49867802ec31d1d7eb3215b5173c9b5ee9",
+    "projects/track9-package/verify_distribution.py": "704837987b86aec96326aeeb9fcd563942b06ff530b0a3b8a42649592910f3f6",
+    "projects/track9-package/component_probe.py": "e7b5679704ad1c6087cc50ae791461f2e87dbbda3e004a49c1c3a7c5a32df15d",
+    "projects/track9-package/PACKAGE-FILES.json": "3c3fabc85f14ee669e593be6527734e58b650e18e6b343b662197fcaeca6ed28",
+    "projects/track9-package/tests/test_build_package.py": "ffbd953a3d78c21ca6d53d2e0446895399237f2a4450b85e275a75b1fdd66e1f",
+    "projects/track9-package/tests/test_real_distribution.py": "7ae76a9fdeddc1323cc5682302e84b900bebcd2ed6c87215cbd139496b510ea0"
+  },
+  "tests": {
+    "cwd": "projects/track9-package",
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "unittest_count": 2,
+    "unittest_seconds": 0.525,
+    "wall_seconds": 0.578899725,
+    "output": "test_missing_dependency_refuses_package (test_build_package.PackageBuildTests.test_missing_dependency_refuses_package) ... ok\ntest_installed_real_cli_components_and_report (test_real_distribution.RealDistributionTests.test_installed_real_cli_components_and_report) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.525s\n\nOK\n",
+    "scope": "discover covered the entire existing two-test suite; counted as one full-suite run, not described as targeted-only."
+  },
+  "full_suite_runs": 1,
+  "repeat_full_suite_note": "The accepted track9 implementation had no new tracked diff; this was a redundant full-suite recheck. No second run or new READY designation was performed; future rounds require a changed delivery before rerunning.",
+  "real_run_path": "projects/track9-package/acceptance/test-60d799b6ac68",
+  "source_manifest_verification": {
+    "file_count": 21,
+    "all_match_current_HEAD_and_snapshot": true,
+    "files": [
+      {
+        "source": "track1-spec-core/spec.md",
+        "snapshot": "core/spec.md",
+        "sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+        "size": 29274,
+        "current_sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+        "head_sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+        "snapshot_sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152"
+      },
+      {
+        "source": "track1-spec-core/agentspec_core.py",
+        "snapshot": "core/agentspec_core.py",
+        "sha256": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252",
+        "size": 39674,
+        "current_sha256": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252",
+        "head_sha256": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252",
+        "snapshot_sha256": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252"
+      },
+      {
+        "source": "track2-cli-enforce/agentspec.py",
+        "snapshot": "cli/agentspec.py",
+        "sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "size": 100060,
+        "current_sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "head_sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "snapshot_sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001"
+      },
+      {
+        "source": "track4-blackboard-gate/blackboard.py",
+        "snapshot": "blackboard/blackboard.py",
+        "sha256": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "size": 13696,
+        "current_sha256": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "head_sha256": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "snapshot_sha256": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f"
+      },
+      {
+        "source": "track4-blackboard-gate/gate.py",
+        "snapshot": "blackboard/gate.py",
+        "sha256": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+        "size": 15567,
+        "current_sha256": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+        "head_sha256": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+        "snapshot_sha256": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+      },
+      {
+        "source": "track3-adapters/install.py",
+        "snapshot": "adapters/install.py",
+        "sha256": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+        "size": 15124,
+        "current_sha256": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+        "head_sha256": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+        "snapshot_sha256": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356"
+      },
+      {
+        "source": "track3-adapters/distribution/agentspec.py",
+        "snapshot": "adapters/distribution/agentspec.py",
+        "sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "size": 100060,
+        "current_sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "head_sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "snapshot_sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001"
+      },
+      {
+        "source": "track3-adapters/distribution/spec.md",
+        "snapshot": "adapters/distribution/spec.md",
+        "sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+        "size": 29274,
+        "current_sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+        "head_sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+        "snapshot_sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152"
+      },
+      {
+        "source": "track3-adapters/automation_guidance.py",
+        "snapshot": "adapters/automation_guidance.py",
+        "sha256": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+        "size": 2615,
+        "current_sha256": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+        "head_sha256": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+        "snapshot_sha256": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863"
+      },
+      {
+        "source": "track3-adapters/role_mapping_template.py",
+        "snapshot": "adapters/role_mapping_template.py",
+        "sha256": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+        "size": 5176,
+        "current_sha256": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+        "head_sha256": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+        "snapshot_sha256": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1"
+      },
+      {
+        "source": "track3-adapters/verification_template.py",
+        "snapshot": "adapters/verification_template.py",
+        "sha256": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+        "size": 6814,
+        "current_sha256": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+        "head_sha256": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+        "snapshot_sha256": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365"
+      },
+      {
+        "source": "track3-adapters/template_sync.py",
+        "snapshot": "adapters/template_sync.py",
+        "sha256": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab",
+        "size": 7132,
+        "current_sha256": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab",
+        "head_sha256": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab",
+        "snapshot_sha256": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab"
+      },
+      {
+        "source": "track3-adapters/templates/AGENTS.md",
+        "snapshot": "adapters/templates/AGENTS.md",
+        "sha256": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+        "size": 1671,
+        "current_sha256": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+        "head_sha256": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+        "snapshot_sha256": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6"
+      },
+      {
+        "source": "track3-adapters/templates/CLAUDE.md",
+        "snapshot": "adapters/templates/CLAUDE.md",
+        "sha256": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+        "size": 1677,
+        "current_sha256": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+        "head_sha256": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+        "snapshot_sha256": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a"
+      },
+      {
+        "source": "track3-adapters/templates/GEMINI.md",
+        "snapshot": "adapters/templates/GEMINI.md",
+        "sha256": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+        "size": 1676,
+        "current_sha256": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+        "head_sha256": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+        "snapshot_sha256": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1"
+      },
+      {
+        "source": "track3-adapters/templates/copilot-instructions.md",
+        "snapshot": "adapters/templates/copilot-instructions.md",
+        "sha256": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+        "size": 1680,
+        "current_sha256": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+        "head_sha256": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+        "snapshot_sha256": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85"
+      },
+      {
+        "source": "track3-adapters/templates/cursor-rules.md",
+        "snapshot": "adapters/templates/cursor-rules.md",
+        "sha256": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+        "size": 1818,
+        "current_sha256": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+        "head_sha256": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+        "snapshot_sha256": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3"
+      },
+      {
+        "source": "track3-adapters/templates/README-片段.md",
+        "snapshot": "adapters/templates/README-片段.md",
+        "sha256": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+        "size": 1679,
+        "current_sha256": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+        "head_sha256": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+        "snapshot_sha256": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e"
+      },
+      {
+        "source": "track3-adapters/templates/VERIFY.md",
+        "snapshot": "adapters/templates/VERIFY.md",
+        "sha256": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+        "size": 1927,
+        "current_sha256": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+        "head_sha256": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+        "snapshot_sha256": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b"
+      },
+      {
+        "source": "track3-adapters/templates/ROLE-MAP.md",
+        "snapshot": "adapters/templates/ROLE-MAP.md",
+        "sha256": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+        "size": 1511,
+        "current_sha256": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+        "head_sha256": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+        "snapshot_sha256": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892"
+      },
+      {
+        "source": "track9-package/component_probe.py",
+        "snapshot": "local/component_probe.py",
+        "sha256": "e7b5679704ad1c6087cc50ae791461f2e87dbbda3e004a49c1c3a7c5a32df15d",
+        "size": 2237,
+        "current_sha256": "e7b5679704ad1c6087cc50ae791461f2e87dbbda3e004a49c1c3a7c5a32df15d",
+        "head_sha256": "e7b5679704ad1c6087cc50ae791461f2e87dbbda3e004a49c1c3a7c5a32df15d",
+        "snapshot_sha256": "e7b5679704ad1c6087cc50ae791461f2e87dbbda3e004a49c1c3a7c5a32df15d"
+      }
+    ]
+  },
+  "package_manifest_verification": {
+    "file_count": 22,
+    "all_match_build_and_installed_runtime": true,
+    "files": [
+      {
+        "path": "spec.md",
+        "source": "acceptance/test-60d799b6ac68/sources/core/spec.md",
+        "size": 29274,
+        "sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+        "built_sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+        "installed_sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152"
+      },
+      {
+        "path": "agentspec_core.py",
+        "source": "acceptance/test-60d799b6ac68/sources/core/agentspec_core.py",
+        "size": 39674,
+        "sha256": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252",
+        "built_sha256": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252",
+        "installed_sha256": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252"
+      },
+      {
+        "path": "agentspec.py",
+        "source": "acceptance/test-60d799b6ac68/sources/cli/agentspec.py",
+        "size": 100060,
+        "sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "built_sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "installed_sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001"
+      },
+      {
+        "path": "blackboard.py",
+        "source": "acceptance/test-60d799b6ac68/sources/blackboard/blackboard.py",
+        "size": 13696,
+        "sha256": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "built_sha256": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "installed_sha256": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f"
+      },
+      {
+        "path": "gate.py",
+        "source": "acceptance/test-60d799b6ac68/sources/blackboard/gate.py",
+        "size": 15567,
+        "sha256": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+        "built_sha256": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+        "installed_sha256": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+      },
+      {
+        "path": "install.py",
+        "source": "acceptance/test-60d799b6ac68/sources/adapters/install.py",
+        "size": 15124,
+        "sha256": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+        "built_sha256": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+        "installed_sha256": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356"
+      },
+      {
+        "path": "distribution/agentspec.py",
+        "source": "acceptance/test-60d799b6ac68/sources/adapters/distribution/agentspec.py",
+        "size": 100060,
+        "sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "built_sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "installed_sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001"
+      },
+      {
+        "path": "distribution/spec.md",
+        "source": "acceptance/test-60d799b6ac68/sources/adapters/distribution/spec.md",
+        "size": 29274,
+        "sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+        "built_sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+        "installed_sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152"
+      },
+      {
+        "path": "automation_guidance.py",
+        "source": "acceptance/test-60d799b6ac68/sources/adapters/automation_guidance.py",
+        "size": 2615,
+        "sha256": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+        "built_sha256": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+        "installed_sha256": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863"
+      },
+      {
+        "path": "role_mapping_template.py",
+        "source": "acceptance/test-60d799b6ac68/sources/adapters/role_mapping_template.py",
+        "size": 5176,
+        "sha256": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+        "built_sha256": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+        "installed_sha256": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1"
+      },
+      {
+        "path": "verification_template.py",
+        "source": "acceptance/test-60d799b6ac68/sources/adapters/verification_template.py",
+        "size": 6814,
+        "sha256": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+        "built_sha256": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+        "installed_sha256": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365"
+      },
+      {
+        "path": "template_sync.py",
+        "source": "acceptance/test-60d799b6ac68/sources/adapters/template_sync.py",
+        "size": 7132,
+        "sha256": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab",
+        "built_sha256": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab",
+        "installed_sha256": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab"
+      },
+      {
+        "path": "templates/AGENTS.md",
+        "source": "acceptance/test-60d799b6ac68/sources/adapters/templates/AGENTS.md",
+        "size": 1671,
+        "sha256": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+        "built_sha256": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+        "installed_sha256": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6"
+      },
+      {
+        "path": "templates/CLAUDE.md",
+        "source": "acceptance/test-60d799b6ac68/sources/adapters/templates/CLAUDE.md",
+        "size": 1677,
+        "sha256": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+        "built_sha256": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+        "installed_sha256": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a"
+      },
+      {
+        "path": "templates/GEMINI.md",
+        "source": "acceptance/test-60d799b6ac68/sources/adapters/templates/GEMINI.md",
+        "size": 1676,
+        "sha256": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+        "built_sha256": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+        "installed_sha256": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1"
+      },
+      {
+        "path": "templates/copilot-instructions.md",
+        "source": "acceptance/test-60d799b6ac68/sources/adapters/templates/copilot-instructions.md",
+        "size": 1680,
+        "sha256": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+        "built_sha256": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+        "installed_sha256": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85"
+      },
+      {
+        "path": "templates/cursor-rules.md",
+        "source": "acceptance/test-60d799b6ac68/sources/adapters/templates/cursor-rules.md",
+        "size": 1818,
+        "sha256": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+        "built_sha256": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+        "installed_sha256": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3"
+      },
+      {
+        "path": "templates/README-片段.md",
+        "source": "acceptance/test-60d799b6ac68/sources/adapters/templates/README-片段.md",
+        "size": 1679,
+        "sha256": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+        "built_sha256": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+        "installed_sha256": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e"
+      },
+      {
+        "path": "templates/VERIFY.md",
+        "source": "acceptance/test-60d799b6ac68/sources/adapters/templates/VERIFY.md",
+        "size": 1927,
+        "sha256": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+        "built_sha256": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+        "installed_sha256": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b"
+      },
+      {
+        "path": "templates/ROLE-MAP.md",
+        "source": "acceptance/test-60d799b6ac68/sources/adapters/templates/ROLE-MAP.md",
+        "size": 1511,
+        "sha256": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+        "built_sha256": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+        "installed_sha256": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892"
+      },
+      {
+        "path": "component_probe.py",
+        "source": "acceptance/test-60d799b6ac68/sources/local/component_probe.py",
+        "size": 2237,
+        "sha256": "e7b5679704ad1c6087cc50ae791461f2e87dbbda3e004a49c1c3a7c5a32df15d",
+        "built_sha256": "e7b5679704ad1c6087cc50ae791461f2e87dbbda3e004a49c1c3a7c5a32df15d",
+        "installed_sha256": "e7b5679704ad1c6087cc50ae791461f2e87dbbda3e004a49c1c3a7c5a32df15d"
+      },
+      {
+        "path": "SOURCE-MANIFEST.json",
+        "source": "acceptance/test-60d799b6ac68/sources/SOURCE-MANIFEST.json",
+        "size": 4705,
+        "sha256": "24f0a493b75fb56f8b9e9886b6fff92192fcb3a2256a962895881a31b670fa57",
+        "built_sha256": "24f0a493b75fb56f8b9e9886b6fff92192fcb3a2256a962895881a31b670fa57",
+        "installed_sha256": "24f0a493b75fb56f8b9e9886b6fff92192fcb3a2256a962895881a31b670fa57"
+      }
+    ]
+  },
+  "real_run_evidence": {
+    "passed": true,
+    "project": "/data/home/ziro-loop/projects/track9-package/acceptance/test-60d799b6ac68/project",
+    "runtime": "/data/home/ziro-loop/projects/track9-package/acceptance/test-60d799b6ac68/project/.agent/tools/modou",
+    "source_files": 21,
+    "steps": [
+      {
+        "name": "install",
+        "argv": [
+          "/usr/bin/python3",
+          "-E",
+          "-s",
+          "-B",
+          "/data/home/ziro-loop/projects/track9-package/acceptance/test-60d799b6ac68/project/.agent/tools/modou/install.py",
+          "/data/home/ziro-loop/projects/track9-package/acceptance/test-60d799b6ac68/project"
+        ],
+        "exit_code": 0,
+        "stdout": "create: AGENTS.md\ncreate: CLAUDE.md\ncreate: GEMINI.md\ncreate: .github/copilot-instructions.md\ncreate: .cursor/rules/agent.mdc\ncreate: README.md\ncreate: .agent/verify/VERIFY.md\ncreate: .agent/ROLE-MAP.md\n",
+        "stderr": "",
+        "seconds": 0.035138
+      },
+      {
+        "name": "init",
+        "argv": [
+          "/usr/bin/python3",
+          "-E",
+          "-s",
+          "-B",
+          "/data/home/ziro-loop/projects/track9-package/acceptance/test-60d799b6ac68/project/.agent/tools/modou/agentspec.py",
+          "init"
+        ],
+        "exit_code": 0,
+        "stdout": "Initialized .agent layout.\n",
+        "stderr": "",
+        "seconds": 0.077488
+      },
+      {
+        "name": "register",
+        "argv": [
+          "/usr/bin/python3",
+          "-E",
+          "-s",
+          "-B",
+          "/data/home/ziro-loop/projects/track9-package/acceptance/test-60d799b6ac68/project/.agent/tools/modou/agentspec.py",
+          "session",
+          "register",
+          "主会话",
+          "--goal",
+          "G-0001",
+          "--dir",
+          "."
+        ],
+        "exit_code": 0,
+        "stdout": "Registered session 主会话\n",
+        "stderr": "",
+        "seconds": 0.049794
+      },
+      {
+        "name": "check-before-components",
+        "argv": [
+          "/usr/bin/python3",
+          "-E",
+          "-s",
+          "-B",
+          "/data/home/ziro-loop/projects/track9-package/acceptance/test-60d799b6ac68/project/.agent/tools/modou/agentspec.py",
+          "check",
+          "--json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"session_count\": 1, \"task_count\": 0, \"blackboard_event_count\": 1}\n",
+        "stderr": "",
+        "seconds": 0.048682
+      },
+      {
+        "name": "real-components",
+        "argv": [
+          "/usr/bin/python3",
+          "-E",
+          "-s",
+          "-B",
+          "/data/home/ziro-loop/projects/track9-package/acceptance/test-60d799b6ac68/project/.agent/tools/modou/component_probe.py",
+          "/data/home/ziro-loop/projects/track9-package/acceptance/test-60d799b6ac68/project/S2-CHECK.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"modules\": {\"agentspec\": \"/data/home/ziro-loop/projects/track9-package/acceptance/test-60d799b6ac68/project/.agent/tools/modou/agentspec.py\", \"agentspec_core\": \"/data/home/ziro-loop/projects/track9-package/acceptance/test-60d799b6ac68/project/.agent/tools/modou/agentspec_core.py\", \"blackboard\": \"/data/home/ziro-loop/projects/track9-package/acceptance/test-60d799b6ac68/project/.agent/tools/modou/blackboard.py\", \"gate\": \"/data/home/ziro-loop/projects/track9-package/acceptance/test-60d799b6ac68/project/.agent/tools/modou/gate.py\"}, \"core_checked_sessions\": 1, \"gate\": {\"passed\": true, \"reasons\": []}, \"gate_uses_installed_blackboard\": true, \"blackboard_event_count\": 2}\n",
+        "stderr": "",
+        "seconds": 0.071189
+      },
+      {
+        "name": "check",
+        "argv": [
+          "/usr/bin/python3",
+          "-E",
+          "-s",
+          "-B",
+          "/data/home/ziro-loop/projects/track9-package/acceptance/test-60d799b6ac68/project/.agent/tools/modou/agentspec.py",
+          "check",
+          "--json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"session_count\": 1, \"task_count\": 0, \"blackboard_event_count\": 2}\n",
+        "stderr": "",
+        "seconds": 0.051349
+      },
+      {
+        "name": "report",
+        "argv": [
+          "/usr/bin/python3",
+          "-E",
+          "-s",
+          "-B",
+          "/data/home/ziro-loop/projects/track9-package/acceptance/test-60d799b6ac68/project/.agent/tools/modou/agentspec.py",
+          "report"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"task_count\": 0,\n  \"task_status_counts\": {\n    \"pending\": 0,\n    \"claimed\": 0,\n    \"doing\": 0,\n    \"review\": 0,\n    \"done\": 0,\n    \"blocked\": 0\n  },\n  \"tasks\": [],\n  \"blackboard_event_count\": 2,\n  \"recent_events\": [\n    {\n      \"ts\": \"2026-12-24T17:05:43.609770Z\",\n      \"session\": \"主会话\",\n      \"type\": \"register\",\n      \"task\": null,\n      \"msg\": \"{\\\"registration\\\": {\\\"parent\\\": null, \\\"goal\\\": \\\"G-0001\\\", \\\"dir\\\": \\\".\\\", \\\"registered_at\\\": \\\"2026-12-24T17:05:43.609770Z\\\", \\\"spec_hash\\\": \\\"6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152\\\"}}\"\n    },\n    {\n      \"ts\": \"2026-12-24T17:05:43.728275Z\",\n      \"session\": \"主会话\",\n      \"type\": \"note\",\n      \"task\": null,\n      \"msg\": \"Modou real distribution: core and gate accepted CLI check evidence\"\n    }\n  ]\n}\n",
+        "stderr": "",
+        "seconds": 0.05158
+      }
+    ],
+    "components": {
+      "modules": {
+        "agentspec": "/data/home/ziro-loop/projects/track9-package/acceptance/test-60d799b6ac68/project/.agent/tools/modou/agentspec.py",
+        "agentspec_core": "/data/home/ziro-loop/projects/track9-package/acceptance/test-60d799b6ac68/project/.agent/tools/modou/agentspec_core.py",
+        "blackboard": "/data/home/ziro-loop/projects/track9-package/acceptance/test-60d799b6ac68/project/.agent/tools/modou/blackboard.py",
+        "gate": "/data/home/ziro-loop/projects/track9-package/acceptance/test-60d799b6ac68/project/.agent/tools/modou/gate.py"
+      },
+      "core_checked_sessions": 1,
+      "gate": {
+        "passed": true,
+        "reasons": []
+      },
+      "gate_uses_installed_blackboard": true,
+      "blackboard_event_count": 2
+    },
+    "counts": {
+      "session_count": 1,
+      "task_count": 0,
+      "blackboard_event_count": 2
+    },
+    "report_path": "/data/home/ziro-loop/projects/track9-package/acceptance/test-60d799b6ac68/project/.agent/reports/project-20261224-170543.json",
+    "report_matches_stdout": true,
+    "spec_matches_upstream": true
+  },
+  "report_stdout_exact_bytes_match": true,
+  "report_sha256": "0fedb7b73a857ebed581742e8378a4acf7a92584cc8538921bf740fe0cc39b11",
+  "rejected_build_output_absent": true,
+  "test_evidence_locations": {
+    "positive": "projects/track9-package/tests/test_real_distribution.py:15-44",
+    "negative": "projects/track9-package/tests/test_build_package.py:13-23",
+    "installed_imports_and_component_checks": "projects/track9-package/component_probe.py:17-39",
+    "real_steps_and_report": "projects/track9-package/verify_distribution.py:55-78"
+  },
+  "result": "PASS within the existing real-copy, installed modules, init/check/report and missing-source refusal scope; not evidence for G-goal interoperability or S3 orchestration.",
+  "historical_stage_acceptance_commit": "39dcb4b",
+  "new_stage_acceptance": false,
+  "stage_acceptance_commit": null,
+  "new_instruction_appended": false,
+  "next_action": "Accept only changed delivery evidence for track5 G-event compatibility, track6 installed project modules, track12 actual track3 test changes or track10 shared CLI compatibility; if all unchanged, short monitoring only, no suite rerun or duplicate instruction.",
+  "changed_files": [
+    "coordinator/STATUS.md",
+    "coordinator/TRACK9-S2-RECHECK-EVIDENCE.json"
+  ],
+  "excluded_from_commit": [
+    "coordinator/ROUNDS.md",
+    "all track changes",
+    "acceptance runtime directories",
+    "logs/",
+    "state/",
+    ".codex-home/",
+    ".session-started",
+    "secrets",
+    "temporary directories"
+  ],
+  "push_performed": false
+}

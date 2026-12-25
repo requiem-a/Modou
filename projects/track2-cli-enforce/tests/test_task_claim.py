@@ -4,9 +4,14 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+
+import agentspec
 
 
 CLI = Path(__file__).resolve().parents[1] / "agentspec.py"
+AUTH = {"mode": "off", "rule_id": "explicit-instruction", "approved_by": "青木"}
+PREDICATE = {"cmd": "python3 -m unittest", "expect_contains": "OK"}
 
 
 class TaskClaimTests(unittest.TestCase):
@@ -23,7 +28,7 @@ class TaskClaimTests(unittest.TestCase):
 
     def create(self, task_id, *, deps=(), owner="二级-开发-01"):
         args = ["task", "create", task_id, "任务 " + task_id, "--level", "2",
-                "--domain", "开发", "--owner", owner, "--acceptance", "测试通过"]
+                "--domain", "开发", "--owner", owner, "--parent", "T-0000", "--auth", json.dumps(AUTH), "--acceptance-predicate", json.dumps(PREDICATE)]
         for dep in deps:
             args.extend(("--dep", dep))
         result = self.run_cli(*args)
@@ -62,13 +67,79 @@ class TaskClaimTests(unittest.TestCase):
     def test_done_dependency_allows_claim(self):
         dep_path, dep = self.create("T-0002")
         dep["status"] = "done"
-        dep["evidence"] = [{"acceptance": "测试通过", "command": "python3 -m unittest",
-                            "exit_code": 0, "result": "OK"}]
+        dep["acceptance"] = [{"cmd": "python3 -m unittest", "expect_contains": "OK"}]
+        dep["evidence"] = [{"cmd": "python3 -m unittest", "exit": 0, "output_tail": "OK"}]
         dep_path.write_text(json.dumps(dep), encoding="utf-8")
         target_path, _ = self.create("T-0001", deps=("T-0002",))
         result = self.claim()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(target_path.read_text())["status"], "claimed")
+
+    def test_corrupt_blackboard_blocks_claim_without_writes(self):
+        self.create("T-0001")
+        board = self.root / ".agent/blackboard.jsonl"
+        head = self.root / ".agent/blackboard.head"
+        for raw, digest in (("{broken}\n", "0" * 64),
+                            ("", "f" * 64), ("", "invalid")):
+            with self.subTest(raw=raw, digest=digest):
+                board.write_text(raw)
+                head.write_text(digest + "\n")
+                before = {p.relative_to(self.root): p.read_bytes()
+                          for p in self.root.rglob("*") if p.is_file()}
+                result = self.claim()
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertEqual(result.stdout, "")
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertEqual({p.relative_to(self.root): p.read_bytes()
+                                  for p in self.root.rglob("*") if p.is_file()}, before)
+
+    def test_valid_registration_history_allows_claim_and_appends_event(self):
+        self.create("T-0001")
+        result = self.run_cli("session", "register", "主会话",
+                              "--goal", "自动化闭环", "--dir", ".")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        paths = [self.root / ".agent" / name
+                 for name in ("blackboard.jsonl", "blackboard.head")]
+        before = [p.read_bytes() for p in paths]
+        result = self.claim()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue((paths[0].read_bytes()).startswith(before[0]))
+        events, head = agentspec.load_blackboard_locked(self.root)
+        self.assertEqual([event["type"] for event in events], ["register", "claim"])
+        self.assertEqual(events[-1]["task"], "T-0001")
+        self.assertEqual(paths[1].read_text().strip(), head)
+
+    def test_task_write_failure_replays_claim_event_without_duplicate(self):
+        path, _ = self.create("T-0001")
+        with patch("agentspec.atomic_write", side_effect=OSError("task publish failed")):
+            with self.assertRaisesRegex(OSError, "task publish failed"):
+                agentspec.claim_task(self.root, "T-0001", "二级-开发-01")
+        self.assertEqual(json.loads(path.read_text())["status"], "pending")
+        self.assertEqual(agentspec.check_blackboard(self.root), 1)
+        agentspec.claim_task(self.root, "T-0001", "二级-开发-01")
+        self.assertEqual(json.loads(path.read_text())["status"], "claimed")
+        events, _ = agentspec.load_blackboard_locked(self.root)
+        self.assertEqual([(event["type"], event["task"]) for event in events],
+                         [("claim", "T-0001")])
+
+    def test_claim_head_failure_recovers_single_event_on_retry(self):
+        self.create("T-0001")
+        write = agentspec.atomic_write_at
+
+        def fail_head(directory_fd, filename, content):
+            if filename == "blackboard.head":
+                raise OSError("head publish failed")
+            return write(directory_fd, filename, content)
+
+        with patch("agentspec.atomic_write_at", side_effect=fail_head):
+            with self.assertRaisesRegex(OSError, "head publish failed"):
+                agentspec.claim_task(self.root, "T-0001", "二级-开发-01")
+        self.assertEqual(json.loads((self.root / ".agent/tasks/T-0001.json").read_text())["status"],
+                         "pending")
+        agentspec.claim_task(self.root, "T-0001", "二级-开发-01")
+        self.assertEqual(agentspec.check_blackboard(self.root), 1)
+        events, _ = agentspec.load_blackboard_locked(self.root)
+        self.assertEqual(len(events), 1)
 
     def test_wrong_owner_invalid_session_and_nonpending_state_are_rejected(self):
         path, card = self.create("T-0001")

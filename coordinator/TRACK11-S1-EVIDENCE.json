@@ -1,0 +1,423 @@
+{
+  "date": "2026-12-24",
+  "stage": "track11 S1 四入口适配器实测",
+  "start_head": "5a52c5827b2d7832fe45d3ffb27ad3a9092b2184",
+  "status": "S1 accepted and committed",
+  "source_sync": [
+    {
+      "source": "../track3-adapters/install.py",
+      "snapshot": "track3_snapshot/install.py",
+      "sha256": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+      "upstream_sha256": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+      "snapshot_sha256": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+      "matches": true
+    },
+    {
+      "source": "../track3-adapters/automation_guidance.py",
+      "snapshot": "track3_snapshot/automation_guidance.py",
+      "sha256": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+      "upstream_sha256": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+      "snapshot_sha256": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+      "matches": true
+    },
+    {
+      "source": "../track3-adapters/role_mapping_template.py",
+      "snapshot": "track3_snapshot/role_mapping_template.py",
+      "sha256": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+      "upstream_sha256": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+      "snapshot_sha256": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+      "matches": true
+    },
+    {
+      "source": "../track3-adapters/template_sync.py",
+      "snapshot": "track3_snapshot/template_sync.py",
+      "sha256": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab",
+      "upstream_sha256": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab",
+      "snapshot_sha256": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab",
+      "matches": true
+    },
+    {
+      "source": "../track3-adapters/verification_template.py",
+      "snapshot": "track3_snapshot/verification_template.py",
+      "sha256": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+      "upstream_sha256": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+      "snapshot_sha256": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+      "matches": true
+    },
+    {
+      "source": "../track3-adapters/templates/AGENTS.md",
+      "snapshot": "track3_snapshot/templates/AGENTS.md",
+      "sha256": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+      "upstream_sha256": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+      "snapshot_sha256": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+      "matches": true
+    },
+    {
+      "source": "../track3-adapters/templates/CLAUDE.md",
+      "snapshot": "track3_snapshot/templates/CLAUDE.md",
+      "sha256": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+      "upstream_sha256": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+      "snapshot_sha256": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+      "matches": true
+    },
+    {
+      "source": "../track3-adapters/templates/GEMINI.md",
+      "snapshot": "track3_snapshot/templates/GEMINI.md",
+      "sha256": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+      "upstream_sha256": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+      "snapshot_sha256": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+      "matches": true
+    },
+    {
+      "source": "../track3-adapters/templates/README-片段.md",
+      "snapshot": "track3_snapshot/templates/README-片段.md",
+      "sha256": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+      "upstream_sha256": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+      "snapshot_sha256": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+      "matches": true
+    },
+    {
+      "source": "../track3-adapters/templates/ROLE-MAP.md",
+      "snapshot": "track3_snapshot/templates/ROLE-MAP.md",
+      "sha256": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+      "upstream_sha256": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+      "snapshot_sha256": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+      "matches": true
+    },
+    {
+      "source": "../track3-adapters/templates/VERIFY.md",
+      "snapshot": "track3_snapshot/templates/VERIFY.md",
+      "sha256": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+      "upstream_sha256": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+      "snapshot_sha256": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+      "matches": true
+    },
+    {
+      "source": "../track3-adapters/templates/copilot-instructions.md",
+      "snapshot": "track3_snapshot/templates/copilot-instructions.md",
+      "sha256": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+      "upstream_sha256": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+      "snapshot_sha256": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+      "matches": true
+    },
+    {
+      "source": "../track3-adapters/templates/cursor-rules.md",
+      "snapshot": "track3_snapshot/templates/cursor-rules.md",
+      "sha256": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+      "upstream_sha256": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+      "snapshot_sha256": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+      "matches": true
+    },
+    {
+      "source": "../track3-adapters/distribution/spec.md",
+      "snapshot": "track3_snapshot/distribution/spec.md",
+      "sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+      "upstream_sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+      "snapshot_sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+      "matches": true
+    },
+    {
+      "source": "../track3-adapters/distribution/agentspec.py",
+      "snapshot": "track3_snapshot/distribution/agentspec.py",
+      "sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+      "upstream_sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+      "snapshot_sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+      "matches": true
+    }
+  ],
+  "source_sha256_before": {
+    "projects/track11-adapters-verify/verify_adapters.py": "a79369c9ecc82d72fd94f4db69c7e0254116864d20f8508f86245e55de66f199",
+    "projects/track11-adapters-verify/verify_real_adapters.py": "66691e657708d9f97d2d2a220914a67827772b1c8427b60d441d596d1d210523",
+    "projects/track11-adapters-verify/tests/test_real_adapters.py": "9eff6db289bf4e23acb2f2875680fcccac56562a68da9a6a261f570c6d9264c3",
+    "projects/track11-adapters-verify/tests/test_verification.py": "5f34db95f71d9aa77f3e6fd719452b8a98a3593fc91546a951269f78157a0c3c",
+    "projects/track11-adapters-verify/track3_snapshot/install.py": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+    "projects/track11-adapters-verify/track3_snapshot/automation_guidance.py": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+    "projects/track11-adapters-verify/track3_snapshot/role_mapping_template.py": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+    "projects/track11-adapters-verify/track3_snapshot/template_sync.py": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab",
+    "projects/track11-adapters-verify/track3_snapshot/verification_template.py": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+    "projects/track11-adapters-verify/track3_snapshot/templates/AGENTS.md": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+    "projects/track11-adapters-verify/track3_snapshot/templates/CLAUDE.md": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+    "projects/track11-adapters-verify/track3_snapshot/templates/GEMINI.md": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+    "projects/track11-adapters-verify/track3_snapshot/templates/README-片段.md": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+    "projects/track11-adapters-verify/track3_snapshot/templates/ROLE-MAP.md": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+    "projects/track11-adapters-verify/track3_snapshot/templates/VERIFY.md": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+    "projects/track11-adapters-verify/track3_snapshot/templates/copilot-instructions.md": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+    "projects/track11-adapters-verify/track3_snapshot/templates/cursor-rules.md": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+    "projects/track11-adapters-verify/track3_snapshot/distribution/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+    "projects/track11-adapters-verify/track3_snapshot/distribution/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track3-adapters/install.py": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+    "projects/track3-adapters/automation_guidance.py": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+    "projects/track3-adapters/role_mapping_template.py": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+    "projects/track3-adapters/template_sync.py": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab",
+    "projects/track3-adapters/verification_template.py": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+    "projects/track3-adapters/templates/AGENTS.md": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+    "projects/track3-adapters/templates/CLAUDE.md": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+    "projects/track3-adapters/templates/GEMINI.md": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+    "projects/track3-adapters/templates/README-片段.md": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+    "projects/track3-adapters/templates/ROLE-MAP.md": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+    "projects/track3-adapters/templates/VERIFY.md": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+    "projects/track3-adapters/templates/copilot-instructions.md": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+    "projects/track3-adapters/templates/cursor-rules.md": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+    "projects/track3-adapters/distribution/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+    "projects/track3-adapters/distribution/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001"
+  },
+  "runs": [
+    {
+      "scope": "targeted real installer acceptance/rejection",
+      "cwd": "projects/track11-adapters-verify",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_real_adapters.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "process_seconds": 2.018093,
+      "stdout": "",
+      "stderr": "test_four_installers_and_installed_runtime_without_extra_init (test_real_adapters.RealAdapterAcceptanceTests.test_four_installers_and_installed_runtime_without_extra_init) ... ok\ntest_installed_cli_rejects_uninitialized_project (test_real_adapters.RealAdapterAcceptanceTests.test_installed_cli_rejects_uninitialized_project) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 1.969s\n\nOK\n"
+    },
+    {
+      "scope": "only full suite before S1-READY, isolated self-contained candidate",
+      "cwd": "projects/track11-adapters-verify/.adapter-runs/main-candidate-opta6nnb",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "process_seconds": 2.457049,
+      "stdout": "",
+      "stderr": "test_four_installers_and_installed_runtime_without_extra_init (test_real_adapters.RealAdapterAcceptanceTests.test_four_installers_and_installed_runtime_without_extra_init) ... ok\ntest_installed_cli_rejects_uninitialized_project (test_real_adapters.RealAdapterAcceptanceTests.test_installed_cli_rejects_uninitialized_project) ... ok\ntest_accepts_install_idempotence_dry_runs_and_check (test_verification.VerificationAcceptanceTests.test_accepts_install_idempotence_dry_runs_and_check) ... ok\ntest_cli_runs_four_adapter_cases_and_emits_success_report (test_verification.VerificationAcceptanceTests.test_cli_runs_four_adapter_cases_and_emits_success_report) ... ok\ntest_rejects_dry_run_writes_before_installation (test_verification.VerificationAcceptanceTests.test_rejects_dry_run_writes_before_installation) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 2.412s\n\nOK\n"
+    }
+  ],
+  "source_sha256_after": {
+    "projects/track11-adapters-verify/verify_adapters.py": "a79369c9ecc82d72fd94f4db69c7e0254116864d20f8508f86245e55de66f199",
+    "projects/track11-adapters-verify/verify_real_adapters.py": "66691e657708d9f97d2d2a220914a67827772b1c8427b60d441d596d1d210523",
+    "projects/track11-adapters-verify/tests/test_real_adapters.py": "9eff6db289bf4e23acb2f2875680fcccac56562a68da9a6a261f570c6d9264c3",
+    "projects/track11-adapters-verify/tests/test_verification.py": "5f34db95f71d9aa77f3e6fd719452b8a98a3593fc91546a951269f78157a0c3c",
+    "projects/track11-adapters-verify/track3_snapshot/install.py": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+    "projects/track11-adapters-verify/track3_snapshot/automation_guidance.py": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+    "projects/track11-adapters-verify/track3_snapshot/role_mapping_template.py": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+    "projects/track11-adapters-verify/track3_snapshot/template_sync.py": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab",
+    "projects/track11-adapters-verify/track3_snapshot/verification_template.py": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+    "projects/track11-adapters-verify/track3_snapshot/templates/AGENTS.md": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+    "projects/track11-adapters-verify/track3_snapshot/templates/CLAUDE.md": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+    "projects/track11-adapters-verify/track3_snapshot/templates/GEMINI.md": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+    "projects/track11-adapters-verify/track3_snapshot/templates/README-片段.md": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+    "projects/track11-adapters-verify/track3_snapshot/templates/ROLE-MAP.md": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+    "projects/track11-adapters-verify/track3_snapshot/templates/VERIFY.md": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+    "projects/track11-adapters-verify/track3_snapshot/templates/copilot-instructions.md": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+    "projects/track11-adapters-verify/track3_snapshot/templates/cursor-rules.md": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+    "projects/track11-adapters-verify/track3_snapshot/distribution/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+    "projects/track11-adapters-verify/track3_snapshot/distribution/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track3-adapters/install.py": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+    "projects/track3-adapters/automation_guidance.py": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+    "projects/track3-adapters/role_mapping_template.py": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+    "projects/track3-adapters/template_sync.py": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab",
+    "projects/track3-adapters/verification_template.py": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+    "projects/track3-adapters/templates/AGENTS.md": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+    "projects/track3-adapters/templates/CLAUDE.md": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+    "projects/track3-adapters/templates/GEMINI.md": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+    "projects/track3-adapters/templates/README-片段.md": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+    "projects/track3-adapters/templates/ROLE-MAP.md": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+    "projects/track3-adapters/templates/VERIFY.md": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+    "projects/track3-adapters/templates/copilot-instructions.md": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+    "projects/track3-adapters/templates/cursor-rules.md": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+    "projects/track3-adapters/distribution/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+    "projects/track3-adapters/distribution/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001"
+  },
+  "sources_unchanged": true,
+  "candidate_directory": "projects/track11-adapters-verify/.adapter-runs/main-candidate-opta6nnb",
+  "candidate_files": [
+    ".gitignore",
+    "SPEC.md",
+    "DECISIONS.md",
+    "DELIVERY.md",
+    "PROGRESS.md",
+    "verify_adapters.py",
+    "verify_real_adapters.py",
+    "tests/test_real_adapters.py",
+    "tests/test_verification.py",
+    "evidence/source-sync.json",
+    "track3_snapshot/install.py",
+    "track3_snapshot/automation_guidance.py",
+    "track3_snapshot/role_mapping_template.py",
+    "track3_snapshot/template_sync.py",
+    "track3_snapshot/verification_template.py",
+    "track3_snapshot/templates/AGENTS.md",
+    "track3_snapshot/templates/CLAUDE.md",
+    "track3_snapshot/templates/GEMINI.md",
+    "track3_snapshot/templates/README-片段.md",
+    "track3_snapshot/templates/ROLE-MAP.md",
+    "track3_snapshot/templates/VERIFY.md",
+    "track3_snapshot/templates/copilot-instructions.md",
+    "track3_snapshot/templates/cursor-rules.md",
+    "track3_snapshot/distribution/spec.md",
+    "track3_snapshot/distribution/agentspec.py"
+  ],
+  "isolated_candidate_result": {
+    "summary": {
+      "installer_ok": true,
+      "standalone_ready": true,
+      "report_ok": true
+    },
+    "adapters": [
+      {
+        "adapter": "claude-code",
+        "entry": "CLAUDE.md",
+        "target": "projects/track11-adapters-verify/.adapter-runs/main-candidate-opta6nnb/.adapter-runs/claude-code-0zqnx4a5/project",
+        "steps": [
+          {
+            "stage": "dry_run",
+            "exit_code": 0
+          },
+          {
+            "stage": "install",
+            "exit_code": 0
+          },
+          {
+            "stage": "reinstall",
+            "exit_code": 0
+          },
+          {
+            "stage": "dry_run_installed",
+            "exit_code": 0
+          },
+          {
+            "stage": "check",
+            "exit_code": 0
+          }
+        ],
+        "installer_ok": true,
+        "installer_errors": [],
+        "check_exit": 0,
+        "report_exit": 0,
+        "report_file_count": 1,
+        "report_matches_stdout": true,
+        "installed_cli_matches_snapshot": true
+      },
+      {
+        "adapter": "codex",
+        "entry": "AGENTS.md",
+        "target": "projects/track11-adapters-verify/.adapter-runs/main-candidate-opta6nnb/.adapter-runs/codex-xio1jdtg/project",
+        "steps": [
+          {
+            "stage": "dry_run",
+            "exit_code": 0
+          },
+          {
+            "stage": "install",
+            "exit_code": 0
+          },
+          {
+            "stage": "reinstall",
+            "exit_code": 0
+          },
+          {
+            "stage": "dry_run_installed",
+            "exit_code": 0
+          },
+          {
+            "stage": "check",
+            "exit_code": 0
+          }
+        ],
+        "installer_ok": true,
+        "installer_errors": [],
+        "check_exit": 0,
+        "report_exit": 0,
+        "report_file_count": 1,
+        "report_matches_stdout": true,
+        "installed_cli_matches_snapshot": true
+      },
+      {
+        "adapter": "pi",
+        "entry": "AGENTS.md",
+        "target": "projects/track11-adapters-verify/.adapter-runs/main-candidate-opta6nnb/.adapter-runs/pi-l8wxra8f/project",
+        "steps": [
+          {
+            "stage": "dry_run",
+            "exit_code": 0
+          },
+          {
+            "stage": "install",
+            "exit_code": 0
+          },
+          {
+            "stage": "reinstall",
+            "exit_code": 0
+          },
+          {
+            "stage": "dry_run_installed",
+            "exit_code": 0
+          },
+          {
+            "stage": "check",
+            "exit_code": 0
+          }
+        ],
+        "installer_ok": true,
+        "installer_errors": [],
+        "check_exit": 0,
+        "report_exit": 0,
+        "report_file_count": 1,
+        "report_matches_stdout": true,
+        "installed_cli_matches_snapshot": true
+      },
+      {
+        "adapter": "cursor",
+        "entry": ".cursor/rules/agent.mdc",
+        "target": "projects/track11-adapters-verify/.adapter-runs/main-candidate-opta6nnb/.adapter-runs/cursor-p3gw0uak/project",
+        "steps": [
+          {
+            "stage": "dry_run",
+            "exit_code": 0
+          },
+          {
+            "stage": "install",
+            "exit_code": 0
+          },
+          {
+            "stage": "reinstall",
+            "exit_code": 0
+          },
+          {
+            "stage": "dry_run_installed",
+            "exit_code": 0
+          },
+          {
+            "stage": "check",
+            "exit_code": 0
+          }
+        ],
+        "installer_ok": true,
+        "installer_errors": [],
+        "check_exit": 0,
+        "report_exit": 0,
+        "report_file_count": 1,
+        "report_matches_stdout": true,
+        "installed_cli_matches_snapshot": true
+      }
+    ]
+  },
+  "targeted_test_count": 2,
+  "full_suite_test_count": 5,
+  "full_suite_runs_before_ready": 1,
+  "limitations": [
+    "Explicit --install-runtime is required; default mode installs templates only.",
+    "Acceptance covers entry files and shared CLI, not private agent runtimes or project-wide S2/S3.",
+    "The isolated candidate includes all runtime sources and does not read sibling projects during tests."
+  ],
+  "acceptance_commit": "91421364e280f249ea6793efe947b2c3ef5a0a5b"
+}

@@ -1,0 +1,26 @@
+{
+  "files": {
+    "spec.md": "core/spec.md",
+    "agentspec_core.py": "core/agentspec_core.py",
+    "agentspec.py": "cli/agentspec.py",
+    "blackboard.py": "blackboard/blackboard.py",
+    "gate.py": "blackboard/gate.py",
+    "install.py": "adapters/install.py",
+    "distribution/agentspec.py": "adapters/distribution/agentspec.py",
+    "distribution/spec.md": "adapters/distribution/spec.md",
+    "automation_guidance.py": "adapters/automation_guidance.py",
+    "role_mapping_template.py": "adapters/role_mapping_template.py",
+    "verification_template.py": "adapters/verification_template.py",
+    "template_sync.py": "adapters/template_sync.py",
+    "templates/AGENTS.md": "adapters/templates/AGENTS.md",
+    "templates/CLAUDE.md": "adapters/templates/CLAUDE.md",
+    "templates/GEMINI.md": "adapters/templates/GEMINI.md",
+    "templates/copilot-instructions.md": "adapters/templates/copilot-instructions.md",
+    "templates/cursor-rules.md": "adapters/templates/cursor-rules.md",
+    "templates/README-片段.md": "adapters/templates/README-片段.md",
+    "templates/VERIFY.md": "adapters/templates/VERIFY.md",
+    "templates/ROLE-MAP.md": "adapters/templates/ROLE-MAP.md",
+    "component_probe.py": "local/component_probe.py",
+    "SOURCE-MANIFEST.json": "SOURCE-MANIFEST.json"
+  }
+}

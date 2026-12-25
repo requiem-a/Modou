@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-24",
+  "recorded_at_utc": "2026-12-24T14:29:27.401621+00:00",
+  "start_head": "f5a04ca",
+  "scope": "One correction to track12: apply its existing nine-method track3 cleanup in the target working tree; coordinator does not edit target tests.",
+  "status": "BLOCKED; execution directive recorded, no cleanup accepted",
+  "step0": {
+    "referenced_commits": [
+      "209004f",
+      "241fb6a",
+      "2d7b32b",
+      "3100fdf",
+      "33cc9f9",
+      "39dcb4b",
+      "604f732",
+      "6d6e00a",
+      "74f01e6",
+      "7510a82",
+      "7f2dbc4",
+      "9142136",
+      "ae133b1",
+      "c46cafd",
+      "ca054c3",
+      "f3b2ca8",
+      "f6bc3c7"
+    ],
+    "all_in_HEAD": true
+  },
+  "source_comparisons": {
+    "track3": {
+      "previous_evidence": "coordinator/TRACK3-S1-EVIDENCE.json",
+      "compared_file_count": 27,
+      "changed_paths": []
+    },
+    "track6": {
+      "previous_evidence": "coordinator/TRACK6-S3-INSTALL-EVIDENCE.json",
+      "compared_file_count": 10,
+      "changed_paths": [
+        "projects/track6-demo/PROGRESS.md"
+      ]
+    },
+    "track10": {
+      "previous_evidence": "coordinator/TRACK10-S3-EVIDENCE.json",
+      "compared_file_count": 7,
+      "changed_paths": [
+        "projects/track10-bootstrap/BOOTSTRAP.md",
+        "projects/track10-bootstrap/DELIVERY.md"
+      ]
+    }
+  },
+  "target_tests_diff_numstat": "",
+  "inspection": {
+    "method": "AST inspection only; no tests imported or executed",
+    "track3_test_method_count": 200,
+    "candidate_removed_test_ids": [
+      "test_progress.ProgressTests.test_module_summary_counts_match_managed_template_mappings",
+      "test_readme.ReadmeTests.test_conflicting_managed_source_hardlinks_are_documented",
+      "test_readme.ReadmeTests.test_documented_workflow_and_exit_contract_are_present",
+      "test_readme.ReadmeTests.test_hardlink_merge_behavior_is_documented",
+      "test_readme.ReadmeTests.test_independent_template_links_resolve_to_existing_files",
+      "test_readme.ReadmeTests.test_install_targets_match_installer_mapping",
+      "test_readme.ReadmeTests.test_recovery_documentation_preserves_verified_limits",
+      "test_readme.ReadmeTests.test_source_sync_hardlink_alias_behavior_is_documented",
+      "test_templates.TemplateTests.test_all_entry_templates_reference_spec_and_registration"
+    ],
+    "all_nine_methods_still_present": true,
+    "target_written_in_candidate_manifest": false,
+    "candidate_manifest": "projects/track12-e2e-tests/track3-cleanup-manifest.json",
+    "candidate_manifest_sha256": "5740a2f064951786030f3f7a07d67730dd307ba681b63f0f325021bc3df86a61",
+    "candidate_patch_sha256": "7be2ce0452b7f295f582fb6e1f067eb00f0d315f1b93a8ac6271110185f1fcd2",
+    "three_target_source_hashes_match_manifest": true
+  },
+  "historical_candidate_only": {
+    "source": "projects/track12-e2e-tests/track3-fixture-validation.json",
+    "before_tests": 200,
+    "before_unittest_seconds": 3.726,
+    "after_tests": 191,
+    "after_unittest_seconds": 4.032,
+    "target_written": false,
+    "retained_fraction": 0.955,
+    "meets_project_target": false,
+    "performance_improvement_demonstrated": false
+  },
+  "directive": {
+    "path": "projects/track12-e2e-tests/AUTOMATION.md",
+    "line": 88,
+    "heading": "## 【主智能体指令 2026-12-24】track3 九项静态测试实际落地纠偏",
+    "duplicate_preexisting": false
+  },
+  "unittest_count_this_round": 0,
+  "full_suite_runs_this_round": 0,
+  "patches_applied_by_coordinator": 0,
+  "target_code_or_tests_changed_by_coordinator": false,
+  "coordination_commit": "88ceae7"
+}

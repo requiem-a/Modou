@@ -1,0 +1,17 @@
+{
+  "id": "T-0001",
+  "title": "准备用户指南",
+  "level": 1,
+  "domain": "文档",
+  "owner": "一级-文档",
+  "parent": "G-0001",
+  "deps": [],
+  "status": "pending",
+  "acceptance": [{"cmd": "python3 docs/verify_all.py", "expect_exit": 0, "expect_contains": "PASS: unit tests"}],
+  "created_at": "2026-12-17T00:00:00Z",
+  "auth": {
+    "mode": "observe",
+    "rule_id": "manual-review",
+    "approved_by": ""
+  }
+}

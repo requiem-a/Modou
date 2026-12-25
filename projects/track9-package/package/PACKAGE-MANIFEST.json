@@ -1,0 +1,125 @@
+{
+  "files": [
+    {
+      "path": "spec.md",
+      "source": "sources/core/spec.md",
+      "size": 29274,
+      "sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152"
+    },
+    {
+      "path": "agentspec_core.py",
+      "source": "sources/core/agentspec_core.py",
+      "size": 39674,
+      "sha256": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252"
+    },
+    {
+      "path": "agentspec.py",
+      "source": "sources/cli/agentspec.py",
+      "size": 100060,
+      "sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001"
+    },
+    {
+      "path": "blackboard.py",
+      "source": "sources/blackboard/blackboard.py",
+      "size": 13696,
+      "sha256": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f"
+    },
+    {
+      "path": "gate.py",
+      "source": "sources/blackboard/gate.py",
+      "size": 15567,
+      "sha256": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+    },
+    {
+      "path": "install.py",
+      "source": "sources/adapters/install.py",
+      "size": 9201,
+      "sha256": "46789196cc63a15ec40c220d1810a4602da6e4903affbadeee1df9e925ce3e7b"
+    },
+    {
+      "path": "automation_guidance.py",
+      "source": "sources/adapters/automation_guidance.py",
+      "size": 2615,
+      "sha256": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863"
+    },
+    {
+      "path": "role_mapping_template.py",
+      "source": "sources/adapters/role_mapping_template.py",
+      "size": 5176,
+      "sha256": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1"
+    },
+    {
+      "path": "verification_template.py",
+      "source": "sources/adapters/verification_template.py",
+      "size": 6814,
+      "sha256": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365"
+    },
+    {
+      "path": "template_sync.py",
+      "source": "sources/adapters/template_sync.py",
+      "size": 6938,
+      "sha256": "75280b182887961aef555e521fbc8e96df18106c60bbab98c06ee6e55cb2255d"
+    },
+    {
+      "path": "templates/AGENTS.md",
+      "source": "sources/adapters/templates/AGENTS.md",
+      "size": 1671,
+      "sha256": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6"
+    },
+    {
+      "path": "templates/CLAUDE.md",
+      "source": "sources/adapters/templates/CLAUDE.md",
+      "size": 1677,
+      "sha256": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a"
+    },
+    {
+      "path": "templates/GEMINI.md",
+      "source": "sources/adapters/templates/GEMINI.md",
+      "size": 1676,
+      "sha256": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1"
+    },
+    {
+      "path": "templates/copilot-instructions.md",
+      "source": "sources/adapters/templates/copilot-instructions.md",
+      "size": 1680,
+      "sha256": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85"
+    },
+    {
+      "path": "templates/cursor-rules.md",
+      "source": "sources/adapters/templates/cursor-rules.md",
+      "size": 1818,
+      "sha256": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3"
+    },
+    {
+      "path": "templates/README-片段.md",
+      "source": "sources/adapters/templates/README-片段.md",
+      "size": 1679,
+      "sha256": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e"
+    },
+    {
+      "path": "templates/VERIFY.md",
+      "source": "sources/adapters/templates/VERIFY.md",
+      "size": 1927,
+      "sha256": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b"
+    },
+    {
+      "path": "templates/ROLE-MAP.md",
+      "source": "sources/adapters/templates/ROLE-MAP.md",
+      "size": 1511,
+      "sha256": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892"
+    },
+    {
+      "path": "component_probe.py",
+      "source": "sources/local/component_probe.py",
+      "size": 2237,
+      "sha256": "e7b5679704ad1c6087cc50ae791461f2e87dbbda3e004a49c1c3a7c5a32df15d"
+    },
+    {
+      "path": "SOURCE-MANIFEST.json",
+      "source": "sources/SOURCE-MANIFEST.json",
+      "size": 4245,
+      "sha256": "e24f8991d3e0f84e7fdedf7dc50ab44402f6b5322337b56866b34e0aab7945c4"
+    }
+  ],
+  "runtime_verified": false
+}

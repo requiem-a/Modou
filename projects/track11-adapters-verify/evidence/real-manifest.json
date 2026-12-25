@@ -1,0 +1,106 @@
+{
+  "claude-code": {
+    "required_files": [
+      "CLAUDE.md",
+      ".agent/verify/VERIFY.md",
+      ".agent/ROLE-MAP.md",
+      ".agent/spec.md",
+      ".agent/tools/modou/agentspec.py"
+    ],
+    "install": [
+      "track3_snapshot/install.py",
+      "{target}",
+      "--install-runtime"
+    ],
+    "dry_run": [
+      "track3_snapshot/install.py",
+      "{target}",
+      "--install-runtime",
+      "--dry-run"
+    ],
+    "check": [
+      "track3_snapshot/install.py",
+      "{target}",
+      "--install-runtime",
+      "--check-updates"
+    ]
+  },
+  "codex": {
+    "required_files": [
+      "AGENTS.md",
+      ".agent/verify/VERIFY.md",
+      ".agent/ROLE-MAP.md",
+      ".agent/spec.md",
+      ".agent/tools/modou/agentspec.py"
+    ],
+    "install": [
+      "track3_snapshot/install.py",
+      "{target}",
+      "--install-runtime"
+    ],
+    "dry_run": [
+      "track3_snapshot/install.py",
+      "{target}",
+      "--install-runtime",
+      "--dry-run"
+    ],
+    "check": [
+      "track3_snapshot/install.py",
+      "{target}",
+      "--install-runtime",
+      "--check-updates"
+    ]
+  },
+  "pi": {
+    "required_files": [
+      "AGENTS.md",
+      ".agent/verify/VERIFY.md",
+      ".agent/ROLE-MAP.md",
+      ".agent/spec.md",
+      ".agent/tools/modou/agentspec.py"
+    ],
+    "install": [
+      "track3_snapshot/install.py",
+      "{target}",
+      "--install-runtime"
+    ],
+    "dry_run": [
+      "track3_snapshot/install.py",
+      "{target}",
+      "--install-runtime",
+      "--dry-run"
+    ],
+    "check": [
+      "track3_snapshot/install.py",
+      "{target}",
+      "--install-runtime",
+      "--check-updates"
+    ]
+  },
+  "cursor": {
+    "required_files": [
+      ".cursor/rules/agent.mdc",
+      ".agent/verify/VERIFY.md",
+      ".agent/ROLE-MAP.md",
+      ".agent/spec.md",
+      ".agent/tools/modou/agentspec.py"
+    ],
+    "install": [
+      "track3_snapshot/install.py",
+      "{target}",
+      "--install-runtime"
+    ],
+    "dry_run": [
+      "track3_snapshot/install.py",
+      "{target}",
+      "--install-runtime",
+      "--dry-run"
+    ],
+    "check": [
+      "track3_snapshot/install.py",
+      "{target}",
+      "--install-runtime",
+      "--check-updates"
+    ]
+  }
+}

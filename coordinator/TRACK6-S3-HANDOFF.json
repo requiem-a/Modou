@@ -1,0 +1,444 @@
+{
+  "date": "2026-12-24",
+  "stage": "track6 S2-to-S3 handoff correction",
+  "starting_head": "f3b2ca87248f4083df397368395e094b5189dacb",
+  "status": "handoff_complete_s3_still_blocked",
+  "runtime_directory": "projects/track6-demo/s2-handoff-20261224/runtime",
+  "stage_acceptance_passed": false,
+  "full_suite_runs_this_round": 0,
+  "unittest_tests_this_round": 0,
+  "source_snapshot": [
+    {
+      "path": "projects/track1-spec-core/agentspec_core.py",
+      "sha256": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252",
+      "bytes": 39674,
+      "git_head": "f3b2ca87248f4083df397368395e094b5189dacb"
+    },
+    {
+      "path": "projects/track1-spec-core/spec.md",
+      "sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+      "bytes": 29274,
+      "git_head": "f3b2ca87248f4083df397368395e094b5189dacb"
+    },
+    {
+      "path": "projects/track2-cli-enforce/agentspec.py",
+      "sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+      "bytes": 100060,
+      "git_head": "f3b2ca87248f4083df397368395e094b5189dacb"
+    },
+    {
+      "path": "projects/track4-blackboard-gate/blackboard.py",
+      "sha256": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+      "bytes": 13696,
+      "git_head": "f3b2ca87248f4083df397368395e094b5189dacb"
+    },
+    {
+      "path": "projects/track4-blackboard-gate/gate.py",
+      "sha256": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+      "bytes": 15567,
+      "git_head": "f3b2ca87248f4083df397368395e094b5189dacb"
+    },
+    {
+      "path": "projects/track3-adapters/distribution/spec.md",
+      "sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+      "bytes": 29274,
+      "git_head": "f3b2ca87248f4083df397368395e094b5189dacb"
+    },
+    {
+      "path": "projects/track3-adapters/distribution/agentspec.py",
+      "sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+      "bytes": 100060,
+      "git_head": "f3b2ca87248f4083df397368395e094b5189dacb"
+    },
+    {
+      "path": "projects/track3-adapters/automation_guidance.py",
+      "sha256": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+      "bytes": 2615,
+      "git_head": "f3b2ca87248f4083df397368395e094b5189dacb"
+    },
+    {
+      "path": "projects/track3-adapters/role_mapping_template.py",
+      "sha256": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+      "bytes": 5176,
+      "git_head": "f3b2ca87248f4083df397368395e094b5189dacb"
+    },
+    {
+      "path": "projects/track3-adapters/template_sync.py",
+      "sha256": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab",
+      "bytes": 7132,
+      "git_head": "f3b2ca87248f4083df397368395e094b5189dacb"
+    },
+    {
+      "path": "projects/track3-adapters/verification_template.py",
+      "sha256": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+      "bytes": 6814,
+      "git_head": "f3b2ca87248f4083df397368395e094b5189dacb"
+    },
+    {
+      "path": "projects/track3-adapters/install.py",
+      "sha256": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+      "bytes": 15124,
+      "git_head": "f3b2ca87248f4083df397368395e094b5189dacb"
+    },
+    {
+      "path": "projects/track3-adapters/templates/AGENTS.md",
+      "sha256": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+      "bytes": 1671,
+      "git_head": "f3b2ca87248f4083df397368395e094b5189dacb"
+    },
+    {
+      "path": "projects/track3-adapters/templates/CLAUDE.md",
+      "sha256": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+      "bytes": 1677,
+      "git_head": "f3b2ca87248f4083df397368395e094b5189dacb"
+    },
+    {
+      "path": "projects/track3-adapters/templates/GEMINI.md",
+      "sha256": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+      "bytes": 1676,
+      "git_head": "f3b2ca87248f4083df397368395e094b5189dacb"
+    },
+    {
+      "path": "projects/track3-adapters/templates/README-片段.md",
+      "sha256": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+      "bytes": 1679,
+      "git_head": "f3b2ca87248f4083df397368395e094b5189dacb"
+    },
+    {
+      "path": "projects/track3-adapters/templates/ROLE-MAP.md",
+      "sha256": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+      "bytes": 1511,
+      "git_head": "f3b2ca87248f4083df397368395e094b5189dacb"
+    },
+    {
+      "path": "projects/track3-adapters/templates/VERIFY.md",
+      "sha256": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+      "bytes": 1927,
+      "git_head": "f3b2ca87248f4083df397368395e094b5189dacb"
+    },
+    {
+      "path": "projects/track3-adapters/templates/copilot-instructions.md",
+      "sha256": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+      "bytes": 1680,
+      "git_head": "f3b2ca87248f4083df397368395e094b5189dacb"
+    },
+    {
+      "path": "projects/track3-adapters/templates/cursor-rules.md",
+      "sha256": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+      "bytes": 1818,
+      "git_head": "f3b2ca87248f4083df397368395e094b5189dacb"
+    },
+    {
+      "path": "projects/track5-integration/package/build_real.py",
+      "sha256": "b3815e589eff67aba47ad12f4bd5bf54d16155711790366dca8bcab5b5d532e5",
+      "bytes": 3311,
+      "git_head": "f3b2ca87248f4083df397368395e094b5189dacb"
+    }
+  ],
+  "runs": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/data/home/ziro-loop/coordinator/.acceptance-track6-handoff-20261224/projects/track5-integration/package/build_real.py",
+        "/data/home/ziro-loop/projects/track6-demo/s2-handoff-20261224/runtime"
+      ],
+      "cwd": ".",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_seconds": 0.018858,
+      "stdout": "assembled /data/home/ziro-loop/projects/track6-demo/s2-handoff-20261224/runtime/modou\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "modou/install.py",
+        "."
+      ],
+      "cwd": "projects/track6-demo/s2-handoff-20261224/smoke",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_seconds": 0.032592,
+      "stdout": "create: AGENTS.md\ncreate: CLAUDE.md\ncreate: GEMINI.md\ncreate: .github/copilot-instructions.md\ncreate: .cursor/rules/agent.mdc\ncreate: README.md\ncreate: .agent/verify/VERIFY.md\ncreate: .agent/ROLE-MAP.md\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-E",
+        "-s",
+        "-m",
+        "modou",
+        "init"
+      ],
+      "cwd": "projects/track6-demo/s2-handoff-20261224/smoke",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_seconds": 0.078901,
+      "stdout": "Initialized .agent layout.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-E",
+        "-s",
+        "-m",
+        "modou",
+        "assess",
+        "--trigger-kind",
+        "issue",
+        "--json"
+      ],
+      "cwd": "projects/track6-demo/s2-handoff-20261224/smoke",
+      "exit": 3,
+      "expected_exit": 3,
+      "wall_seconds": 0.064972,
+      "stdout": "{\"mode\": \"observe\", \"decision\": \"reject\", \"execution_allowed\": false}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-E",
+        "-s",
+        "-m",
+        "modou",
+        "assess",
+        "--trigger-kind",
+        "issue",
+        "--json"
+      ],
+      "cwd": "projects/track6-demo/s2-handoff-20261224/smoke",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_seconds": 0.084226,
+      "stdout": "{\"mode\": \"auto\", \"decision\": \"accept\", \"execution_allowed\": true}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-E",
+        "-s",
+        "-m",
+        "modou",
+        "session",
+        "register",
+        "主会话",
+        "--goal",
+        "G-0600",
+        "--dir",
+        "."
+      ],
+      "cwd": "projects/track6-demo/s2-handoff-20261224/smoke",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_seconds": 0.114348,
+      "stdout": "Registered session 主会话\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-E",
+        "-s",
+        "-m",
+        "modou",
+        "check",
+        "--json"
+      ],
+      "cwd": "projects/track6-demo/s2-handoff-20261224/smoke",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_seconds": 0.071395,
+      "stdout": "{\"session_count\": 1, \"task_count\": 0, \"blackboard_event_count\": 1}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-E",
+        "-s",
+        "-m",
+        "modou",
+        "report"
+      ],
+      "cwd": "projects/track6-demo/s2-handoff-20261224/smoke",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_seconds": 0.080116,
+      "stdout": "{\n  \"task_count\": 0,\n  \"task_status_counts\": {\n    \"pending\": 0,\n    \"claimed\": 0,\n    \"doing\": 0,\n    \"review\": 0,\n    \"done\": 0,\n    \"blocked\": 0\n  },\n  \"tasks\": [],\n  \"blackboard_event_count\": 1,\n  \"recent_events\": [\n    {\n      \"ts\": \"2026-12-24T14:09:21.359491Z\",\n      \"session\": \"主会话\",\n      \"type\": \"register\",\n      \"task\": null,\n      \"msg\": \"{\\\"registration\\\": {\\\"parent\\\": null, \\\"goal\\\": \\\"G-0600\\\", \\\"dir\\\": \\\".\\\", \\\"registered_at\\\": \\\"2026-12-24T14:09:21.359491Z\\\", \\\"spec_hash\\\": \\\"cef75ed1256ebcb11e6d0bf7ad9db280e1643339273d0e23b4603ee8150b47e7\\\"}}\"\n    }\n  ]\n}\n",
+      "stderr": ""
+    }
+  ],
+  "coordinator_assertion_correction": "首次封装误把无匹配规则的默认 observe 诊断预期为 would-accept；实际既有 CLI 正确返回 decision=reject、execution_allowed=false、exit=3。仅修正本次验证封装预期，未改实现或测试、未重跑该命令。",
+  "smoke_directory": "projects/track6-demo/s2-handoff-20261224/smoke",
+  "runtime_files": {
+    "modou/BUILD-MANIFEST.json": "0e0d863d492c3c993982cb0e3ab5fb61cb56e4ffda2b1ae88e01bd4a7ca62f3e",
+    "modou/__init__.py": "06174c352587b13669f16fbe7fac133158511f71d7fd3972526acab16e08d8a4",
+    "modou/__main__.py": "ec3fdfbb7a2512b8c9c6722b46f4d0e580174dbdf354733b0c608086061ed6e2",
+    "modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "modou/agentspec_core.py": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252",
+    "modou/automation_guidance.py": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+    "modou/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+    "modou/distribution/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "modou/distribution/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+    "modou/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+    "modou/install.py": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+    "modou/role_mapping_template.py": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+    "modou/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+    "modou/template_sync.py": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab",
+    "modou/templates/AGENTS.md": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+    "modou/templates/CLAUDE.md": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+    "modou/templates/GEMINI.md": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+    "modou/templates/README-片段.md": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+    "modou/templates/ROLE-MAP.md": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+    "modou/templates/VERIFY.md": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+    "modou/templates/copilot-instructions.md": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+    "modou/templates/cursor-rules.md": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+    "modou/verification_template.py": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365"
+  },
+  "runtime_untouched": true,
+  "manifest_file_count": 22,
+  "check": {
+    "session_count": 1,
+    "task_count": 0,
+    "blackboard_event_count": 1
+  },
+  "authorization_without_rules": {
+    "mode": "observe",
+    "decision": "reject",
+    "execution_allowed": false
+  },
+  "authorization_with_rule": {
+    "mode": "auto",
+    "decision": "accept",
+    "execution_allowed": true
+  },
+  "report_path": "projects/track6-demo/s2-handoff-20261224/smoke/.agent/reports/project-20261224-140921.json",
+  "report_stdout_matches_file": true,
+  "report_sha256": "575284566e8cffbc0a0241deca06437f108b87423e71ee3cfae7220893eaa989",
+  "smoke_command_count": 8,
+  "smoke_wall_seconds": 0.545408,
+  "runtime_artifact_committed": false,
+  "runtime_source_comparison": [
+    {
+      "source": "projects/track1-spec-core/agentspec_core.py",
+      "runtime": "modou/agentspec_core.py",
+      "sha256": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252"
+    },
+    {
+      "source": "projects/track1-spec-core/spec.md",
+      "runtime": "modou/spec.md",
+      "sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152"
+    },
+    {
+      "source": "projects/track2-cli-enforce/agentspec.py",
+      "runtime": "modou/agentspec.py",
+      "sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001"
+    },
+    {
+      "source": "projects/track4-blackboard-gate/blackboard.py",
+      "runtime": "modou/blackboard.py",
+      "sha256": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f"
+    },
+    {
+      "source": "projects/track4-blackboard-gate/gate.py",
+      "runtime": "modou/gate.py",
+      "sha256": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+    },
+    {
+      "source": "projects/track3-adapters/distribution/spec.md",
+      "runtime": "modou/distribution/spec.md",
+      "sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152"
+    },
+    {
+      "source": "projects/track3-adapters/distribution/agentspec.py",
+      "runtime": "modou/distribution/agentspec.py",
+      "sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001"
+    },
+    {
+      "source": "projects/track3-adapters/automation_guidance.py",
+      "runtime": "modou/automation_guidance.py",
+      "sha256": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863"
+    },
+    {
+      "source": "projects/track3-adapters/role_mapping_template.py",
+      "runtime": "modou/role_mapping_template.py",
+      "sha256": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1"
+    },
+    {
+      "source": "projects/track3-adapters/template_sync.py",
+      "runtime": "modou/template_sync.py",
+      "sha256": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab"
+    },
+    {
+      "source": "projects/track3-adapters/verification_template.py",
+      "runtime": "modou/verification_template.py",
+      "sha256": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365"
+    },
+    {
+      "source": "projects/track3-adapters/install.py",
+      "runtime": "modou/install.py",
+      "sha256": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356"
+    },
+    {
+      "source": "projects/track3-adapters/templates/AGENTS.md",
+      "runtime": "modou/templates/AGENTS.md",
+      "sha256": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6"
+    },
+    {
+      "source": "projects/track3-adapters/templates/CLAUDE.md",
+      "runtime": "modou/templates/CLAUDE.md",
+      "sha256": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a"
+    },
+    {
+      "source": "projects/track3-adapters/templates/GEMINI.md",
+      "runtime": "modou/templates/GEMINI.md",
+      "sha256": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1"
+    },
+    {
+      "source": "projects/track3-adapters/templates/README-片段.md",
+      "runtime": "modou/templates/README-片段.md",
+      "sha256": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e"
+    },
+    {
+      "source": "projects/track3-adapters/templates/ROLE-MAP.md",
+      "runtime": "modou/templates/ROLE-MAP.md",
+      "sha256": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892"
+    },
+    {
+      "source": "projects/track3-adapters/templates/VERIFY.md",
+      "runtime": "modou/templates/VERIFY.md",
+      "sha256": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b"
+    },
+    {
+      "source": "projects/track3-adapters/templates/copilot-instructions.md",
+      "runtime": "modou/templates/copilot-instructions.md",
+      "sha256": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85"
+    },
+    {
+      "source": "projects/track3-adapters/templates/cursor-rules.md",
+      "runtime": "modou/templates/cursor-rules.md",
+      "sha256": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3"
+    }
+  ],
+  "runtime_guide": "projects/track6-demo/AUTOMATION.md:76",
+  "correction_instruction": "projects/track6-demo/AUTOMATION.md:76",
+  "handoff_commit": "f6bc3c788fb7f0a64c8f7f30767da304be485f2f",
+  "correction_instruction_sha256": "a4e1b1602078ff4b7143d99622d2f0cd90c70b3e87feb6d339ca730e82ade716",
+  "commit_scope": [
+    "projects/track6-demo/AUTOMATION.md",
+    "coordinator/STATUS.md",
+    "coordinator/TRACK6-S3-HANDOFF.json"
+  ]
+}

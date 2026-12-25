@@ -17,6 +17,77 @@ class AcceptanceEvidenceTests(unittest.TestCase):
         self.assertIsNone(validate_acceptance_evidence(
             [{"cmd": "unit", "expect_contains": ""}], self.evidence))
 
+    def test_duplicate_predicates_are_conjunctive_and_share_one_evidence(self):
+        predicates = [{"cmd": "check", "expect_contains": "通过"},
+                      {"cmd": "check", "expect_exit": 0,
+                       "expect_contains": "通过"}]
+        records = [{"cmd": "check", "exit": 0, "output_tail": "检查通过"}]
+        before = copy.deepcopy((predicates, records))
+        self.assertIsNone(validate_acceptance_evidence(predicates, records))
+        self.assertEqual((predicates, records), before)
+        conflicts = (
+            ([dict(predicates[0]), dict(predicates[1], expect_contains="失败")],
+             "输出不包含"),
+            ([dict(predicates[0]), dict(predicates[1], expect_exit=1)],
+             "退出码不符合"),
+        )
+        for conflicting, message in conflicts:
+            with self.subTest(conflicting=conflicting):
+                with self.assertRaisesRegex(ValueError, message):
+                    validate_acceptance_evidence(conflicting, records)
+        self.assertEqual((predicates, records), before)
+
+    def test_revalidation_reads_updated_evidence_snapshot(self):
+        predicates = [{"cmd": "check", "expect_contains": "passed"}]
+        records = [{"cmd": "check", "exit": 1, "output_tail": "failed"}]
+        for exit_code, output, allowed in ((1, "failed", False), (0, "passed", True),
+                                           (0, "failed", False), (1, "passed", False),
+                                           (0, "passed", True)):
+            # 调用方显式选择本轮结果并就地更新快照，校验不能缓存旧结论。
+            records[0].update(exit=exit_code, output_tail=output)
+            before = copy.deepcopy((predicates, records))
+            with self.subTest(exit=exit_code, output=output):
+                if allowed:
+                    self.assertIsNone(validate_acceptance_evidence(predicates, records))
+                    self.assertIsNone(validate_task_transition(
+                        "review", "done", acceptance=predicates, evidence=records))
+                else:
+                    with self.assertRaises(ValueError):
+                        validate_acceptance_evidence(predicates, records)
+                    with self.assertRaises(ValueError):
+                        validate_task_transition("review", "done", acceptance=predicates,
+                                                 evidence=records)
+                self.assertEqual((predicates, records), before)
+
+    def test_revalidation_uses_current_acceptance_after_review_changes(self):
+        predicates = [{"cmd": "check"}]
+        records = [{"cmd": "check", "exit": 0, "output_tail": "unit passed"}]
+        cases = (
+            ({"cmd": "check"}, True),
+            ({"cmd": "check", "expect_contains": "report saved"}, False),
+            ({"cmd": "check", "expect_contains": "unit passed"}, True),
+            ({"cmd": "check", "expect_exit": 2}, False),
+            ({"cmd": "report"}, False),
+            ({"cmd": "check"}, True),
+        )
+        for changed, allowed in cases:
+            # 审查就地修改验收条件，原成功结果只在仍满足当前条件时有效。
+            predicates[0].clear()
+            predicates[0].update(changed)
+            before = copy.deepcopy((predicates, records))
+            with self.subTest(acceptance=changed):
+                if allowed:
+                    self.assertIsNone(validate_acceptance_evidence(predicates, records))
+                    self.assertIsNone(validate_task_transition(
+                        "review", "done", acceptance=predicates, evidence=records))
+                else:
+                    with self.assertRaises(ValueError):
+                        validate_acceptance_evidence(predicates, records)
+                    with self.assertRaises(ValueError):
+                        validate_task_transition("review", "done", acceptance=predicates,
+                                                 evidence=records)
+                self.assertEqual((predicates, records), before)
+
     def test_json_numeric_equality_cannot_weaken_exit_types_at_done(self):
         # Python 中 false == 0、true == 1、0.0 == 0；JSON 类型仍须严格区分。
         for expected, actual, allowed in ((0, 0, True), (1, 1, True),

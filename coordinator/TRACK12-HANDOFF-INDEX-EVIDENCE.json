@@ -1,0 +1,1232 @@
+{
+  "date": "2026-12-24",
+  "recorded_at_utc": "2026-12-24T16:37:33.763833+00:00",
+  "start_head": "f804fa8",
+  "scope": "Only review the new track12 handoff index; no target patches applied.",
+  "step0": {
+    "status_commit_refs": [
+      {
+        "commit": "0755bfb",
+        "in_head": true
+      },
+      {
+        "commit": "160c0aa",
+        "in_head": true
+      },
+      {
+        "commit": "209004f",
+        "in_head": true
+      },
+      {
+        "commit": "241fb6a",
+        "in_head": true
+      },
+      {
+        "commit": "25330ac",
+        "in_head": true
+      },
+      {
+        "commit": "2d7b32b",
+        "in_head": true
+      },
+      {
+        "commit": "3100fdf",
+        "in_head": true
+      },
+      {
+        "commit": "336141f",
+        "in_head": true
+      },
+      {
+        "commit": "33cc9f9",
+        "in_head": true
+      },
+      {
+        "commit": "39dcb4b",
+        "in_head": true
+      },
+      {
+        "commit": "408eb66",
+        "in_head": true
+      },
+      {
+        "commit": "490d1b7",
+        "in_head": true
+      },
+      {
+        "commit": "604f732",
+        "in_head": true
+      },
+      {
+        "commit": "6990710",
+        "in_head": true
+      },
+      {
+        "commit": "6d6e00a",
+        "in_head": true
+      },
+      {
+        "commit": "72bca1b",
+        "in_head": true
+      },
+      {
+        "commit": "74f01e6",
+        "in_head": true
+      },
+      {
+        "commit": "7510a82",
+        "in_head": true
+      },
+      {
+        "commit": "7f2dbc4",
+        "in_head": true
+      },
+      {
+        "commit": "8faa7e1",
+        "in_head": true
+      },
+      {
+        "commit": "90fa3e2",
+        "in_head": true
+      },
+      {
+        "commit": "9142136",
+        "in_head": true
+      },
+      {
+        "commit": "9f11197",
+        "in_head": true
+      },
+      {
+        "commit": "a1e8200",
+        "in_head": true
+      },
+      {
+        "commit": "ac6d129",
+        "in_head": true
+      },
+      {
+        "commit": "ae133b1",
+        "in_head": true
+      },
+      {
+        "commit": "af93634",
+        "in_head": true
+      },
+      {
+        "commit": "c4204a7",
+        "in_head": true
+      },
+      {
+        "commit": "c46cafd",
+        "in_head": true
+      },
+      {
+        "commit": "ca054c3",
+        "in_head": true
+      },
+      {
+        "commit": "cf4663f",
+        "in_head": true
+      },
+      {
+        "commit": "dd06ab4",
+        "in_head": true
+      },
+      {
+        "commit": "efab02a",
+        "in_head": true
+      },
+      {
+        "commit": "f3b2ca8",
+        "in_head": true
+      },
+      {
+        "commit": "f5a04ca",
+        "in_head": true
+      },
+      {
+        "commit": "ff43fcf",
+        "in_head": true
+      }
+    ],
+    "staged_paths": [],
+    "accepted_stage_awaiting_commit": false
+  },
+  "required_reading": [
+    "coordinator/STATUS.md",
+    "coordinator/ROUNDS.md tail",
+    "DECISIONS.md rulings 9-12",
+    "PLAN.md stages",
+    "projects/*/PROGRESS.md heads",
+    "supervisor.py:90-129"
+  ],
+  "queue_source_comparisons": {
+    "track5": {
+      "baseline": "coordinator/TRACK12-TRACK9-SCOPE-EVIDENCE.json queue_source_comparisons.track5.source_sha256",
+      "file_count": 15,
+      "changed_paths": [],
+      "source_sha256": {
+        "projects/track5-integration/package/__init__.py": "eb06b190e5699071e778d954033b074468a10e37cf9127c72067728939eafe36",
+        "projects/track5-integration/package/__main__.py": "8c4d5127f3a4992f8b196f4d56b71fae7ae93063a211ae9dd4a4a74128c51dbe",
+        "projects/track5-integration/package/agentspec.py": "1925761977554dae8bc8bfe377df3c091d08e3c90275dca5df2b1e17f8fb4b61",
+        "projects/track5-integration/package/build_real.py": "b3815e589eff67aba47ad12f4bd5bf54d16155711790366dca8bcab5b5d532e5",
+        "projects/track5-integration/tests/test_component_loader.py": "413b76608bcbece1e7c7dc89ddc8ca6a8b9bba94037cff7e940a152c9b44c33e",
+        "projects/track5-integration/tests/test_component_transaction.py": "d34ba737268c7bfdf6ecee1be854892fe0038c374e16047adc7a443801aba3b9",
+        "projects/track5-integration/tests/test_distribution_copy.py": "5847ee6a58c3d6097f2be9cd344daf85f8352975878ac83926645fa32a5b4753",
+        "projects/track5-integration/tests/test_dynamic_entrypoint.py": "11eb241926833f17ae8339bd53842dd1da509ecf90fdd6be606044f6e3df2670",
+        "projects/track5-integration/tests/test_executable_entry.py": "f7f02e2986d4c19a60eb4d9e0960b83ffa124da3482de6d5a4f3fbd495590592",
+        "projects/track5-integration/tests/test_package_entry.py": "079305b733360c03b2f9afb9df231767c21a64734e29a6c8afcc526dee75ddf0",
+        "projects/track5-integration/tests/test_real_distribution.py": "55319d84d47dab51ef9fb6b789844203c478512e224ebf7b0ef4fc62fcd12e15",
+        "projects/track5-integration/tests/test_workflow_integration.py": "dc6de06b2d0f144d3fe0a1842efcf26d8c4527ece30ba71d2cc5b251fb6344f2",
+        "projects/track2-cli-enforce/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "projects/track4-blackboard-gate/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "projects/track4-blackboard-gate/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+      }
+    },
+    "track6": {
+      "baseline": "coordinator/TRACK12-TRACK9-SCOPE-EVIDENCE.json queue_source_comparisons.track6.source_sha256",
+      "file_count": 10,
+      "changed_paths": [],
+      "source_sha256": {
+        "projects/track6-demo/demo/probe_s2_hierarchy.py": "316a6c7b7eccd160fbbf5ce5d06d6a33ef702bcf0f869a8d1be49a6b1226eac6",
+        "projects/track6-demo/tests/test_s2_probe_authorization.py": "87ef95fc92d7547629727faa575faea737bdb626a9042c9a1c02b41d3303ccfa",
+        "projects/track6-demo/PROGRESS.md": "df8e09cdab2aae4ae91429ca8d5f21233a55052097eeea8ed991a96558f44a02",
+        "projects/track6-demo/DEMO.md": "5ed6f2cf564462b84f14b3253e73b9031dac0e9bd22030f35370c79de40d4ab9",
+        "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/__init__.py": "06174c352587b13669f16fbe7fac133158511f71d7fd3972526acab16e08d8a4",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+        "projects/track6-demo/tests/test_demo_docs.py": "9974d9369c7e2948a1df0e6b379cd345e9c2e3c31049c9840ee26c6f19b27110",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/agentspec_core.py": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252"
+      }
+    },
+    "track10": {
+      "baseline": "coordinator/TRACK12-TRACK9-SCOPE-EVIDENCE.json queue_source_comparisons.track10.source_sha256",
+      "file_count": 7,
+      "changed_paths": [],
+      "source_sha256": {
+        "projects/track10-bootstrap/bootstrap.py": "c6e2cf82651ebabd56ff343b350daf43b1c11e34ecf78279e6bec20bef81bf9c",
+        "projects/track10-bootstrap/tests/test_bootstrap.py": "ca2a6c1be655e22023328d65ff756452688325969d9b6ebecb9576f45f247efa",
+        "projects/track10-bootstrap/BOOTSTRAP.md": "55270f8104c99a33790f23d652f8ce90a792d730a6c8cfadc46f908dd0206cb1",
+        "projects/track10-bootstrap/DELIVERY.md": "4ea093d3240d964141175f2244bdbfcdbdda251053ddb853bbf4dfa3e4805cff",
+        "projects/track10-bootstrap/SPEC.md": "b786eb98f24ab42bcd8c89a55bab44a2035bfb814a2bcc6a2ad020936a19270d",
+        "projects/track10-bootstrap/CONTRACT.md": "2a6c2757fd19f9f3c69b5cf3208a5ee6ca687a5d3dfdea799a1145f3ab39f693",
+        "projects/track10-bootstrap/DECISIONS.md": "715ad9e82d831f61e0cce9306edcc44fb0efea45582d5eaafdb03279748e38d2"
+      }
+    }
+  },
+  "root_instance": {
+    "file_count": 9,
+    "changed_paths": [],
+    "shared_lock_exists": false,
+    "sha256": {
+      "blackboard.head": "cce51eec6e40825f89975a3766ce58004d562043b85ec0d3013e70f61c36068d",
+      "blackboard.jsonl": "a76e1bdfc9cff1caa7b8a302cc2cf680978717f2575518f9fa0871855ef67ae5",
+      "bootstrap.json": "37c3083806f4a29eb28dfbff0c437a35413f22ef92d1974a3788f23114c96649",
+      "reports/G-0010-20261224-132519.json": "2df4fdd1353870a03d03e00c56b3eeb000c16a74ecf1ab3111b3b63443fff1e7",
+      "sessions.json": "9ed630a0b730a0b8c17e6b672c678e7deee252ac1e5e67c7d223be48c86267ca",
+      "spec.md": "b9dc9a1f7020b9eea2e1ccde0d3f2b9cb8383f9e13270b988c08f7ece6f003b3",
+      "tasks/G-0010.json": "8008413368ff0afce93102bbe23d979a86b5e6d57cca9604081e13cf5f39e2af",
+      "tasks/T-1000.json": "4717c1aaf8824eec1c72390ab2aaf9dfe6157c92cae08a495698b4badef9538f",
+      "tasks/T-1001.json": "8c8fd2d3f6084f5c21f7a75c10fc7f81457988e982b2f44fd883f532f8e70feb"
+    }
+  },
+  "track6_project_modou_exists": false,
+  "index_review": {
+    "track_count": 12,
+    "patch_count": 8,
+    "candidate_removed_methods": 161,
+    "target_written_by_this_review": false,
+    "patch_evaluation": "Pure in-memory hunk reconstruction and AST comparison; no code executed from candidates.",
+    "records": [
+      {
+        "track": "track1",
+        "declared_candidate_removed_methods": 57,
+        "decision": "candidate_patch",
+        "patch_sha256_matches": true,
+        "files": [
+          {
+            "path": "projects/track1-spec-core/tests/test_rule_executor_documentation.py",
+            "source_sha256": "0fcd0fb5df75e77249d8008f24c75253824b4789e66e4ecf547ac44a2b8de511",
+            "raw_patch_deletes_file": false,
+            "removed_method_count": 57,
+            "removed_methods": [
+              {
+                "id": "RuleExecutorDocumentationTests.test_backticks_in_fence_info_do_not_hide_visible_mapping",
+                "line": 380
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_comment_removal_cannot_create_fence_openers",
+                "line": 500
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_comment_removal_cannot_create_inline_code_delimiters",
+                "line": 344
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_comment_removal_cannot_create_pre_openers",
+                "line": 517
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_comment_removal_cannot_create_rule_heading_markers",
+                "line": 478
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_comment_removal_cannot_create_table_row_starts",
+                "line": 532
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_comment_removal_cannot_make_invalid_fence_valid",
+                "line": 400
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_comment_removal_preserves_following_visible_mapping",
+                "line": 352
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_commented_fence_openers_do_not_hide_visible_mapping",
+                "line": 223
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_commented_pre_openers_do_not_hide_visible_mapping",
+                "line": 242
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_commented_pseudo_rows_do_not_pollute_real_mapping",
+                "line": 543
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_comments_after_pre_closers_cannot_supply_rule_mapping",
+                "line": 417
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_comments_inside_real_heading_content_preserve_identity",
+                "line": 489
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_escaped_comment_openers_do_not_hide_visible_mapping",
+                "line": 359
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_even_backslashes_preserve_real_comment_openers",
+                "line": 370
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_fence_closing_requires_same_marker_and_not_shorter",
+                "line": 76
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_fence_info_comment_markers_do_not_hide_visible_mapping",
+                "line": 212
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_fence_info_validation_preserves_comments_and_valid_fences",
+                "line": 386
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_fenced_examples_do_not_count_as_rule_headings_or_tables",
+                "line": 61
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_following_sections_cannot_supply_rule_table",
+                "line": 136
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_following_sections_do_not_pollute_valid_rule_table",
+                "line": 143
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_form_feed_pre_openers_cannot_supply_rule_mapping",
+                "line": 597
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_form_feed_pre_openers_preserve_following_mapping",
+                "line": 607
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_html_comments_cannot_supply_or_pollute_rule_table",
+                "line": 190
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_incomplete_pre_closers_cannot_expose_hidden_mapping",
+                "line": 275
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_indented_code_cannot_supply_rule_table",
+                "line": 151
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_indented_comment_closers_still_end_existing_comments",
+                "line": 295
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_indented_comment_markers_do_not_hide_visible_mapping",
+                "line": 285
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_indented_rule_headings_still_enforce_uniqueness",
+                "line": 313
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_intact_rule_table_allows_surrounding_prose_and_examples",
+                "line": 177
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_invalid_fence_comments_still_hide_only_commented_mapping",
+                "line": 407
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_invalid_pre_closers_preserve_hidden_and_visible_mapping",
+                "line": 584
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_missing_duplicate_heading_or_wrong_input_rejected",
+                "line": 45
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_multiline_pre_closers_restore_visible_mapping",
+                "line": 265
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_multiline_pre_openers_hide_only_example_mapping",
+                "line": 248
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_non_html_whitespace_cannot_close_pre_blocks",
+                "line": 575
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_non_newline_separators_cannot_supply_rule_mapping",
+                "line": 556
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_non_newline_separators_preserve_literal_surrounding_text",
+                "line": 565
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_pre_attributes_comment_markers_do_not_hide_visible_mapping",
+                "line": 229
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_pre_closer_tails_preserve_literal_code_and_closed_comments",
+                "line": 429
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_pre_name_prefixes_do_not_hide_visible_mapping",
+                "line": 259
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_preformatted_html_cannot_supply_rule_table",
+                "line": 183
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_rule_heading_closing_hashes_preserve_identity_and_uniqueness",
+                "line": 457
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_rule_heading_hashes_in_title_do_not_count_as_closing_hashes",
+                "line": 469
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_rule_heading_marker_allows_space_and_tab_separators",
+                "line": 436
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_rule_heading_marker_requires_ascii_space_or_tab",
+                "line": 448
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_rule_heading_recognizes_markdown_indentation",
+                "line": 302
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_rule_section_requires_exact_level_two_heading",
+                "line": 51
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_rule_table_rows_cannot_be_stitched_across_blocks",
+                "line": 167
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_single_line_code_spans_do_not_open_html_comments",
+                "line": 324
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_synthetic_fences_cannot_hide_duplicate_rule_headings",
+                "line": 508
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_synthetic_pre_tags_cannot_hide_duplicate_rule_headings",
+                "line": 524
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_trailing_fence_closer_at_eof_with_different_line_endings",
+                "line": 116
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_unclosed_fence_cannot_hide_missing_rule_table",
+                "line": 92
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_unpaired_or_escaped_backticks_do_not_hide_real_comments",
+                "line": 335
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_visible_table_indentation_and_indented_examples",
+                "line": 159
+              },
+              {
+                "id": "RuleExecutorDocumentationTests.test_wrong_header_and_unrelated_sections",
+                "line": 130
+              }
+            ],
+            "added_methods": [],
+            "preserved_methods_changed": []
+          }
+        ],
+        "removed_method_count": 57,
+        "count_matches_index": true
+      },
+      {
+        "track": "track2",
+        "declared_candidate_removed_methods": 2,
+        "decision": "candidate_patch",
+        "evidence_sha256_matches": true,
+        "patch_sha256_matches": true,
+        "files": [
+          {
+            "path": "projects/track2-cli-enforce/tests/test_report.py",
+            "source_sha256": "cdaa923464950f8c5df896dc3ecb4379899b263d62c1df7657738e95aeacf8cf",
+            "raw_patch_deletes_file": false,
+            "removed_method_count": 2,
+            "removed_methods": [
+              {
+                "id": "ProgressReportTests.test_report_includes_every_event_when_history_has_exactly_twenty",
+                "line": 356
+              },
+              {
+                "id": "ProgressReportTests.test_report_keeps_all_events_when_history_has_nineteen",
+                "line": 382
+              }
+            ],
+            "added_methods": [],
+            "preserved_methods_changed": []
+          }
+        ],
+        "removed_method_count": 2,
+        "count_matches_index": true
+      },
+      {
+        "track": "track3",
+        "declared_candidate_removed_methods": 9,
+        "decision": "candidate_patch",
+        "evidence_sha256_matches": true,
+        "patch_sha256_matches": true,
+        "files": [
+          {
+            "path": "projects/track3-adapters/tests/test_readme.py",
+            "source_sha256": "dee82adecb65aa3d5f3da81794ede311785915f4a480427d46887a89a24e79c0",
+            "raw_patch_deletes_file": true,
+            "removed_method_count": 7,
+            "removed_methods": [
+              {
+                "id": "ReadmeTests.test_conflicting_managed_source_hardlinks_are_documented",
+                "line": 78
+              },
+              {
+                "id": "ReadmeTests.test_documented_workflow_and_exit_contract_are_present",
+                "line": 9
+              },
+              {
+                "id": "ReadmeTests.test_hardlink_merge_behavior_is_documented",
+                "line": 60
+              },
+              {
+                "id": "ReadmeTests.test_independent_template_links_resolve_to_existing_files",
+                "line": 43
+              },
+              {
+                "id": "ReadmeTests.test_install_targets_match_installer_mapping",
+                "line": 28
+              },
+              {
+                "id": "ReadmeTests.test_recovery_documentation_preserves_verified_limits",
+                "line": 50
+              },
+              {
+                "id": "ReadmeTests.test_source_sync_hardlink_alias_behavior_is_documented",
+                "line": 74
+              }
+            ],
+            "added_methods": [],
+            "preserved_methods_changed": []
+          },
+          {
+            "path": "projects/track3-adapters/tests/test_templates.py",
+            "source_sha256": "70367c1ddc0951219e9f117086b8b237c09833b7ab163a8819721717165a7447",
+            "raw_patch_deletes_file": true,
+            "removed_method_count": 1,
+            "removed_methods": [
+              {
+                "id": "TemplateTests.test_all_entry_templates_reference_spec_and_registration",
+                "line": 10
+              }
+            ],
+            "added_methods": [],
+            "preserved_methods_changed": []
+          },
+          {
+            "path": "projects/track3-adapters/tests/test_progress.py",
+            "source_sha256": "58e78c12687808855d148a64aa44fd38f4309943a493ed732ea18d4c291dfd28",
+            "raw_patch_deletes_file": false,
+            "removed_method_count": 1,
+            "removed_methods": [
+              {
+                "id": "ProgressTests.test_module_summary_counts_match_managed_template_mappings",
+                "line": 14
+              }
+            ],
+            "added_methods": [],
+            "preserved_methods_changed": []
+          }
+        ],
+        "removed_method_count": 9,
+        "count_matches_index": true
+      },
+      {
+        "track": "track4",
+        "declared_candidate_removed_methods": 6,
+        "decision": "candidate_patch",
+        "evidence_sha256_matches": true,
+        "patch_sha256_matches": true,
+        "files": [
+          {
+            "path": "projects/track4-blackboard-gate/tests/test_delivery_audit.py",
+            "source_sha256": "e49f6d5f7a43b649e6cb6b352d54494e109598714c9645f4c122ffbcafb2a76c",
+            "raw_patch_deletes_file": false,
+            "removed_method_count": 6,
+            "removed_methods": [
+              {
+                "id": "DeliveryAuditTests.test_final_recovery_then_late_fields_unknowns_interrupt_preserve_history",
+                "line": 2192
+              },
+              {
+                "id": "DeliveryAuditTests.test_late_fields_recovery_then_payload_failure_interrupt_clears_mismatch",
+                "line": 2226
+              },
+              {
+                "id": "DeliveryAuditTests.test_late_invalid_fields_then_valid_recovery_still_reject_interrupt",
+                "line": 1662
+              },
+              {
+                "id": "DeliveryAuditTests.test_late_nonobject_and_invalid_fields_after_recovery_keep_order",
+                "line": 1632
+              },
+              {
+                "id": "DeliveryAuditTests.test_repeated_field_errors_then_recovery_interrupt_without_mismatch",
+                "line": 1713
+              },
+              {
+                "id": "DeliveryAuditTests.test_valid_recovery_then_late_payload_error_and_unknown_keep_order",
+                "line": 1606
+              }
+            ],
+            "added_methods": [],
+            "preserved_methods_changed": []
+          }
+        ],
+        "removed_method_count": 6,
+        "count_matches_index": true
+      },
+      {
+        "track": "track5",
+        "declared_candidate_removed_methods": 4,
+        "decision": "candidate_patch",
+        "evidence_sha256_matches": true,
+        "patch_sha256_matches": true,
+        "files": [
+          {
+            "path": "projects/track5-integration/tests/test_executable_entry.py",
+            "source_sha256": "f7f02e2986d4c19a60eb4d9e0960b83ffa124da3482de6d5a4f3fbd495590592",
+            "raw_patch_deletes_file": false,
+            "removed_method_count": 4,
+            "removed_methods": [
+              {
+                "id": "ExecutableEntryTests.test_executable_accepts_explicit_current_directory_component_paths",
+                "line": 74
+              },
+              {
+                "id": "ExecutableEntryTests.test_executable_accepts_mixed_local_component_path_forms",
+                "line": 84
+              },
+              {
+                "id": "ExecutableEntryTests.test_project_root_spellings_share_rejection_stderr",
+                "line": 1145
+              },
+              {
+                "id": "ExecutableEntryTests.test_project_root_trailing_separator_component_paths_are_rejected",
+                "line": 1123
+              }
+            ],
+            "added_methods": [],
+            "preserved_methods_changed": []
+          }
+        ],
+        "removed_method_count": 4,
+        "count_matches_index": true
+      },
+      {
+        "track": "track6",
+        "declared_candidate_removed_methods": 4,
+        "decision": "candidate_patch",
+        "evidence_sha256_matches": true,
+        "patch_sha256_matches": true,
+        "files": [
+          {
+            "path": "projects/track6-demo/tests/test_demo_docs.py",
+            "source_sha256": "9974d9369c7e2948a1df0e6b379cd345e9c2e3c31049c9840ee26c6f19b27110",
+            "raw_patch_deletes_file": false,
+            "removed_method_count": 4,
+            "removed_methods": [
+              {
+                "id": "DemoDocumentationTests.test_documented_authorization_modes_match_router",
+                "line": 69
+              },
+              {
+                "id": "DemoDocumentationTests.test_documented_boundaries_match_return_object_storage",
+                "line": 88
+              },
+              {
+                "id": "DemoDocumentationTests.test_documented_delivery_scope_matches_task_hierarchy",
+                "line": 107
+              },
+              {
+                "id": "DemoDocumentationTests.test_shell_commands_match_supported_test_entries",
+                "line": 323
+              }
+            ],
+            "added_methods": [],
+            "preserved_methods_changed": []
+          }
+        ],
+        "removed_method_count": 4,
+        "count_matches_index": true
+      },
+      {
+        "track": "track7",
+        "declared_candidate_removed_methods": 8,
+        "decision": "candidate_patch",
+        "evidence_sha256_matches": true,
+        "patch_sha256_matches": true,
+        "files": [
+          {
+            "path": "projects/track7-control-plane/tests/test_error_classifier.py",
+            "source_sha256": "8ddbdeaf77b189900408ff3c8bbce84454c0854e6d8536e8c2deb9c1743357ad",
+            "raw_patch_deletes_file": false,
+            "removed_method_count": 8,
+            "removed_methods": [
+              {
+                "id": "ErrorClassifierTests.test_auth_error_is_not_retryable",
+                "line": 69
+              },
+              {
+                "id": "ErrorClassifierTests.test_boolean_status_does_not_reach_range_check",
+                "line": 140
+              },
+              {
+                "id": "ErrorClassifierTests.test_conflict_is_not_retryable",
+                "line": 81
+              },
+              {
+                "id": "ErrorClassifierTests.test_known_statuses_have_structured_categories",
+                "line": 36
+              },
+              {
+                "id": "ErrorClassifierTests.test_last_client_error_before_server_boundary_is_not_retryable",
+                "line": 65
+              },
+              {
+                "id": "ErrorClassifierTests.test_success_range_boundaries_have_complete_non_retryable_results",
+                "line": 126
+              },
+              {
+                "id": "ErrorClassifierTests.test_timeout_is_retryable",
+                "line": 78
+              },
+              {
+                "id": "ErrorClassifierTests.test_unauthorized_error_has_complete_non_retryable_result",
+                "line": 72
+              }
+            ],
+            "added_methods": [],
+            "preserved_methods_changed": []
+          }
+        ],
+        "removed_method_count": 8,
+        "count_matches_index": true
+      },
+      {
+        "track": "track8",
+        "declared_candidate_removed_methods": 71,
+        "decision": "candidate_patch",
+        "evidence_sha256_matches": true,
+        "patch_sha256_matches": true,
+        "files": [
+          {
+            "path": "projects/track8-docs/tests/test_adapters_guide.py",
+            "source_sha256": "96cbe32e3ac09309b07223e49644f5fafe6fe1f2afdaed4e0dd45eec6dd43f75",
+            "raw_patch_deletes_file": false,
+            "removed_method_count": 71,
+            "removed_methods": [
+              {
+                "id": "AdapterGuideTests.test_adapter_table_accepts_extra_cell_padding_spaces",
+                "line": 28
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_bidi_isolates_inside_project_entries",
+                "line": 214
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_bidi_isolates_inside_references",
+                "line": 229
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_bidi_overrides_inside_project_entries",
+                "line": 184
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_bidi_overrides_inside_references",
+                "line": 199
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_bom_inside_project_entries",
+                "line": 154
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_bom_inside_references",
+                "line": 169
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_combining_marks_inside_project_entries",
+                "line": 244
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_combining_marks_inside_references",
+                "line": 259
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_compatibility_characters_in_project_entries",
+                "line": 329
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_compatibility_characters_in_references",
+                "line": 344
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_fullwidth_ascii_in_project_entries",
+                "line": 299
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_fullwidth_ascii_in_references",
+                "line": 314
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_mixed_script_homoglyphs_in_file_entries",
+                "line": 274
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_mixed_script_homoglyphs_in_references",
+                "line": 284
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_next_line_controls_in_entries_and_references",
+                "line": 471
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_nonbreaking_spaces_inside_entries",
+                "line": 94
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_nonbreaking_spaces_inside_references",
+                "line": 109
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_nul_in_project_entries",
+                "line": 486
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_nul_in_references",
+                "line": 496
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_other_c0_controls_in_entries_and_references",
+                "line": 511
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_repeated_internal_spaces_in_entries",
+                "line": 34
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_repeated_internal_spaces_in_references",
+                "line": 49
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_soft_hyphens_inside_project_entries",
+                "line": 359
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_soft_hyphens_inside_references",
+                "line": 374
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_tabs_inside_project_entries",
+                "line": 64
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_tabs_inside_references",
+                "line": 79
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_unicode_line_separators_in_entries_and_references",
+                "line": 419
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_unicode_paragraph_separators_in_entries_and_references",
+                "line": 437
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_variation_selectors_inside_project_entries",
+                "line": 389
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_variation_selectors_inside_references",
+                "line": 404
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_vertical_controls_in_entries_and_references",
+                "line": 455
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_zero_width_spaces_inside_entries",
+                "line": 124
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rejects_zero_width_spaces_inside_references",
+                "line": 139
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rows_with_leading_space_are_rejected",
+                "line": 16
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_rows_with_trailing_space_are_rejected",
+                "line": 22
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_separator_accepts_alignment_and_rejects_bad_colons",
+                "line": 1071
+              },
+              {
+                "id": "AdapterGuideTests.test_adapter_table_separator_requires_at_least_three_hyphens_per_column",
+                "line": 1079
+              },
+              {
+                "id": "AdapterGuideTests.test_agent_rows_reject_extra_columns",
+                "line": 1037
+              },
+              {
+                "id": "AdapterGuideTests.test_agent_rows_require_both_outer_pipes",
+                "line": 1052
+              },
+              {
+                "id": "AdapterGuideTests.test_claude_example_must_be_a_complete_markdown_code_block",
+                "line": 714
+              },
+              {
+                "id": "AdapterGuideTests.test_claude_example_rejects_duplicate_spec_reference_line",
+                "line": 869
+              },
+              {
+                "id": "AdapterGuideTests.test_drifted_duplicate_entry_examples_are_rejected",
+                "line": 758
+              },
+              {
+                "id": "AdapterGuideTests.test_each_agent_project_entry_mapping_rejects_extra_text",
+                "line": 951
+              },
+              {
+                "id": "AdapterGuideTests.test_each_agent_reference_mapping_rejects_extra_text",
+                "line": 655
+              },
+              {
+                "id": "AdapterGuideTests.test_each_agent_reference_rejects_unpaired_backticks",
+                "line": 688
+              },
+              {
+                "id": "AdapterGuideTests.test_each_agent_reference_requires_single_inline_code_span",
+                "line": 671
+              },
+              {
+                "id": "AdapterGuideTests.test_each_entry_example_accepts_cr_only_internal_lines",
+                "line": 594
+              },
+              {
+                "id": "AdapterGuideTests.test_each_entry_example_accepts_mixed_cr_lf_and_crlf",
+                "line": 582
+              },
+              {
+                "id": "AdapterGuideTests.test_empty_or_whitespace_guide_is_rejected",
+                "line": 10
+              },
+              {
+                "id": "AdapterGuideTests.test_entry_examples_reject_extra_blank_or_explanatory_lines",
+                "line": 894
+              },
+              {
+                "id": "AdapterGuideTests.test_entry_examples_reject_fence_whitespace",
+                "line": 802
+              },
+              {
+                "id": "AdapterGuideTests.test_entry_examples_reject_fences_with_extra_backticks",
+                "line": 783
+              },
+              {
+                "id": "AdapterGuideTests.test_entry_examples_reject_indented_content_lines",
+                "line": 841
+              },
+              {
+                "id": "AdapterGuideTests.test_entry_examples_reject_indented_fences",
+                "line": 822
+              },
+              {
+                "id": "AdapterGuideTests.test_entry_examples_reject_tab_indented_content",
+                "line": 856
+              },
+              {
+                "id": "AdapterGuideTests.test_entry_examples_reject_trailing_content_whitespace",
+                "line": 919
+              },
+              {
+                "id": "AdapterGuideTests.test_entry_examples_reject_whitespace_only_content_lines",
+                "line": 907
+              },
+              {
+                "id": "AdapterGuideTests.test_entry_examples_with_crlf_body_and_closing_fences_pass",
+                "line": 571
+              },
+              {
+                "id": "AdapterGuideTests.test_guide_with_cr_line_endings_passes",
+                "line": 552
+              },
+              {
+                "id": "AdapterGuideTests.test_guide_with_crlf_line_endings_passes",
+                "line": 548
+              },
+              {
+                "id": "AdapterGuideTests.test_guide_with_mixed_cr_lf_and_crlf_passes",
+                "line": 556
+              },
+              {
+                "id": "AdapterGuideTests.test_guide_with_mixed_lf_and_crlf_line_endings_passes",
+                "line": 561
+              },
+              {
+                "id": "AdapterGuideTests.test_guide_without_final_crlf_or_cr_terminator_passes",
+                "line": 540
+              },
+              {
+                "id": "AdapterGuideTests.test_guide_without_final_newline_passes",
+                "line": 536
+              },
+              {
+                "id": "AdapterGuideTests.test_project_and_reference_cells_reject_unpaired_backticks",
+                "line": 988
+              },
+              {
+                "id": "AdapterGuideTests.test_project_and_reference_cells_require_single_inline_code_spans",
+                "line": 973
+              },
+              {
+                "id": "AdapterGuideTests.test_shared_example_must_be_a_complete_markdown_code_block",
+                "line": 734
+              },
+              {
+                "id": "AdapterGuideTests.test_shared_example_rejects_duplicate_instruction_line",
+                "line": 876
+              },
+              {
+                "id": "AdapterGuideTests.test_shared_example_with_mixed_lf_and_crlf_passes",
+                "line": 566
+              },
+              {
+                "id": "AdapterGuideTests.test_unclosed_duplicate_examples_do_not_consume_later_fences",
+                "line": 770
+              }
+            ],
+            "added_methods": [],
+            "preserved_methods_changed": []
+          }
+        ],
+        "removed_method_count": 71,
+        "count_matches_index": true
+      },
+      {
+        "track": "track9",
+        "declared_candidate_removed_methods": 0,
+        "decision": "retain_core_tests",
+        "evidence_sha256_matches": true
+      },
+      {
+        "track": "track10",
+        "declared_candidate_removed_methods": 0,
+        "decision": "retain_core_tests",
+        "evidence_sha256_matches": true
+      },
+      {
+        "track": "track11",
+        "declared_candidate_removed_methods": 0,
+        "decision": "retain_core_tests",
+        "evidence_sha256_matches": true
+      },
+      {
+        "track": "track13",
+        "declared_candidate_removed_methods": 0,
+        "decision": "retain_core_tests",
+        "evidence_sha256_matches": true
+      }
+    ],
+    "raw_patch_deletes_files": [
+      "projects/track3-adapters/tests/test_readme.py",
+      "projects/track3-adapters/tests/test_templates.py"
+    ]
+  },
+  "track3_gate": {
+    "manifest_target_written": false,
+    "still_present_count": 9,
+    "still_present": [
+      {
+        "id": "test_progress.ProgressTests.test_module_summary_counts_match_managed_template_mappings",
+        "path": "projects/track3-adapters/tests/test_progress.py",
+        "line": 14
+      },
+      {
+        "id": "test_readme.ReadmeTests.test_conflicting_managed_source_hardlinks_are_documented",
+        "path": "projects/track3-adapters/tests/test_readme.py",
+        "line": 78
+      },
+      {
+        "id": "test_readme.ReadmeTests.test_documented_workflow_and_exit_contract_are_present",
+        "path": "projects/track3-adapters/tests/test_readme.py",
+        "line": 9
+      },
+      {
+        "id": "test_readme.ReadmeTests.test_hardlink_merge_behavior_is_documented",
+        "path": "projects/track3-adapters/tests/test_readme.py",
+        "line": 60
+      },
+      {
+        "id": "test_readme.ReadmeTests.test_independent_template_links_resolve_to_existing_files",
+        "path": "projects/track3-adapters/tests/test_readme.py",
+        "line": 43
+      },
+      {
+        "id": "test_readme.ReadmeTests.test_install_targets_match_installer_mapping",
+        "path": "projects/track3-adapters/tests/test_readme.py",
+        "line": 28
+      },
+      {
+        "id": "test_readme.ReadmeTests.test_recovery_documentation_preserves_verified_limits",
+        "path": "projects/track3-adapters/tests/test_readme.py",
+        "line": 50
+      },
+      {
+        "id": "test_readme.ReadmeTests.test_source_sync_hardlink_alias_behavior_is_documented",
+        "path": "projects/track3-adapters/tests/test_readme.py",
+        "line": 74
+      },
+      {
+        "id": "test_templates.TemplateTests.test_all_entry_templates_reference_spec_and_registration",
+        "path": "projects/track3-adapters/tests/test_templates.py",
+        "line": 10
+      }
+    ],
+    "target_tests_diff": []
+  },
+  "findings": [
+    "Index counts and fixed hashes match; eight patches are candidates totaling 161 methods.",
+    "No stage acceptance: the original track3 nine methods remain present and tests have no HEAD diff.",
+    "CLEANUP-DELIVERY.md:30-34 and PROGRESS.md:13 transfer patch application to the main session; existing AUTOMATION.md:88-103 already prohibits that.",
+    "Raw track3 candidate deletes two files; AUTOMATION.md:92 already requires preserving file shells. Do not apply the raw candidate.",
+    "Local evidence-summary positive/negative tests passed; these do not establish cleanup or stage readiness."
+  ],
+  "instruction_deduplication": {
+    "existing": "projects/track12-e2e-tests/AUTOMATION.md:88-103",
+    "new_instruction_appended": false,
+    "reason": "Existing actual-delivery, execution responsibility, file-preservation and scope instructions fully cover the new index."
+  },
+  "source_sha256_before": {
+    "projects/track1-spec-core/tests/test_rule_executor_documentation.py": "0fcd0fb5df75e77249d8008f24c75253824b4789e66e4ecf547ac44a2b8de511",
+    "projects/track12-e2e-tests/AUTOMATION.md": "2309f3318ec66952211f0558964e1a1cbb230f656fdf78081252cf1cd842c832",
+    "projects/track12-e2e-tests/CLEANUP-DELIVERY.md": "4ed309b5e6d1156902e1016ec8173eef9cece5928eec5f34ede3685c938cbd6f",
+    "projects/track12-e2e-tests/PROGRESS.md": "aad8cc2b9bd4436b43ea324f8097db50a29796b4c7070ae8ec6cd532a5f9d4fe",
+    "projects/track12-e2e-tests/cleanup-delivery.json": "fc29bf290f9fa9e5984767df0e8a64520b7b844f4684c17f56e38f4ec11f6777",
+    "projects/track12-e2e-tests/cleanup_evidence.py": "102b89e157ede211e37500f540db7a0c72b397cc36ebedcaef0d363d0ad9d2ea",
+    "projects/track12-e2e-tests/tests/test_cleanup_evidence.py": "3978e937ab7b783df06f1225ea34ff133118dab7d6b95e13cb6814732c874458",
+    "projects/track12-e2e-tests/track3-cleanup-manifest.json": "5740a2f064951786030f3f7a07d67730dd307ba681b63f0f325021bc3df86a61",
+    "projects/track2-cli-enforce/tests/test_report.py": "cdaa923464950f8c5df896dc3ecb4379899b263d62c1df7657738e95aeacf8cf",
+    "projects/track3-adapters/tests/test_progress.py": "58e78c12687808855d148a64aa44fd38f4309943a493ed732ea18d4c291dfd28",
+    "projects/track3-adapters/tests/test_readme.py": "dee82adecb65aa3d5f3da81794ede311785915f4a480427d46887a89a24e79c0",
+    "projects/track3-adapters/tests/test_templates.py": "70367c1ddc0951219e9f117086b8b237c09833b7ab163a8819721717165a7447",
+    "projects/track4-blackboard-gate/tests/test_delivery_audit.py": "e49f6d5f7a43b649e6cb6b352d54494e109598714c9645f4c122ffbcafb2a76c",
+    "projects/track5-integration/tests/test_executable_entry.py": "f7f02e2986d4c19a60eb4d9e0960b83ffa124da3482de6d5a4f3fbd495590592",
+    "projects/track6-demo/tests/test_demo_docs.py": "9974d9369c7e2948a1df0e6b379cd345e9c2e3c31049c9840ee26c6f19b27110",
+    "projects/track7-control-plane/tests/test_error_classifier.py": "8ddbdeaf77b189900408ff3c8bbce84454c0854e6d8536e8c2deb9c1743357ad",
+    "projects/track8-docs/tests/test_adapters_guide.py": "96cbe32e3ac09309b07223e49644f5fafe6fe1f2afdaed4e0dd45eec6dd43f75"
+  },
+  "targeted_tests": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_cleanup_evidence.CleanupEvidenceTests.test_generates_comparable_cleanup_evidence",
+      "test_cleanup_evidence.CleanupEvidenceTests.test_empty_discovery_cannot_claim_cleanup_success"
+    ],
+    "cwd": "projects/track12-e2e-tests/tests",
+    "exit": 0,
+    "wall_seconds": 0.071199,
+    "unittest_count": 2,
+    "unittest_seconds": 0.029,
+    "stdout": "",
+    "stderr": "test_generates_comparable_cleanup_evidence (test_cleanup_evidence.CleanupEvidenceTests.test_generates_comparable_cleanup_evidence) ... ok\ntest_empty_discovery_cannot_claim_cleanup_success (test_cleanup_evidence.CleanupEvidenceTests.test_empty_discovery_cannot_claim_cleanup_success) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.029s\n\nOK\n",
+    "scope": "Two existing local evidence-summary positive/negative tests; does not run or validate target track cleanup."
+  },
+  "full_suite_runs": 0,
+  "new_stage_acceptance": false,
+  "stage_acceptance_commit": null,
+  "track12_status": "BLOCKED",
+  "coordinator_edited_track_code_or_tests": false,
+  "new_work_assigned_to_frozen_tracks": false,
+  "source_sha256_after": {
+    "projects/track1-spec-core/tests/test_rule_executor_documentation.py": "0fcd0fb5df75e77249d8008f24c75253824b4789e66e4ecf547ac44a2b8de511",
+    "projects/track12-e2e-tests/AUTOMATION.md": "2309f3318ec66952211f0558964e1a1cbb230f656fdf78081252cf1cd842c832",
+    "projects/track12-e2e-tests/CLEANUP-DELIVERY.md": "4ed309b5e6d1156902e1016ec8173eef9cece5928eec5f34ede3685c938cbd6f",
+    "projects/track12-e2e-tests/PROGRESS.md": "aad8cc2b9bd4436b43ea324f8097db50a29796b4c7070ae8ec6cd532a5f9d4fe",
+    "projects/track12-e2e-tests/cleanup-delivery.json": "fc29bf290f9fa9e5984767df0e8a64520b7b844f4684c17f56e38f4ec11f6777",
+    "projects/track12-e2e-tests/cleanup_evidence.py": "102b89e157ede211e37500f540db7a0c72b397cc36ebedcaef0d363d0ad9d2ea",
+    "projects/track12-e2e-tests/tests/test_cleanup_evidence.py": "3978e937ab7b783df06f1225ea34ff133118dab7d6b95e13cb6814732c874458",
+    "projects/track12-e2e-tests/track3-cleanup-manifest.json": "5740a2f064951786030f3f7a07d67730dd307ba681b63f0f325021bc3df86a61",
+    "projects/track2-cli-enforce/tests/test_report.py": "cdaa923464950f8c5df896dc3ecb4379899b263d62c1df7657738e95aeacf8cf",
+    "projects/track3-adapters/tests/test_progress.py": "58e78c12687808855d148a64aa44fd38f4309943a493ed732ea18d4c291dfd28",
+    "projects/track3-adapters/tests/test_readme.py": "dee82adecb65aa3d5f3da81794ede311785915f4a480427d46887a89a24e79c0",
+    "projects/track3-adapters/tests/test_templates.py": "70367c1ddc0951219e9f117086b8b237c09833b7ab163a8819721717165a7447",
+    "projects/track4-blackboard-gate/tests/test_delivery_audit.py": "e49f6d5f7a43b649e6cb6b352d54494e109598714c9645f4c122ffbcafb2a76c",
+    "projects/track5-integration/tests/test_executable_entry.py": "f7f02e2986d4c19a60eb4d9e0960b83ffa124da3482de6d5a4f3fbd495590592",
+    "projects/track6-demo/tests/test_demo_docs.py": "9974d9369c7e2948a1df0e6b379cd345e9c2e3c31049c9840ee26c6f19b27110",
+    "projects/track7-control-plane/tests/test_error_classifier.py": "8ddbdeaf77b189900408ff3c8bbce84454c0854e6d8536e8c2deb9c1743357ad",
+    "projects/track8-docs/tests/test_adapters_guide.py": "96cbe32e3ac09309b07223e49644f5fafe6fe1f2afdaed4e0dd45eec6dd43f75"
+  },
+  "reviewed_sources_unchanged": true
+}

@@ -1,0 +1,906 @@
+{
+  "date": "2026-12-24",
+  "stage": "S2 G-goal interoperability reacceptance",
+  "starting_head": "3da15f38bdc6302866d26bfd4b309caaf8e91cbc",
+  "phase": "accepted_commit",
+  "candidate_directory": "coordinator/.acceptance-track5-g-interop-3ykxnnpu",
+  "source_snapshot": {
+    "projects/track1-spec-core/agentspec_core.py": {
+      "sha256": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252",
+      "kind": "file",
+      "from_committed_head": true
+    },
+    "projects/track1-spec-core/spec.md": {
+      "sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+      "kind": "file",
+      "from_committed_head": true
+    },
+    "projects/track2-cli-enforce/agentspec.py": {
+      "sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+      "kind": "file",
+      "from_committed_head": true
+    },
+    "projects/track4-blackboard-gate/blackboard.py": {
+      "sha256": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+      "kind": "file",
+      "from_committed_head": true
+    },
+    "projects/track4-blackboard-gate/gate.py": {
+      "sha256": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+      "kind": "file",
+      "from_committed_head": true
+    },
+    "projects/track3-adapters/distribution/spec.md": {
+      "sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+      "kind": "file",
+      "from_committed_head": true
+    },
+    "projects/track3-adapters/distribution/agentspec.py": {
+      "sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+      "kind": "file",
+      "from_committed_head": true
+    },
+    "projects/track3-adapters/automation_guidance.py": {
+      "sha256": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+      "kind": "file",
+      "from_committed_head": true
+    },
+    "projects/track3-adapters/role_mapping_template.py": {
+      "sha256": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+      "kind": "file",
+      "from_committed_head": true
+    },
+    "projects/track3-adapters/template_sync.py": {
+      "sha256": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab",
+      "kind": "file",
+      "from_committed_head": true
+    },
+    "projects/track3-adapters/verification_template.py": {
+      "sha256": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+      "kind": "file",
+      "from_committed_head": true
+    },
+    "projects/track3-adapters/install.py": {
+      "sha256": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+      "kind": "file",
+      "from_committed_head": true
+    },
+    "projects/track3-adapters/templates/AGENTS.md": {
+      "sha256": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+      "kind": "file",
+      "from_committed_head": true
+    },
+    "projects/track3-adapters/templates/CLAUDE.md": {
+      "sha256": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+      "kind": "file",
+      "from_committed_head": true
+    },
+    "projects/track3-adapters/templates/GEMINI.md": {
+      "sha256": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+      "kind": "file",
+      "from_committed_head": true
+    },
+    "projects/track3-adapters/templates/README-片段.md": {
+      "sha256": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+      "kind": "file",
+      "from_committed_head": true
+    },
+    "projects/track3-adapters/templates/ROLE-MAP.md": {
+      "sha256": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+      "kind": "file",
+      "from_committed_head": true
+    },
+    "projects/track3-adapters/templates/VERIFY.md": {
+      "sha256": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+      "kind": "file",
+      "from_committed_head": true
+    },
+    "projects/track3-adapters/templates/copilot-instructions.md": {
+      "sha256": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+      "kind": "file",
+      "from_committed_head": true
+    },
+    "projects/track3-adapters/templates/cursor-rules.md": {
+      "sha256": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+      "kind": "file",
+      "from_committed_head": true
+    },
+    "projects/track5-integration/package/__init__.py": {
+      "sha256": "eb06b190e5699071e778d954033b074468a10e37cf9127c72067728939eafe36",
+      "kind": "file",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/package/__main__.py": {
+      "sha256": "8c4d5127f3a4992f8b196f4d56b71fae7ae93063a211ae9dd4a4a74128c51dbe",
+      "kind": "file",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/package/agentspec.py": {
+      "sha256": "1925761977554dae8bc8bfe377df3c091d08e3c90275dca5df2b1e17f8fb4b61",
+      "kind": "file",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/package/build_real.py": {
+      "sha256": "93b7331b61d8a2d28305f61f217ecdfe96c6c528509372147dbdd9f2098c3289",
+      "kind": "file",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/fixtures/dynamic_component.py": {
+      "sha256": "adfe60f859687bc01cde1fca5970dc745d5d5359200ee7739d7dfd1fa1328870",
+      "kind": "file",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/fixtures/entry_component.py": {
+      "sha256": "e1a82b2d02f6ce7511ec3082e211b983463008bd55c8ba8c2758dc06198da4ee",
+      "kind": "file",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/fixtures/entry_component_broken_chain.py": {
+      "sha256": "645e4cfe7ea58b96256168067ab71cb428bf85d75a5d7f29ab91a5c83600f8b6",
+      "kind": "symlink",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/fixtures/entry_component_broken_link.py": {
+      "sha256": "1867a93a3d5b252d12fb97c9c9de91089adae9190083839985c8cfc064dfb2e3",
+      "kind": "symlink",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/fixtures/entry_component_chain.py": {
+      "sha256": "0700267cd1a0d79c0de8e2419b323870224f506d89e5d92f818460525882d912",
+      "kind": "symlink",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/fixtures/entry_component_directory_link.py": {
+      "sha256": "c7d9ddf11ea967dcbc0c35e3180ad63d0383af15cfa3f36bdd98525715f35b88",
+      "kind": "symlink",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/fixtures/entry_component_directory_target.py/__init__.py": {
+      "sha256": "8411e4a521eda7ab59e5cfae7d6f2948c891f02496f498e27265294f29877479",
+      "kind": "file",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/fixtures/entry_component_link.py": {
+      "sha256": "48698951b187fedd292429d4b86154fb50ee8079b0a357339a476f7501b89726",
+      "kind": "symlink",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/fixtures/entry_component_loop_a.py": {
+      "sha256": "3f70b83f4dec87b24d42a7fa16079a4eaf1589e50a868e07c6fcf512e5cdd67a",
+      "kind": "symlink",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/fixtures/entry_component_loop_b.py": {
+      "sha256": "06d55674f2fb5eabb3e9e9edf97dcb9d81f4b6ec697ccf7b36c867da2ae6bd15",
+      "kind": "symlink",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/fixtures/entry_component_nonpython_link.py": {
+      "sha256": "b17706a4905cb448b05b5f7cd4e852bb5ebd28a1232f21233131f46644aa6dab",
+      "kind": "symlink",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/fixtures/failing_component.py": {
+      "sha256": "73c479d44836a1728330e2544a2ccb7842ee56223dac62914085101b38f10708",
+      "kind": "file",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/fixtures/workflow/blackboard.py": {
+      "sha256": "1401334524cb253841a24fd92cc0c9e962fa4712ebfe90dad36275e51a9ca3bd",
+      "kind": "file",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/fixtures/workflow/cli.py": {
+      "sha256": "f48ba544257ce6c75739f6a52dee3c75e0df4e7949e2ef6a0c764c9214b17a50",
+      "kind": "file",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/fixtures/workflow/core.py": {
+      "sha256": "a97f2fdfc9ebc437dbd7b1300bac8264dfac7b14ee124cb1dfecd0ad9de81b04",
+      "kind": "file",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/fixtures/workflow/gate.py": {
+      "sha256": "ca2dbc1d071abfb6952ccaaf14ea1e4dde826bc42ba0d904936aec920311d6e6",
+      "kind": "file",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/test_component_loader.py": {
+      "sha256": "413b76608bcbece1e7c7dc89ddc8ca6a8b9bba94037cff7e940a152c9b44c33e",
+      "kind": "file",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/test_component_transaction.py": {
+      "sha256": "d34ba737268c7bfdf6ecee1be854892fe0038c374e16047adc7a443801aba3b9",
+      "kind": "file",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/test_distribution_copy.py": {
+      "sha256": "5847ee6a58c3d6097f2be9cd344daf85f8352975878ac83926645fa32a5b4753",
+      "kind": "file",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/test_dynamic_entrypoint.py": {
+      "sha256": "11eb241926833f17ae8339bd53842dd1da509ecf90fdd6be606044f6e3df2670",
+      "kind": "file",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/test_executable_entry.py": {
+      "sha256": "f7f02e2986d4c19a60eb4d9e0960b83ffa124da3482de6d5a4f3fbd495590592",
+      "kind": "file",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/test_package_entry.py": {
+      "sha256": "079305b733360c03b2f9afb9df231767c21a64734e29a6c8afcc526dee75ddf0",
+      "kind": "file",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/test_real_distribution.py": {
+      "sha256": "3bbeba52b376fd9a9baa504d5792d4a211d3f488cc4ca9c85917e96b1d3ea850",
+      "kind": "file",
+      "from_committed_head": false
+    },
+    "projects/track5-integration/tests/test_workflow_integration.py": {
+      "sha256": "dc6de06b2d0f144d3fe0a1842efcf26d8c4527ece30ba71d2cc5b251fb6344f2",
+      "kind": "file",
+      "from_committed_head": false
+    }
+  },
+  "upstream_committed_source_count": 20,
+  "step0": {
+    "valid_commit_refs": 56,
+    "all_ancestors": true,
+    "index_empty": true
+  },
+  "runs": [
+    {
+      "kind": "targeted",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_real_distribution.py",
+        "-v"
+      ],
+      "cwd": "coordinator/.acceptance-track5-g-interop-3ykxnnpu/projects/track5-integration",
+      "exit": 0,
+      "wall_seconds": 1.051505,
+      "tests_run": 2,
+      "unittest_seconds": 0.999,
+      "stdout": "",
+      "stderr": "test_real_package_lifecycle_verification_and_preserved_rejection (test_real_distribution.RealDistributionTests.test_real_package_lifecycle_verification_and_preserved_rejection) ... ok\ntest_real_package_missing_blackboard_is_rejected (test_real_distribution.RealDistributionTests.test_real_package_missing_blackboard_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.999s\n\nOK\n"
+    },
+    {
+      "kind": "full_suite_before_ready",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "cwd": "coordinator/.acceptance-track5-g-interop-3ykxnnpu/projects/track5-integration",
+      "exit": 0,
+      "wall_seconds": 12.608581,
+      "tests_run": 140,
+      "unittest_seconds": 12.474,
+      "stdout": "",
+      "stderr": "............................................................................................................................................\n----------------------------------------------------------------------\nRan 140 tests in 12.474s\n\nOK\n"
+    }
+  ],
+  "acceptance_passed": true,
+  "full_suite_runs": 1,
+  "push_performed": false,
+  "artifact_verification": {
+    "manifest": {
+      "sources": [
+        "agentspec_core.py",
+        "spec.md",
+        "agentspec.py",
+        "blackboard.py",
+        "gate.py",
+        "distribution/spec.md",
+        "distribution/agentspec.py",
+        "automation_guidance.py",
+        "role_mapping_template.py",
+        "template_sync.py",
+        "verification_template.py",
+        "install.py",
+        "templates/AGENTS.md",
+        "templates/CLAUDE.md",
+        "templates/GEMINI.md",
+        "templates/README-片段.md",
+        "templates/ROLE-MAP.md",
+        "templates/VERIFY.md",
+        "templates/copilot-instructions.md",
+        "templates/cursor-rules.md",
+        "__init__.py",
+        "__main__.py"
+      ],
+      "adaptations": [
+        {
+          "path": "blackboard.py",
+          "source": "track4-blackboard-gate/blackboard.py",
+          "source_sha256": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+          "adapted_sha256": "57c61bb3b40dbbe8c01f39f2153557714f9c65f4fbf256ccd5442cd965d62e5f",
+          "change": "TASK accepts T-#### and G-#### for main-goal event interoperability"
+        }
+      ]
+    },
+    "only_blackboard_TASK_declaration_adapted": true,
+    "other_real_module_bytes_match_committed_upstream": [
+      "agentspec_core.py",
+      "spec.md",
+      "agentspec.py",
+      "gate.py"
+    ],
+    "goal_events": [
+      {
+        "line": 4,
+        "task": "G-0001",
+        "type": "claim"
+      }
+    ],
+    "event_count": 16,
+    "command_count": 21,
+    "lifecycle_commands": [
+      {
+        "argv": [
+          "python3",
+          "modou/install.py",
+          "<project-root>"
+        ],
+        "exit": 0,
+        "output": "create: AGENTS.md\ncreate: CLAUDE.md\ncreate: GEMINI.md\ncreate: .github/copilot-instructions.md\ncreate: .cursor/rules/agent.mdc\ncreate: README.md\ncreate: .agent/verify/VERIFY.md\ncreate: .agent/ROLE-MAP.md"
+      },
+      {
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "init"
+        ],
+        "exit": 0,
+        "output": "Initialized .agent layout."
+      },
+      {
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "session",
+          "register",
+          "主会话",
+          "--goal",
+          "G-0001",
+          "--dir",
+          "."
+        ],
+        "exit": 0,
+        "output": "Registered session 主会话"
+      },
+      {
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "assess",
+          "--trigger-kind",
+          "issue"
+        ],
+        "exit": 0,
+        "output": "accept"
+      },
+      {
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "task",
+          "create",
+          "G-0001",
+          "automation target",
+          "--level",
+          "0",
+          "--domain",
+          "开发",
+          "--owner",
+          "主会话",
+          "--auth",
+          "{\"mode\":\"auto\",\"rule_id\":\"issue-rule\",\"approved_by\":\"\"}",
+          "--acceptance-predicate",
+          "{\"cmd\": \"unused\", \"expect_exit\": 0}"
+        ],
+        "exit": 0,
+        "output": "Created .agent/tasks/G-0001.json"
+      },
+      {
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "task",
+          "claim",
+          "G-0001",
+          "--session",
+          "主会话"
+        ],
+        "exit": 0,
+        "output": "Claimed .agent/tasks/G-0001.json"
+      },
+      {
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "session",
+          "register",
+          "一级-开发",
+          "--parent",
+          "主会话",
+          "--goal",
+          "G-0001",
+          "--dir",
+          "workers/lead"
+        ],
+        "exit": 0,
+        "output": "Registered session 一级-开发"
+      },
+      {
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "session",
+          "register",
+          "二级-开发-01",
+          "--parent",
+          "一级-开发",
+          "--goal",
+          "G-0001",
+          "--dir",
+          "workers/worker-01"
+        ],
+        "exit": 0,
+        "output": "Registered session 二级-开发-01"
+      },
+      {
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "task",
+          "create",
+          "T-0001",
+          "domain work",
+          "--level",
+          "1",
+          "--domain",
+          "开发",
+          "--owner",
+          "一级-开发",
+          "--auth",
+          "{\"mode\":\"auto\",\"rule_id\":\"issue-rule\",\"approved_by\":\"\"}",
+          "--acceptance-predicate",
+          "{\"cmd\": \"unused\", \"expect_exit\": 0}",
+          "--parent",
+          "G-0001"
+        ],
+        "exit": 0,
+        "output": "Created .agent/tasks/T-0001.json"
+      },
+      {
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "task",
+          "create",
+          "T-0002",
+          "accepted work",
+          "--level",
+          "2",
+          "--domain",
+          "开发",
+          "--owner",
+          "二级-开发-01",
+          "--auth",
+          "{\"mode\":\"auto\",\"rule_id\":\"issue-rule\",\"approved_by\":\"\"}",
+          "--acceptance-predicate",
+          "{\"cmd\": \"/usr/bin/python3 -c 'print('\\\"'\\\"'real-ok'\\\"'\\\"')'\", \"expect_exit\": 0, \"expect_contains\": \"real-ok\"}",
+          "--parent",
+          "T-0001"
+        ],
+        "exit": 0,
+        "output": "Created .agent/tasks/T-0002.json"
+      },
+      {
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "task",
+          "create",
+          "T-0003",
+          "rejected work",
+          "--level",
+          "2",
+          "--domain",
+          "开发",
+          "--owner",
+          "二级-开发-01",
+          "--auth",
+          "{\"mode\":\"auto\",\"rule_id\":\"issue-rule\",\"approved_by\":\"\"}",
+          "--acceptance-predicate",
+          "{\"cmd\": \"/usr/bin/python3 -c 'import sys; print('\\\"'\\\"'worker failed'\\\"'\\\"'); sys.exit(5)'\", \"expect_exit\": 0, \"expect_contains\": \"worker failed\"}",
+          "--parent",
+          "T-0001"
+        ],
+        "exit": 0,
+        "output": "Created .agent/tasks/T-0003.json"
+      },
+      {
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "task",
+          "claim",
+          "T-0003",
+          "--session",
+          "二级-开发-01"
+        ],
+        "exit": 0,
+        "output": "Claimed .agent/tasks/T-0003.json"
+      },
+      {
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "task",
+          "start",
+          "T-0003",
+          "--session",
+          "二级-开发-01"
+        ],
+        "exit": 0,
+        "output": "Started .agent/tasks/T-0003.json"
+      },
+      {
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "task",
+          "review",
+          "T-0003",
+          "--session",
+          "二级-开发-01"
+        ],
+        "exit": 0,
+        "output": "Submitted for review .agent/tasks/T-0003.json"
+      },
+      {
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "task",
+          "done",
+          "T-0003",
+          "--session",
+          "二级-开发-01",
+          "--evidence",
+          "{\"cmd\": \"/usr/bin/python3 -c 'import sys; print('\\\"'\\\"'worker failed'\\\"'\\\"'); sys.exit(5)'\", \"exit\": 5, \"output_tail\": \"worker failed\\n\"}"
+        ],
+        "exit": 1,
+        "output": "error: evidence does not satisfy acceptance cmd: /usr/bin/python3 -c 'import sys; print('\"'\"'worker failed'\"'\"'); sys.exit(5)'"
+      },
+      {
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "task",
+          "claim",
+          "T-0002",
+          "--session",
+          "二级-开发-01"
+        ],
+        "exit": 0,
+        "output": "Claimed .agent/tasks/T-0002.json"
+      },
+      {
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "task",
+          "start",
+          "T-0002",
+          "--session",
+          "二级-开发-01"
+        ],
+        "exit": 0,
+        "output": "Started .agent/tasks/T-0002.json"
+      },
+      {
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "task",
+          "review",
+          "T-0002",
+          "--session",
+          "二级-开发-01"
+        ],
+        "exit": 0,
+        "output": "Submitted for review .agent/tasks/T-0002.json"
+      },
+      {
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "task",
+          "done",
+          "T-0002",
+          "--session",
+          "二级-开发-01",
+          "--evidence",
+          "{\"cmd\": \"/usr/bin/python3 -c 'print('\\\"'\\\"'real-ok'\\\"'\\\"')'\", \"exit\": 0, \"output_tail\": \"real-ok\\n\"}"
+        ],
+        "exit": 0,
+        "output": "Completed .agent/tasks/T-0002.json"
+      },
+      {
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "check",
+          "--json"
+        ],
+        "exit": 0,
+        "output": "{\"session_count\": 3, \"task_count\": 4, \"blackboard_event_count\": 16}"
+      },
+      {
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "report"
+        ],
+        "exit": 0,
+        "output": "{\n  \"task_count\": 4,\n  \"task_status_counts\": {\n    \"pending\": 1,\n    \"claimed\": 1,\n    \"doing\": 0,\n    \"review\": 1,\n    \"done\": 1,\n    \"blocked\": 0\n  },\n  \"tasks\": [\n    {\n      \"id\": \"G-0001\",\n      \"title\": \"automation target\",\n      \"level\": 0,\n      \"domain\": \"开发\",\n      \"owner\": \"主会话\",\n      \"parent\": null,\n      \"status\": \"claimed\"\n    },\n    {\n      \"id\": \"T-0001\",\n      \"title\": \"domain work\",\n      \"level\": 1,\n      \"domain\": \"开发\",\n      \"owner\": \"一级-开发\",\n      \"parent\": \"G-0001\",\n      \"status\": \"pending\"\n    },\n    {\n      \"id\": \"T-0002\",\n      \"title\": \"accepted work\",\n      \"level\": 2,\n      \"domain\": \"开发\",\n      \"owner\": \"二级-开发-01\",\n      \"parent\": \"T-0001\",\n      \"status\": \"done\"\n    },\n    {\n      \"id\": \"T-0003\",\n      \"title\": \"rejected work\",\n      \"level\": 2,\n      \"domain\": \"开发\",\n      \"owner\": \"二级-开发-01\",\n      \"parent\": \"T-0001\",\n      \"status\": \"review\"\n    }\n  ],\n  \"blackboard_event_count\": 16,\n  \"recent_events\": [\n    {\n      \"ts\": \"2026-12-24T19:53:05.737321Z\",\n      \"session\": \"主会话\",\n      \"type\": \"register\",\n      \"task\": null,\n      \"msg\": \"{\\\"registration\\\": {\\\"parent\\\": null, \\\"goal\\\": \\\"G-0001\\\", \\\"dir\\\": \\\".\\\", \\\"registered_at\\\": \\\"2026-12-24T19:53:05.737321Z\\\", \\\"spec_hash\\\": \\\"cef75ed1256ebcb11e6d0bf7ad9db280e1643339273d0e23b4603ee8150b47e7\\\"}}\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:05.750253+00:00\",\n      \"session\": \"主会话\",\n      \"type\": \"trigger\",\n      \"task\": null,\n      \"msg\": \"issue received\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:05.790422+00:00\",\n      \"session\": \"主会话\",\n      \"type\": \"assess\",\n      \"task\": null,\n      \"msg\": \"auto accepted issue-rule\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:05.859432Z\",\n      \"session\": \"主会话\",\n      \"type\": \"claim\",\n      \"task\": \"G-0001\",\n      \"msg\": \"claim\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:05.900862Z\",\n      \"session\": \"一级-开发\",\n      \"type\": \"register\",\n      \"task\": null,\n      \"msg\": \"{\\\"registration\\\": {\\\"parent\\\": \\\"主会话\\\", \\\"goal\\\": \\\"G-0001\\\", \\\"dir\\\": \\\"workers/lead\\\", \\\"registered_at\\\": \\\"2026-12-24T19:53:05.900862Z\\\", \\\"spec_hash\\\": \\\"cef75ed1256ebcb11e6d0bf7ad9db280e1643339273d0e23b4603ee8150b47e7\\\"}}\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:05.947094Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"register\",\n      \"task\": null,\n      \"msg\": \"{\\\"registration\\\": {\\\"parent\\\": \\\"一级-开发\\\", \\\"goal\\\": \\\"G-0001\\\", \\\"dir\\\": \\\"workers/worker-01\\\", \\\"registered_at\\\": \\\"2026-12-24T19:53:05.947094Z\\\", \\\"spec_hash\\\": \\\"cef75ed1256ebcb11e6d0bf7ad9db280e1643339273d0e23b4603ee8150b47e7\\\"}}\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:06.107371Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"claim\",\n      \"task\": \"T-0003\",\n      \"msg\": \"claim\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:06.155408Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"progress\",\n      \"task\": \"T-0003\",\n      \"msg\": \"started\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:06.197642Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"review\",\n      \"task\": \"T-0003\",\n      \"msg\": \"{\\\"action\\\":\\\"reviewed\\\",\\\"source_hash\\\":\\\"7878a97a280b86f0a63c6c2921713e16d1b517890a77d3f431d95f40dc259afe\\\"}\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:06.216268+00:00\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"test\",\n      \"task\": \"T-0003\",\n      \"msg\": \"{\\\"exit_code\\\": 5, \\\"cmd\\\": \\\"/usr/bin/python3 -c 'import sys; print('\\\\\\\"'\\\\\\\"'worker failed'\\\\\\\"'\\\\\\\"'); sys.exit(5)'\\\", \\\"output_tail\\\": \\\"worker failed\\\\n\\\"}\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:06.288555Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"claim\",\n      \"task\": \"T-0002\",\n      \"msg\": \"claim\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:06.336317Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"progress\",\n      \"task\": \"T-0002\",\n      \"msg\": \"started\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:06.382872Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"review\",\n      \"task\": \"T-0002\",\n      \"msg\": \"{\\\"action\\\":\\\"reviewed\\\",\\\"source_hash\\\":\\\"1e1f10dc1dec5fa5f6ff1578067a8b087b87ba7172ed6511df0b1535a97b53d2\\\"}\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:06.433685Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"done\",\n      \"task\": \"T-0002\",\n      \"msg\": \"{\\\"action\\\":\\\"completed\\\",\\\"evidence_hash\\\":\\\"2d1005f96f1996fff965f18211336cc25653f5441babe4cf623c886c2e2b8768\\\",\\\"previous_evidence\\\":{\\\"present\\\":false,\\\"value\\\":null},\\\"source_hash\\\":\\\"028c02d031360f3523629336026188e8603cefa016fe708a971de7c76ffed28a\\\"}\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:06.446185+00:00\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"deliver\",\n      \"task\": \"T-0002\",\n      \"msg\": \"successful task delivered\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:06.448123+00:00\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"followup\",\n      \"task\": \"T-0002\",\n      \"msg\": \"routed to original worker\"\n    }\n  ]\n}"
+      }
+    ],
+    "rejected_task": {
+      "id": "T-0003",
+      "done_exit": 1,
+      "worker_exit": 5,
+      "gate_passed": false,
+      "status": "review",
+      "evidence_file": "project/failed-evidence.json"
+    },
+    "missing_dependency_rejection": {
+      "kind": "real-package-missing-dependency-rejection",
+      "omitted_dependency": "modou/blackboard.py",
+      "argv": [
+        "python3",
+        "-E",
+        "-s",
+        "-m",
+        "modou",
+        "init"
+      ],
+      "cwd": "project",
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/usr/bin/python3: Error while finding module specification for 'modou.__main__' (ImportError: cannot import name 'blackboard' from 'modou' (consider renaming '/data/home/ziro-loop/coordinator/.acceptance-track5-g-interop-3ykxnnpu/projects/track5-integration/.modou-missing-mylfxom4/project/modou/__init__.py' if it has the same name as a library you intended to import))\n",
+      "agent_state_created": false
+    },
+    "check_and_report": [
+      {
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "check",
+          "--json"
+        ],
+        "exit": 0,
+        "wall_seconds": 0.04116,
+        "stdout": "{\"session_count\": 3, \"task_count\": 4, \"blackboard_event_count\": 16}\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "report"
+        ],
+        "exit": 0,
+        "wall_seconds": 0.041062,
+        "stdout": "{\n  \"task_count\": 4,\n  \"task_status_counts\": {\n    \"pending\": 1,\n    \"claimed\": 1,\n    \"doing\": 0,\n    \"review\": 1,\n    \"done\": 1,\n    \"blocked\": 0\n  },\n  \"tasks\": [\n    {\n      \"id\": \"G-0001\",\n      \"title\": \"automation target\",\n      \"level\": 0,\n      \"domain\": \"开发\",\n      \"owner\": \"主会话\",\n      \"parent\": null,\n      \"status\": \"claimed\"\n    },\n    {\n      \"id\": \"T-0001\",\n      \"title\": \"domain work\",\n      \"level\": 1,\n      \"domain\": \"开发\",\n      \"owner\": \"一级-开发\",\n      \"parent\": \"G-0001\",\n      \"status\": \"pending\"\n    },\n    {\n      \"id\": \"T-0002\",\n      \"title\": \"accepted work\",\n      \"level\": 2,\n      \"domain\": \"开发\",\n      \"owner\": \"二级-开发-01\",\n      \"parent\": \"T-0001\",\n      \"status\": \"done\"\n    },\n    {\n      \"id\": \"T-0003\",\n      \"title\": \"rejected work\",\n      \"level\": 2,\n      \"domain\": \"开发\",\n      \"owner\": \"二级-开发-01\",\n      \"parent\": \"T-0001\",\n      \"status\": \"review\"\n    }\n  ],\n  \"blackboard_event_count\": 16,\n  \"recent_events\": [\n    {\n      \"ts\": \"2026-12-24T19:53:05.737321Z\",\n      \"session\": \"主会话\",\n      \"type\": \"register\",\n      \"task\": null,\n      \"msg\": \"{\\\"registration\\\": {\\\"parent\\\": null, \\\"goal\\\": \\\"G-0001\\\", \\\"dir\\\": \\\".\\\", \\\"registered_at\\\": \\\"2026-12-24T19:53:05.737321Z\\\", \\\"spec_hash\\\": \\\"cef75ed1256ebcb11e6d0bf7ad9db280e1643339273d0e23b4603ee8150b47e7\\\"}}\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:05.750253+00:00\",\n      \"session\": \"主会话\",\n      \"type\": \"trigger\",\n      \"task\": null,\n      \"msg\": \"issue received\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:05.790422+00:00\",\n      \"session\": \"主会话\",\n      \"type\": \"assess\",\n      \"task\": null,\n      \"msg\": \"auto accepted issue-rule\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:05.859432Z\",\n      \"session\": \"主会话\",\n      \"type\": \"claim\",\n      \"task\": \"G-0001\",\n      \"msg\": \"claim\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:05.900862Z\",\n      \"session\": \"一级-开发\",\n      \"type\": \"register\",\n      \"task\": null,\n      \"msg\": \"{\\\"registration\\\": {\\\"parent\\\": \\\"主会话\\\", \\\"goal\\\": \\\"G-0001\\\", \\\"dir\\\": \\\"workers/lead\\\", \\\"registered_at\\\": \\\"2026-12-24T19:53:05.900862Z\\\", \\\"spec_hash\\\": \\\"cef75ed1256ebcb11e6d0bf7ad9db280e1643339273d0e23b4603ee8150b47e7\\\"}}\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:05.947094Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"register\",\n      \"task\": null,\n      \"msg\": \"{\\\"registration\\\": {\\\"parent\\\": \\\"一级-开发\\\", \\\"goal\\\": \\\"G-0001\\\", \\\"dir\\\": \\\"workers/worker-01\\\", \\\"registered_at\\\": \\\"2026-12-24T19:53:05.947094Z\\\", \\\"spec_hash\\\": \\\"cef75ed1256ebcb11e6d0bf7ad9db280e1643339273d0e23b4603ee8150b47e7\\\"}}\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:06.107371Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"claim\",\n      \"task\": \"T-0003\",\n      \"msg\": \"claim\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:06.155408Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"progress\",\n      \"task\": \"T-0003\",\n      \"msg\": \"started\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:06.197642Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"review\",\n      \"task\": \"T-0003\",\n      \"msg\": \"{\\\"action\\\":\\\"reviewed\\\",\\\"source_hash\\\":\\\"7878a97a280b86f0a63c6c2921713e16d1b517890a77d3f431d95f40dc259afe\\\"}\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:06.216268+00:00\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"test\",\n      \"task\": \"T-0003\",\n      \"msg\": \"{\\\"exit_code\\\": 5, \\\"cmd\\\": \\\"/usr/bin/python3 -c 'import sys; print('\\\\\\\"'\\\\\\\"'worker failed'\\\\\\\"'\\\\\\\"'); sys.exit(5)'\\\", \\\"output_tail\\\": \\\"worker failed\\\\n\\\"}\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:06.288555Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"claim\",\n      \"task\": \"T-0002\",\n      \"msg\": \"claim\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:06.336317Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"progress\",\n      \"task\": \"T-0002\",\n      \"msg\": \"started\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:06.382872Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"review\",\n      \"task\": \"T-0002\",\n      \"msg\": \"{\\\"action\\\":\\\"reviewed\\\",\\\"source_hash\\\":\\\"1e1f10dc1dec5fa5f6ff1578067a8b087b87ba7172ed6511df0b1535a97b53d2\\\"}\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:06.433685Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"done\",\n      \"task\": \"T-0002\",\n      \"msg\": \"{\\\"action\\\":\\\"completed\\\",\\\"evidence_hash\\\":\\\"2d1005f96f1996fff965f18211336cc25653f5441babe4cf623c886c2e2b8768\\\",\\\"previous_evidence\\\":{\\\"present\\\":false,\\\"value\\\":null},\\\"source_hash\\\":\\\"028c02d031360f3523629336026188e8603cefa016fe708a971de7c76ffed28a\\\"}\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:06.446185+00:00\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"deliver\",\n      \"task\": \"T-0002\",\n      \"msg\": \"successful task delivered\"\n    },\n    {\n      \"ts\": \"2026-12-24T19:53:06.448123+00:00\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"followup\",\n      \"task\": \"T-0002\",\n      \"msg\": \"routed to original worker\"\n    }\n  ]\n}\n",
+        "stderr": "",
+        "persisted_exact_match": [
+          "evidence/closed-loop/project/.agent/reports/G-0001-20261224-195407.json",
+          "evidence/closed-loop/project/.agent/reports/G-0001-20261224-195306.json"
+        ],
+        "stdout_sha256": "c76e6899892019b5a6cf8087cda0662de04ee07540204258c1a00d9e4d36c5c0"
+      }
+    ],
+    "invalid_X_task_rejected_by_targeted_test": true,
+    "gate_blackboard_binding_verified_by_targeted_test": true
+  },
+  "sources_unchanged_after_targeted": 48,
+  "tested_candidate_sources_unchanged_after_all_runs": true,
+  "final_accepted_source_sha256": {
+    "projects/track1-spec-core/agentspec_core.py": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252",
+    "projects/track1-spec-core/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+    "projects/track2-cli-enforce/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track4-blackboard-gate/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+    "projects/track4-blackboard-gate/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+    "projects/track3-adapters/distribution/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+    "projects/track3-adapters/distribution/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track3-adapters/automation_guidance.py": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+    "projects/track3-adapters/role_mapping_template.py": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+    "projects/track3-adapters/template_sync.py": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab",
+    "projects/track3-adapters/verification_template.py": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365",
+    "projects/track3-adapters/install.py": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356",
+    "projects/track3-adapters/templates/AGENTS.md": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+    "projects/track3-adapters/templates/CLAUDE.md": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+    "projects/track3-adapters/templates/GEMINI.md": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+    "projects/track3-adapters/templates/README-片段.md": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+    "projects/track3-adapters/templates/ROLE-MAP.md": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+    "projects/track3-adapters/templates/VERIFY.md": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+    "projects/track3-adapters/templates/copilot-instructions.md": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+    "projects/track3-adapters/templates/cursor-rules.md": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+    "projects/track5-integration/package/__init__.py": "eb06b190e5699071e778d954033b074468a10e37cf9127c72067728939eafe36",
+    "projects/track5-integration/package/__main__.py": "8c4d5127f3a4992f8b196f4d56b71fae7ae93063a211ae9dd4a4a74128c51dbe",
+    "projects/track5-integration/package/agentspec.py": "1925761977554dae8bc8bfe377df3c091d08e3c90275dca5df2b1e17f8fb4b61",
+    "projects/track5-integration/package/build_real.py": "297fd3eb612db7cdc7b9b377f0a0078b76ab0786d04140f37a6ff3459e9d6afa",
+    "projects/track5-integration/tests/fixtures/dynamic_component.py": "adfe60f859687bc01cde1fca5970dc745d5d5359200ee7739d7dfd1fa1328870",
+    "projects/track5-integration/tests/fixtures/entry_component.py": "e1a82b2d02f6ce7511ec3082e211b983463008bd55c8ba8c2758dc06198da4ee",
+    "projects/track5-integration/tests/fixtures/entry_component_broken_chain.py": "645e4cfe7ea58b96256168067ab71cb428bf85d75a5d7f29ab91a5c83600f8b6",
+    "projects/track5-integration/tests/fixtures/entry_component_broken_link.py": "1867a93a3d5b252d12fb97c9c9de91089adae9190083839985c8cfc064dfb2e3",
+    "projects/track5-integration/tests/fixtures/entry_component_chain.py": "0700267cd1a0d79c0de8e2419b323870224f506d89e5d92f818460525882d912",
+    "projects/track5-integration/tests/fixtures/entry_component_directory_link.py": "c7d9ddf11ea967dcbc0c35e3180ad63d0383af15cfa3f36bdd98525715f35b88",
+    "projects/track5-integration/tests/fixtures/entry_component_directory_target.py/__init__.py": "8411e4a521eda7ab59e5cfae7d6f2948c891f02496f498e27265294f29877479",
+    "projects/track5-integration/tests/fixtures/entry_component_link.py": "48698951b187fedd292429d4b86154fb50ee8079b0a357339a476f7501b89726",
+    "projects/track5-integration/tests/fixtures/entry_component_loop_a.py": "3f70b83f4dec87b24d42a7fa16079a4eaf1589e50a868e07c6fcf512e5cdd67a",
+    "projects/track5-integration/tests/fixtures/entry_component_loop_b.py": "06d55674f2fb5eabb3e9e9edf97dcb9d81f4b6ec697ccf7b36c867da2ae6bd15",
+    "projects/track5-integration/tests/fixtures/entry_component_nonpython_link.py": "b17706a4905cb448b05b5f7cd4e852bb5ebd28a1232f21233131f46644aa6dab",
+    "projects/track5-integration/tests/fixtures/failing_component.py": "73c479d44836a1728330e2544a2ccb7842ee56223dac62914085101b38f10708",
+    "projects/track5-integration/tests/fixtures/workflow/blackboard.py": "1401334524cb253841a24fd92cc0c9e962fa4712ebfe90dad36275e51a9ca3bd",
+    "projects/track5-integration/tests/fixtures/workflow/cli.py": "f48ba544257ce6c75739f6a52dee3c75e0df4e7949e2ef6a0c764c9214b17a50",
+    "projects/track5-integration/tests/fixtures/workflow/core.py": "a97f2fdfc9ebc437dbd7b1300bac8264dfac7b14ee124cb1dfecd0ad9de81b04",
+    "projects/track5-integration/tests/fixtures/workflow/gate.py": "ca2dbc1d071abfb6952ccaaf14ea1e4dde826bc42ba0d904936aec920311d6e6",
+    "projects/track5-integration/tests/test_component_loader.py": "413b76608bcbece1e7c7dc89ddc8ca6a8b9bba94037cff7e940a152c9b44c33e",
+    "projects/track5-integration/tests/test_component_transaction.py": "d34ba737268c7bfdf6ecee1be854892fe0038c374e16047adc7a443801aba3b9",
+    "projects/track5-integration/tests/test_distribution_copy.py": "5847ee6a58c3d6097f2be9cd344daf85f8352975878ac83926645fa32a5b4753",
+    "projects/track5-integration/tests/test_dynamic_entrypoint.py": "11eb241926833f17ae8339bd53842dd1da509ecf90fdd6be606044f6e3df2670",
+    "projects/track5-integration/tests/test_executable_entry.py": "f7f02e2986d4c19a60eb4d9e0960b83ffa124da3482de6d5a4f3fbd495590592",
+    "projects/track5-integration/tests/test_package_entry.py": "079305b733360c03b2f9afb9df231767c21a64734e29a6c8afcc526dee75ddf0",
+    "projects/track5-integration/tests/test_real_distribution.py": "3bbeba52b376fd9a9baa504d5792d4a211d3f488cc4ca9c85917e96b1d3ea850",
+    "projects/track5-integration/tests/test_workflow_integration.py": "dc6de06b2d0f144d3fe0a1842efcf26d8c4527ece30ba71d2cc5b251fb6344f2"
+  },
+  "nonbehavioral_change_after_test": [
+    {
+      "path": "projects/track5-integration/package/build_real.py",
+      "tested_sha256": "93b7331b61d8a2d28305f61f217ecdfe96c6c528509372147dbdd9f2098c3289",
+      "accepted_sha256": "297fd3eb612db7cdc7b9b377f0a0078b76ab0786d04140f37a6ff3459e9d6afa",
+      "difference": "build() docstring wording only; exact single-string substitution and executable AST equality verified",
+      "additional_test_needed": false
+    }
+  ],
+  "coordinator_source_or_test_edits": false,
+  "stage_scope": "S2 real distribution and minimal local cross-module lifecycle with legal G-goal events; S3 product changes and parent-level acceptance remain unverified",
+  "full_suite_before_ready": {
+    "runs": 1,
+    "tests": 140,
+    "unittest_seconds": 12.474,
+    "wall_seconds": 12.608581,
+    "exit": 0
+  },
+  "reviewed_implementation": {
+    "projects/track5-integration/package/build_real.py": [
+      60,
+      66,
+      67,
+      68,
+      70,
+      72,
+      95
+    ],
+    "projects/track5-integration/tests/test_real_distribution.py": [
+      70,
+      86,
+      112,
+      114,
+      123,
+      137,
+      138,
+      143,
+      145,
+      147,
+      148,
+      149,
+      199,
+      211,
+      213
+    ]
+  },
+  "existing_contract_validators_preserved": "adapted blackboard differs from committed track4 source only at TASK regex declaration; hash/head/time/decision-supersede logic remains identical; gate imports that same TASK and validate_event",
+  "delivery_document_sha256": {
+    "projects/track5-integration/PROGRESS.md": "782b998383bc20205ed730b857af8bbd654896334f99c50b648a0f42ac73d161",
+    "projects/track5-integration/DELIVERY.md": "e3f47d63d6168daa69f176013d81da682741cf9de03dd44613324fb9195a5c72",
+    "projects/track5-integration/INTEGRATION-TESTS.md": "002d731b9427e818b1858f56ccb4f1ab13c63f5f0453f633d51a35f47cbd9c5f"
+  },
+  "commit_paths": [
+    "projects/track5-integration/package/build_real.py",
+    "projects/track5-integration/tests/test_real_distribution.py",
+    "projects/track5-integration/PROGRESS.md",
+    "projects/track5-integration/DELIVERY.md",
+    "projects/track5-integration/INTEGRATION-TESTS.md",
+    "coordinator/STATUS.md",
+    "coordinator/TRACK5-GOAL-INTEROP-ACCEPTANCE.json"
+  ],
+  "stage_commit": "f04fa94897ee44246919a10f712abb826f17eb20",
+  "commit_message": "stage(track5): S2 G 主目标互操作验收通过 140 tests"
+}

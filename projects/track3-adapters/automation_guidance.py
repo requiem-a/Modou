@@ -1,5 +1,6 @@
 """Canonical automation guidance shared by all agent entry templates."""
 import re
+import unicodedata
 
 GUIDANCE = """## 自动化协作
 
@@ -12,7 +13,7 @@ GUIDANCE = """## 自动化协作
 执行后提供测试 evidence 和审查；失败自动打回，重试超限则升级。
 交付注明自动化来源并记录黑板；后续消息直达原 worker。Watchdog 独立监控卡死，正常静默、异常通知。
 """
-SPEC_REFERENCE = re.compile(r"(?<![\w./-])\.agent/spec\.md(?![\w./-])")
+SPEC_REFERENCE = re.compile(r"(?<![\w./\\-])\.agent/spec\.md(?![\w./\\~-])")
 CURSOR_SPEC_LINK = (
     "规范路径 `.agent/spec.md` 以目标项目根目录为基准；"
     "相对本规则文件的链接：[共享规范](../../.agent/spec.md)。"
@@ -26,7 +27,11 @@ SPEC_ADMISSION = """## 规范首读与登记
 
 def has_spec_reference(text):
     """Return whether text contains the complete shared spec path token."""
-    return SPEC_REFERENCE.search(text) is not None
+    for match in SPEC_REFERENCE.finditer(text):
+        neighbors = text[max(0, match.start() - 1):match.start()] + text[match.end():match.end() + 1]
+        if not any(unicodedata.category(char).startswith("M") for char in neighbors):
+            return True
+    return False
 
 
 def validate_entry(text):

@@ -1,0 +1,188 @@
+{
+  "source_sha256": {
+    "track3_snapshot/automation_guidance.py": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863",
+    "track3_snapshot/distribution/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "track3_snapshot/distribution/spec.md": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152",
+    "track3_snapshot/install.py": "8f32457acc979ed3ee05f946826bb509a86b1b60df0c5899f449a1e2ac86876c",
+    "track3_snapshot/role_mapping_template.py": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1",
+    "track3_snapshot/template_sync.py": "75280b182887961aef555e521fbc8e96df18106c60bbab98c06ee6e55cb2255d",
+    "track3_snapshot/templates/AGENTS.md": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6",
+    "track3_snapshot/templates/CLAUDE.md": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a",
+    "track3_snapshot/templates/GEMINI.md": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1",
+    "track3_snapshot/templates/README-片段.md": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e",
+    "track3_snapshot/templates/ROLE-MAP.md": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892",
+    "track3_snapshot/templates/VERIFY.md": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b",
+    "track3_snapshot/templates/copilot-instructions.md": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85",
+    "track3_snapshot/templates/cursor-rules.md": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3",
+    "track3_snapshot/verification_template.py": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365"
+  },
+  "adapters": [
+    {
+      "adapter": "claude-code",
+      "entry": "CLAUDE.md",
+      "installer": {
+        "adapter": "claude-code",
+        "target": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/claude-code-iehltpvz/project",
+        "steps": [
+          {
+            "stage": "dry_run",
+            "exit_code": 0,
+            "stdout_tail": "create: AGENTS.md\ncreate: CLAUDE.md\ncreate: GEMINI.md\ncreate: .github/copilot-instructions.md\ncreate: .cursor/rules/agent.mdc\ncreate: README.md\ncreate: .agent/verify/VERIFY.md\ncreate: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          },
+          {
+            "stage": "install",
+            "exit_code": 0,
+            "stdout_tail": "create: AGENTS.md\ncreate: CLAUDE.md\ncreate: GEMINI.md\ncreate: .github/copilot-instructions.md\ncreate: .cursor/rules/agent.mdc\ncreate: README.md\ncreate: .agent/verify/VERIFY.md\ncreate: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          }
+        ],
+        "errors": [
+          "missing or empty installed file: .agent/spec.md",
+          "missing or empty installed file: .agent/tools/modou/agentspec.py"
+        ],
+        "ok": false,
+        "evidence": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/claude-code-iehltpvz/result.json"
+      },
+      "standalone_has_spec": false,
+      "standalone_check": {
+        "cmd": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/claude-code-iehltpvz/project/.agent/tools/modou/agentspec.py",
+          "check"
+        ],
+        "cwd": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/claude-code-iehltpvz/project",
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "/usr/bin/python3: can't open file '/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/claude-code-iehltpvz/project/.agent/tools/modou/agentspec.py': [Errno 2] No such file or directory\n"
+      }
+    },
+    {
+      "adapter": "codex",
+      "entry": "AGENTS.md",
+      "installer": {
+        "adapter": "codex",
+        "target": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/codex-229_cxxf/project",
+        "steps": [
+          {
+            "stage": "dry_run",
+            "exit_code": 0,
+            "stdout_tail": "create: AGENTS.md\ncreate: CLAUDE.md\ncreate: GEMINI.md\ncreate: .github/copilot-instructions.md\ncreate: .cursor/rules/agent.mdc\ncreate: README.md\ncreate: .agent/verify/VERIFY.md\ncreate: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          },
+          {
+            "stage": "install",
+            "exit_code": 0,
+            "stdout_tail": "create: AGENTS.md\ncreate: CLAUDE.md\ncreate: GEMINI.md\ncreate: .github/copilot-instructions.md\ncreate: .cursor/rules/agent.mdc\ncreate: README.md\ncreate: .agent/verify/VERIFY.md\ncreate: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          }
+        ],
+        "errors": [
+          "missing or empty installed file: .agent/spec.md",
+          "missing or empty installed file: .agent/tools/modou/agentspec.py"
+        ],
+        "ok": false,
+        "evidence": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/codex-229_cxxf/result.json"
+      },
+      "standalone_has_spec": false,
+      "standalone_check": {
+        "cmd": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/codex-229_cxxf/project/.agent/tools/modou/agentspec.py",
+          "check"
+        ],
+        "cwd": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/codex-229_cxxf/project",
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "/usr/bin/python3: can't open file '/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/codex-229_cxxf/project/.agent/tools/modou/agentspec.py': [Errno 2] No such file or directory\n"
+      }
+    },
+    {
+      "adapter": "pi",
+      "entry": "AGENTS.md",
+      "installer": {
+        "adapter": "pi",
+        "target": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/pi-tpl3796i/project",
+        "steps": [
+          {
+            "stage": "dry_run",
+            "exit_code": 0,
+            "stdout_tail": "create: AGENTS.md\ncreate: CLAUDE.md\ncreate: GEMINI.md\ncreate: .github/copilot-instructions.md\ncreate: .cursor/rules/agent.mdc\ncreate: README.md\ncreate: .agent/verify/VERIFY.md\ncreate: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          },
+          {
+            "stage": "install",
+            "exit_code": 0,
+            "stdout_tail": "create: AGENTS.md\ncreate: CLAUDE.md\ncreate: GEMINI.md\ncreate: .github/copilot-instructions.md\ncreate: .cursor/rules/agent.mdc\ncreate: README.md\ncreate: .agent/verify/VERIFY.md\ncreate: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          }
+        ],
+        "errors": [
+          "missing or empty installed file: .agent/spec.md",
+          "missing or empty installed file: .agent/tools/modou/agentspec.py"
+        ],
+        "ok": false,
+        "evidence": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/pi-tpl3796i/result.json"
+      },
+      "standalone_has_spec": false,
+      "standalone_check": {
+        "cmd": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/pi-tpl3796i/project/.agent/tools/modou/agentspec.py",
+          "check"
+        ],
+        "cwd": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/pi-tpl3796i/project",
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "/usr/bin/python3: can't open file '/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/pi-tpl3796i/project/.agent/tools/modou/agentspec.py': [Errno 2] No such file or directory\n"
+      }
+    },
+    {
+      "adapter": "cursor",
+      "entry": ".cursor/rules/agent.mdc",
+      "installer": {
+        "adapter": "cursor",
+        "target": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/cursor-asacad5q/project",
+        "steps": [
+          {
+            "stage": "dry_run",
+            "exit_code": 0,
+            "stdout_tail": "create: AGENTS.md\ncreate: CLAUDE.md\ncreate: GEMINI.md\ncreate: .github/copilot-instructions.md\ncreate: .cursor/rules/agent.mdc\ncreate: README.md\ncreate: .agent/verify/VERIFY.md\ncreate: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          },
+          {
+            "stage": "install",
+            "exit_code": 0,
+            "stdout_tail": "create: AGENTS.md\ncreate: CLAUDE.md\ncreate: GEMINI.md\ncreate: .github/copilot-instructions.md\ncreate: .cursor/rules/agent.mdc\ncreate: README.md\ncreate: .agent/verify/VERIFY.md\ncreate: .agent/ROLE-MAP.md\n",
+            "stderr_tail": ""
+          }
+        ],
+        "errors": [
+          "missing or empty installed file: .agent/spec.md",
+          "missing or empty installed file: .agent/tools/modou/agentspec.py"
+        ],
+        "ok": false,
+        "evidence": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/cursor-asacad5q/result.json"
+      },
+      "standalone_has_spec": false,
+      "standalone_check": {
+        "cmd": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/cursor-asacad5q/project/.agent/tools/modou/agentspec.py",
+          "check"
+        ],
+        "cwd": "/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/cursor-asacad5q/project",
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "/usr/bin/python3: can't open file '/data/home/ziro-loop/projects/track11-adapters-verify/.adapter-runs/cursor-asacad5q/project/.agent/tools/modou/agentspec.py': [Errno 2] No such file or directory\n"
+      }
+    }
+  ],
+  "installer_ok": false,
+  "standalone_ready": false,
+  "report_ok": false
+}

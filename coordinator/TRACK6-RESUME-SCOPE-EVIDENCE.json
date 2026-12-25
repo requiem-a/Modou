@@ -1,0 +1,443 @@
+{
+  "date": "2026-12-24",
+  "recorded_at_utc": "2026-12-24T17:54:05.775526+00:00",
+  "start_head": "c86e4f45916935e0472c0497360c52e88c0c3fe8",
+  "scope": "One review of newly observed track6 resume-side-branch changes against the existing correction; no S3 acceptance or new repair assignment.",
+  "step0": {
+    "status_real_commit_reference_count": 45,
+    "all_references_in_HEAD": true,
+    "initial_index_empty": true,
+    "accepted_stage_awaiting_commit": false
+  },
+  "required_reading": [
+    "coordinator/STATUS.md",
+    "coordinator/ROUNDS.md last four rounds",
+    "DECISIONS.md rulings 9-12",
+    "PLAN.md stage definitions and gates",
+    "projects/*/PROGRESS.md tops (13 projects plus coordinator)",
+    "supervisor.py:90-129 TRACK_OVERRIDES and queue"
+  ],
+  "queue_comparison_baseline": "coordinator/TRACK6-PROGRESS-FOLLOWUP-EVIDENCE.json",
+  "queue_source_comparisons_monitor_only": {
+    "track5": {
+      "checked_file_count": 15,
+      "unchanged_file_count": 15,
+      "changes": [],
+      "source_sha256": {
+        "projects/track5-integration/package/__init__.py": "eb06b190e5699071e778d954033b074468a10e37cf9127c72067728939eafe36",
+        "projects/track5-integration/package/__main__.py": "8c4d5127f3a4992f8b196f4d56b71fae7ae93063a211ae9dd4a4a74128c51dbe",
+        "projects/track5-integration/package/agentspec.py": "1925761977554dae8bc8bfe377df3c091d08e3c90275dca5df2b1e17f8fb4b61",
+        "projects/track5-integration/package/build_real.py": "b3815e589eff67aba47ad12f4bd5bf54d16155711790366dca8bcab5b5d532e5",
+        "projects/track5-integration/tests/test_component_loader.py": "413b76608bcbece1e7c7dc89ddc8ca6a8b9bba94037cff7e940a152c9b44c33e",
+        "projects/track5-integration/tests/test_component_transaction.py": "d34ba737268c7bfdf6ecee1be854892fe0038c374e16047adc7a443801aba3b9",
+        "projects/track5-integration/tests/test_distribution_copy.py": "5847ee6a58c3d6097f2be9cd344daf85f8352975878ac83926645fa32a5b4753",
+        "projects/track5-integration/tests/test_dynamic_entrypoint.py": "11eb241926833f17ae8339bd53842dd1da509ecf90fdd6be606044f6e3df2670",
+        "projects/track5-integration/tests/test_executable_entry.py": "f7f02e2986d4c19a60eb4d9e0960b83ffa124da3482de6d5a4f3fbd495590592",
+        "projects/track5-integration/tests/test_package_entry.py": "079305b733360c03b2f9afb9df231767c21a64734e29a6c8afcc526dee75ddf0",
+        "projects/track5-integration/tests/test_real_distribution.py": "55319d84d47dab51ef9fb6b789844203c478512e224ebf7b0ef4fc62fcd12e15",
+        "projects/track5-integration/tests/test_workflow_integration.py": "dc6de06b2d0f144d3fe0a1842efcf26d8c4527ece30ba71d2cc5b251fb6344f2",
+        "projects/track2-cli-enforce/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "projects/track4-blackboard-gate/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "projects/track4-blackboard-gate/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+      }
+    },
+    "track6": {
+      "checked_file_count": 10,
+      "unchanged_file_count": 7,
+      "changes": [
+        {
+          "path": "projects/track6-demo/demo/probe_s2_hierarchy.py",
+          "baseline_sha256": "316a6c7b7eccd160fbbf5ce5d06d6a33ef702bcf0f869a8d1be49a6b1226eac6",
+          "current_sha256": "3764f8aa3cf99fa3afea7f9e7630ee8e28db45fb02a27f0f5b8e1b11cfad45cc"
+        },
+        {
+          "path": "projects/track6-demo/PROGRESS.md",
+          "baseline_sha256": "95cff0a76c39c49261c52d4de312013b6dfed1294bcacd00cc8f106e1fd5161c",
+          "current_sha256": "105af89534bf3184dcb03edb41a7aa51ae619e3620c9b3910b7fccfcb1aab437"
+        },
+        {
+          "path": "projects/track6-demo/DEMO.md",
+          "baseline_sha256": "5ed6f2cf564462b84f14b3253e73b9031dac0e9bd22030f35370c79de40d4ab9",
+          "current_sha256": "a72a3751eccee7c4aa16825ebf5694f42efb2b596d459e2f7eaf7fe7d0407cfc"
+        }
+      ],
+      "source_sha256": {
+        "projects/track6-demo/demo/probe_s2_hierarchy.py": "3764f8aa3cf99fa3afea7f9e7630ee8e28db45fb02a27f0f5b8e1b11cfad45cc",
+        "projects/track6-demo/tests/test_s2_probe_authorization.py": "87ef95fc92d7547629727faa575faea737bdb626a9042c9a1c02b41d3303ccfa",
+        "projects/track6-demo/PROGRESS.md": "105af89534bf3184dcb03edb41a7aa51ae619e3620c9b3910b7fccfcb1aab437",
+        "projects/track6-demo/DEMO.md": "a72a3751eccee7c4aa16825ebf5694f42efb2b596d459e2f7eaf7fe7d0407cfc",
+        "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/__init__.py": "06174c352587b13669f16fbe7fac133158511f71d7fd3972526acab16e08d8a4",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+        "projects/track6-demo/tests/test_demo_docs.py": "9974d9369c7e2948a1df0e6b379cd345e9c2e3c31049c9840ee26c6f19b27110",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/agentspec_core.py": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252"
+      }
+    },
+    "track10": {
+      "checked_file_count": 7,
+      "unchanged_file_count": 7,
+      "changes": [],
+      "source_sha256": {
+        "projects/track10-bootstrap/bootstrap.py": "c6e2cf82651ebabd56ff343b350daf43b1c11e34ecf78279e6bec20bef81bf9c",
+        "projects/track10-bootstrap/tests/test_bootstrap.py": "ca2a6c1be655e22023328d65ff756452688325969d9b6ebecb9576f45f247efa",
+        "projects/track10-bootstrap/BOOTSTRAP.md": "55270f8104c99a33790f23d652f8ce90a792d730a6c8cfadc46f908dd0206cb1",
+        "projects/track10-bootstrap/DELIVERY.md": "4ea093d3240d964141175f2244bdbfcdbdda251053ddb853bbf4dfa3e4805cff",
+        "projects/track10-bootstrap/SPEC.md": "b786eb98f24ab42bcd8c89a55bab44a2035bfb814a2bcc6a2ad020936a19270d",
+        "projects/track10-bootstrap/CONTRACT.md": "2a6c2757fd19f9f3c69b5cf3208a5ee6ca687a5d3dfdea799a1145f3ab39f693",
+        "projects/track10-bootstrap/DECISIONS.md": "715ad9e82d831f61e0cce9306edcc44fb0efea45582d5eaafdb03279748e38d2"
+      }
+    },
+    "track12_monitor_only": {
+      "checked_file_count": 10,
+      "unchanged_file_count": 8,
+      "changes": [
+        {
+          "path": "projects/track12-e2e-tests/PROGRESS.md",
+          "baseline_sha256": "929604918f2cb701b8b4e8602d5131b11f9f26e1291abbbd9eaf00ad8e98aae8",
+          "current_sha256": "2595c109e40643c078f265ac288685d522ac0a4cebfe0fd65cca67f7fc6b34bc"
+        },
+        {
+          "path": "projects/track12-e2e-tests/cleanup-delivery.json",
+          "baseline_sha256": "fc29bf290f9fa9e5984767df0e8a64520b7b844f4684c17f56e38f4ec11f6777",
+          "current_sha256": "5a00eebafc1c11fe48f554d4634b3c155d56aafac5a36be5c21a3a05f59a60eb"
+        }
+      ],
+      "source_sha256": {
+        "projects/track12-e2e-tests/AUTOMATION.md": "2309f3318ec66952211f0558964e1a1cbb230f656fdf78081252cf1cd842c832",
+        "projects/track12-e2e-tests/CLEANUP-DELIVERY.md": "4ed309b5e6d1156902e1016ec8173eef9cece5928eec5f34ede3685c938cbd6f",
+        "projects/track12-e2e-tests/PROGRESS.md": "2595c109e40643c078f265ac288685d522ac0a4cebfe0fd65cca67f7fc6b34bc",
+        "projects/track12-e2e-tests/cleanup-delivery.json": "5a00eebafc1c11fe48f554d4634b3c155d56aafac5a36be5c21a3a05f59a60eb",
+        "projects/track12-e2e-tests/cleanup_evidence.py": "102b89e157ede211e37500f540db7a0c72b397cc36ebedcaef0d363d0ad9d2ea",
+        "projects/track12-e2e-tests/tests/test_cleanup_evidence.py": "3978e937ab7b783df06f1225ea34ff133118dab7d6b95e13cb6814732c874458",
+        "projects/track12-e2e-tests/track3-cleanup-manifest.json": "5740a2f064951786030f3f7a07d67730dd307ba681b63f0f325021bc3df86a61",
+        "projects/track3-adapters/tests/test_progress.py": "58e78c12687808855d148a64aa44fd38f4309943a493ed732ea18d4c291dfd28",
+        "projects/track3-adapters/tests/test_readme.py": "dee82adecb65aa3d5f3da81794ede311785915f4a480427d46887a89a24e79c0",
+        "projects/track3-adapters/tests/test_templates.py": "70367c1ddc0951219e9f117086b8b237c09833b7ab163a8819721717165a7447"
+      }
+    }
+  },
+  "accepted_tracks_tracked_diffs_monitor_only": {
+    "track7-control-plane": [
+      "projects/track7-control-plane/PROGRESS.md"
+    ],
+    "track13-release": [
+      "projects/track13-release/PROGRESS.md"
+    ],
+    "track9-package": [],
+    "track11-adapters-verify": []
+  },
+  "frozen_rulings_and_original_track3_cleanup_targets_diff": [],
+  "root_instance_monitor_only": {
+    "baseline": "coordinator/TRACK12-CORRECTION-FOLLOWUP-EVIDENCE.json root_instance_monitor_only.source_sha256",
+    "checked_file_count": 9,
+    "changed_paths": [],
+    "shared_lock_exists": false,
+    "source_sha256": {
+      ".agent/blackboard.head": "cce51eec6e40825f89975a3766ce58004d562043b85ec0d3013e70f61c36068d",
+      ".agent/blackboard.jsonl": "a76e1bdfc9cff1caa7b8a302cc2cf680978717f2575518f9fa0871855ef67ae5",
+      ".agent/bootstrap.json": "37c3083806f4a29eb28dfbff0c437a35413f22ef92d1974a3788f23114c96649",
+      ".agent/reports/G-0010-20261224-132519.json": "2df4fdd1353870a03d03e00c56b3eeb000c16a74ecf1ab3111b3b63443fff1e7",
+      ".agent/sessions.json": "9ed630a0b730a0b8c17e6b672c678e7deee252ac1e5e67c7d223be48c86267ca",
+      ".agent/spec.md": "b9dc9a1f7020b9eea2e1ccde0d3f2b9cb8383f9e13270b988c08f7ece6f003b3",
+      ".agent/tasks/G-0010.json": "8008413368ff0afce93102bbe23d979a86b5e6d57cca9604081e13cf5f39e2af",
+      ".agent/tasks/T-1000.json": "4717c1aaf8824eec1c72390ab2aaf9dfe6157c92cae08a495698b4badef9538f",
+      ".agent/tasks/T-1001.json": "8c8fd2d3f6084f5c21f7a75c10fc7f81457988e982b2f44fd883f532f8e70feb"
+    }
+  },
+  "track6_project_modules": {
+    "path": "projects/track6-demo/demo/s3-bootstrap/modou",
+    "exists": false
+  },
+  "static_findings": [
+    {
+      "path": "projects/track6-demo/demo/probe_s2_hierarchy.py",
+      "line": 11,
+      "text": "RUNTIME = PROJECT / \"s2-handoff-20261224/runtime\""
+    },
+    {
+      "path": "projects/track6-demo/demo/probe_s2_hierarchy.py",
+      "line": 15,
+      "text": "def resume_interop_goal(goal_path, cli, *, compatibility_verified):"
+    },
+    {
+      "path": "projects/track6-demo/demo/probe_s2_hierarchy.py",
+      "line": 18,
+      "text": "    if (not compatibility_verified or goal[\"status\"] != \"blocked\""
+    },
+    {
+      "path": "projects/track6-demo/demo/probe_s2_hierarchy.py",
+      "line": 19,
+      "text": "            or not goal.get(\"block_reason\", \"\").startswith(INTEROP_BLOCK)):"
+    },
+    {
+      "path": "projects/track6-demo/demo/probe_s2_hierarchy.py",
+      "line": 21,
+      "text": "    cli(\"task\", \"resume\", goal[\"id\"], \"--session\", goal[\"owner\"], \"--note\","
+    },
+    {
+      "path": "projects/track6-demo/demo/probe_s2_hierarchy.py",
+      "line": 30,
+      "text": "    sys.path.insert(0, str(RUNTIME))"
+    },
+    {
+      "path": "projects/track6-demo/demo/probe_s2_hierarchy.py",
+      "line": 31,
+      "text": "    from modou.blackboard import BlackboardError, append_event, read_events"
+    },
+    {
+      "path": "projects/track6-demo/demo/probe_s2_hierarchy.py",
+      "line": 95,
+      "text": "        result[\"goal_resumed\"] = resume_interop_goal("
+    },
+    {
+      "path": "projects/track6-demo/demo/probe_s2_hierarchy.py",
+      "line": 96,
+      "text": "            goal_path, cli, compatibility_verified=True)"
+    },
+    {
+      "path": "projects/track6-demo/demo/probe_s2_hierarchy.py",
+      "line": 98,
+      "text": "            result[\"blackboard_event_count\"] = len(read_events(board))"
+    },
+    {
+      "path": "projects/track6-demo/demo/probe_s2_hierarchy.py",
+      "line": 104,
+      "text": "            cli(\"task\", \"start\", \"G-0001\", \"--session\", \"主会话\")"
+    },
+    {
+      "path": "projects/track6-demo/demo/probe_s2_hierarchy.py",
+      "line": 107,
+      "text": "            cli(\"task\", \"block\", \"G-0001\", \"--session\", \"主会话\", \"--reason\","
+    },
+    {
+      "path": "projects/track6-demo/demo/probe_s2_hierarchy.py",
+      "line": 111,
+      "text": "    result[\"cli_check\"] = json.loads(cli(\"check\", \"--json\"))"
+    },
+    {
+      "path": "projects/track6-demo/demo/probe_s2_hierarchy.py",
+      "line": 112,
+      "text": "    result[\"cli_report\"] = json.loads(cli(\"report\"))"
+    },
+    {
+      "path": "projects/track6-demo/tests/test_s2_probe_resume.py",
+      "line": 33,
+      "text": "    def test_verified_history_resumes_existing_goal_through_real_cli(self):"
+    },
+    {
+      "path": "projects/track6-demo/tests/test_s2_probe_resume.py",
+      "line": 34,
+      "text": "        # This checks the CLI transition, not compatibility of the S2 reader."
+    },
+    {
+      "path": "projects/track6-demo/tests/test_s2_probe_resume.py",
+      "line": 39,
+      "text": "        self.assertTrue(resume_interop_goal("
+    },
+    {
+      "path": "projects/track6-demo/tests/test_s2_probe_resume.py",
+      "line": 40,
+      "text": "            self.goal_path, self.cli, compatibility_verified=True))"
+    },
+    {
+      "path": "projects/track6-demo/tests/test_s2_probe_resume.py",
+      "line": 52,
+      "text": "    def test_failed_compatibility_preserves_blocked_goal_and_history(self):"
+    },
+    {
+      "path": "projects/track6-demo/tests/test_s2_probe_resume.py",
+      "line": 56,
+      "text": "        self.assertFalse(resume_interop_goal("
+    },
+    {
+      "path": "projects/track6-demo/tests/test_s2_probe_resume.py",
+      "line": 57,
+      "text": "            self.goal_path, self.cli, compatibility_verified=False))"
+    },
+    {
+      "path": "projects/track6-demo/tests/test_s2_probe_resume.py",
+      "line": 58,
+      "text": "        self.assertEqual({path: path.read_bytes() for path in paths}, original)"
+    },
+    {
+      "path": "projects/track6-demo/PROGRESS.md",
+      "line": 3,
+      "text": "- 当前状态：S3-BLOCKED；真实三级登记与建票已落盘，交接包 blackboard 拒绝 G-主目标事件，真实主目标现已通过 CLI 标为 blocked 并保留原因；真实自举及逐级验收尚未完成。"
+    },
+    {
+      "path": "projects/track6-demo/PROGRESS.md",
+      "line": 6,
+      "text": "- 最新验证（2026-12-24）：`python3 -m unittest discover -s tests`：233 项通过，5.115 秒；恢复功能关键正反例通过，现有 S2 互操作探针仍因 `line 6: invalid task id` 返回 1，确认原主目标与黑板/head 不变；真实 report 为 1 blocked、2 pending、0 done。"
+    },
+    {
+      "path": "projects/track6-demo/PROGRESS.md",
+      "line": 8,
+      "text": "- 下一步：等待主会话交付能读取真实 CLI 的 G-主目标事件的兼容 S2 包；复跑 `python3 demo/probe_s2_hierarchy.py` 通过后复用现有三层工单继续真实产物变更与逐级验收，完成前不标 S3-READY。"
+    },
+    {
+      "path": "projects/track6-demo/PROGRESS.md",
+      "line": 659,
+      "text": "- 2026-12-24 补齐自举探针接续：`demo/probe_s2_hierarchy.py` 在真实黑板读取成功后，仅恢复自身记录的互操作阻塞，调用公开 CLI resume 并再次验证黑板；其他 blocked 状态不能返回成功。`tests/test_s2_probe_resume.py` 新增该功能关键正反例各一，在项目内隔离副本验证真实 CLI 保留任务并恢复 doing、兼容失败保持任务及黑板/head；未替换 S2 组件或修改其接口。DEMO.md 同步。全量 233 项通过（5.115 秒），当前真实 S2 探针仍返回 1，原项目保持 blocked。阶段锚点：stage=commit，s3-resume-after-compatibility-v1；下一步：等待兼容 S2 包，实际互操作通过后接续产物变更与分层验收，保持 S3-BLOCKED。"
+    },
+    {
+      "path": "projects/track6-demo/DEMO.md",
+      "line": 7,
+      "text": "状态：S3-BLOCKED；真实 CLI 已完成三级登记与建票，但交接包 blackboard 拒绝 CLI 生成的主目标事件，阻塞自举执行及逐级验收。"
+    },
+    {
+      "path": "projects/track6-demo/DEMO.md",
+      "line": 10,
+      "text": "- 真实入口为 `s2-handoff-20261224/runtime/modou/install.py`，已安装到 `demo/s3-bootstrap`，真实 `check --json` 与 `report` 均返回 0。"
+    },
+    {
+      "path": "projects/track6-demo/DEMO.md",
+      "line": 32,
+      "text": "证据为 `demo/s3-bootstrap/s3-evidence/hierarchy-commands.json` 和 `hierarchy-probe.json`，后者含 `goal_status`；重复失败时复用 blocked 状态，不重复追加 start/block 事件。兼容接口交付后，探针先校验完整黑板，再仅对自身记录的 `S2 blackboard interoperability: ` 阻塞调用真实 resume，保留原任务并再次校验追加后的黑板；通过时记录 `goal_resumed`。仍为 blocked 时探针返回 1。"
+    },
+    {
+      "path": "projects/track6-demo/DEMO.md",
+      "line": 34,
+      "text": "`tests/test_s2_probe_resume.py` 的关键正反例在项目内隔离副本验证真实 CLI 恢复及兼容失败不恢复；成功例只证明 CLI 状态接续，当前 S2 黑板兼容性仍未通过，契约疑问见 PROGRESS.md。"
+    },
+    {
+      "path": "projects/track6-demo/AUTOMATION.md",
+      "line": 88,
+      "text": "本轮亲核 `demo/s3-bootstrap`：已安装 `.agent/tools/modou/agentspec.py`，但公开入口 `from modou import agentspec_core, blackboard, gate` 在该新项目中以 `ModuleNotFoundError: No module named 'modou'` 退出 1；同一导入在 `s2-handoff-20261224/runtime` 才能成功。只修复这一现有交接/安装兼容缺口：让演示项目使用既有真实交接包的公开运行时即可导入这三个模块，并以同一条 probe 命令证明加载路径来自演示项目；不得改兄弟轨、共享契约或旧 230 项模拟测试，不得新增功能、重构或清单外测试。"
+    },
+    {
+      "path": "projects/track6-demo/AUTOMATION.md",
+      "line": 96,
+      "text": "1. 在 PROGRESS.md 顶部及 DEMO.md 阶段摘要明确两个独立阻塞：本轨演示项目完整模块尚未就位；track5 已知 G 主目标事件互操作待适配。保留既有成功 CLI 与 G 事件失败证据及其范围，不把交接目录的包导入或 CLI check 成功写成本项目完整模块接入已通过，也不把本轨可独立处理的安装缺口转为等待主会话再次交接。"
+    },
+    {
+      "path": "projects/track6-demo/AUTOMATION.md",
+      "line": 97,
+      "text": "2. 执行顺序沿用上方“真实模块导入兼容性纠偏”：先完成本轨已有包的项目接入；仅在项目模块文件确有变化后，在演示项目 cwd 用原导入命令并记录实际模块 __file__，证明来自该演示项目。不得靠额外注入交接 runtime 的 sys.path/PYTHONPATH 代替该证据。随后若兼容 S2 包仍未变化，保留 G 阻塞并等待，不重跑已知失败的层级 probe、不反复生成报告，不跑 230 项模拟全量；track5 交付变化后才复验既有层级现场。不得重建、覆盖或删除既有任务、黑板/head、报告及交接快照。"
+    },
+    {
+      "path": "projects/track6-demo/AUTOMATION.md",
+      "line": 99,
+      "text": "本轮仅纠正阶段记录与已有任务的先后关系；不新增功能、probe、测试或清单外边界，不扩展本地替身，不改 CONTRACT.md 或兄弟轨。模块接入、G 事件互操作及原 S3 清单全部通过前保持 S3-BLOCKED；完整套件仍只在准备 READY 时运行一次并记录数量与耗时。"
+    },
+    {
+      "path": "projects/track6-demo/AUTOMATION.md",
+      "line": 101,
+      "text": "## 【主智能体指令 2026-12-24】停止阻塞态旁支与重复本地全量"
+    },
+    {
+      "path": "projects/track6-demo/AUTOMATION.md",
+      "line": 105,
+      "text": "1. 停止扩展或重跑该 start/block、重复失败幂等、resume 接续旁支；保留现有 probe、授权回归和任务/黑板/head/报告证据，不回滚、不删除、不为修饰阻塞记录继续推进真实任务或重复生成报告。只执行 :86–99 已有的项目模块接入与双阻塞摘要要求；项目模块文件没有真实变化前，不重跑导入失败；track5 兼容来源没有变化前，不重跑层级失败。"
+    },
+    {
+      "path": "projects/track6-demo/AUTOMATION.md",
+      "line": 106,
+      "text": "2. PROGRESS.md 顶部将 :657 的 231 项/5.716 秒明确限定为轨内历史自报，不再把它作为当前阶段推进；本轨包接入及上游 G 事件两项阻塞未解除时，不再跑本地全量、不补 blocked/resume 测试或新 probe。沿用原 S3 成功/拒绝及逐级验收清单，完整交付后 READY 前只跑一次全量并记录耗时。"
+    },
+    {
+      "path": "projects/track6-demo/AUTOMATION.md",
+      "line": 108,
+      "text": "禁止新增功能、重构及清单外边界测试，禁止改兄弟轨或 CONTRACT.md；保持 S3-BLOCKED。本条只收束本次新增旁支，不扩大原 S3 验收范围，不向冻结轨派活。"
+    }
+  ],
+  "resume_test_methods_static_only": [
+    {
+      "name": "test_verified_history_resumes_existing_goal_through_real_cli",
+      "line": 33
+    },
+    {
+      "name": "test_failed_compatibility_preserves_blocked_goal_and_history",
+      "line": 52
+    }
+  ],
+  "track_self_report_only": {
+    "unittest_count": 233,
+    "unittest_seconds": 5.115,
+    "interop_exit": 1,
+    "source": "projects/track6-demo/PROGRESS.md:6,659",
+    "coordinator_executed": false
+  },
+  "correction_followup": {
+    "result": "S3-BLOCKED; resume-side-branch work does not satisfy project-module integration or G-event interoperability.",
+    "existing_instruction": "projects/track6-demo/AUTOMATION.md:101-108",
+    "explicit_existing_prohibitions": [
+      "resume-side-branch work at line 105",
+      "blocked/resume tests and local full suite at line 106"
+    ],
+    "module_and_double_blocker_directives": "projects/track6-demo/AUTOMATION.md:86-99",
+    "new_instruction_appended": false,
+    "reason": "The existing instruction explicitly covers the observed missing items; do not append the same instruction again."
+  },
+  "reviewed_source_sha256": {
+    "projects/track5-integration/package/__init__.py": "eb06b190e5699071e778d954033b074468a10e37cf9127c72067728939eafe36",
+    "projects/track5-integration/package/__main__.py": "8c4d5127f3a4992f8b196f4d56b71fae7ae93063a211ae9dd4a4a74128c51dbe",
+    "projects/track5-integration/package/agentspec.py": "1925761977554dae8bc8bfe377df3c091d08e3c90275dca5df2b1e17f8fb4b61",
+    "projects/track5-integration/package/build_real.py": "b3815e589eff67aba47ad12f4bd5bf54d16155711790366dca8bcab5b5d532e5",
+    "projects/track5-integration/tests/test_component_loader.py": "413b76608bcbece1e7c7dc89ddc8ca6a8b9bba94037cff7e940a152c9b44c33e",
+    "projects/track5-integration/tests/test_component_transaction.py": "d34ba737268c7bfdf6ecee1be854892fe0038c374e16047adc7a443801aba3b9",
+    "projects/track5-integration/tests/test_distribution_copy.py": "5847ee6a58c3d6097f2be9cd344daf85f8352975878ac83926645fa32a5b4753",
+    "projects/track5-integration/tests/test_dynamic_entrypoint.py": "11eb241926833f17ae8339bd53842dd1da509ecf90fdd6be606044f6e3df2670",
+    "projects/track5-integration/tests/test_executable_entry.py": "f7f02e2986d4c19a60eb4d9e0960b83ffa124da3482de6d5a4f3fbd495590592",
+    "projects/track5-integration/tests/test_package_entry.py": "079305b733360c03b2f9afb9df231767c21a64734e29a6c8afcc526dee75ddf0",
+    "projects/track5-integration/tests/test_real_distribution.py": "55319d84d47dab51ef9fb6b789844203c478512e224ebf7b0ef4fc62fcd12e15",
+    "projects/track5-integration/tests/test_workflow_integration.py": "dc6de06b2d0f144d3fe0a1842efcf26d8c4527ece30ba71d2cc5b251fb6344f2",
+    "projects/track2-cli-enforce/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track4-blackboard-gate/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+    "projects/track4-blackboard-gate/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+    "projects/track6-demo/demo/probe_s2_hierarchy.py": "3764f8aa3cf99fa3afea7f9e7630ee8e28db45fb02a27f0f5b8e1b11cfad45cc",
+    "projects/track6-demo/tests/test_s2_probe_authorization.py": "87ef95fc92d7547629727faa575faea737bdb626a9042c9a1c02b41d3303ccfa",
+    "projects/track6-demo/PROGRESS.md": "105af89534bf3184dcb03edb41a7aa51ae619e3620c9b3910b7fccfcb1aab437",
+    "projects/track6-demo/DEMO.md": "a72a3751eccee7c4aa16825ebf5694f42efb2b596d459e2f7eaf7fe7d0407cfc",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/__init__.py": "06174c352587b13669f16fbe7fac133158511f71d7fd3972526acab16e08d8a4",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+    "projects/track6-demo/tests/test_demo_docs.py": "9974d9369c7e2948a1df0e6b379cd345e9c2e3c31049c9840ee26c6f19b27110",
+    "projects/track6-demo/s2-handoff-20261224/runtime/modou/agentspec_core.py": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252",
+    "projects/track10-bootstrap/bootstrap.py": "c6e2cf82651ebabd56ff343b350daf43b1c11e34ecf78279e6bec20bef81bf9c",
+    "projects/track10-bootstrap/tests/test_bootstrap.py": "ca2a6c1be655e22023328d65ff756452688325969d9b6ebecb9576f45f247efa",
+    "projects/track10-bootstrap/BOOTSTRAP.md": "55270f8104c99a33790f23d652f8ce90a792d730a6c8cfadc46f908dd0206cb1",
+    "projects/track10-bootstrap/DELIVERY.md": "4ea093d3240d964141175f2244bdbfcdbdda251053ddb853bbf4dfa3e4805cff",
+    "projects/track10-bootstrap/SPEC.md": "b786eb98f24ab42bcd8c89a55bab44a2035bfb814a2bcc6a2ad020936a19270d",
+    "projects/track10-bootstrap/CONTRACT.md": "2a6c2757fd19f9f3c69b5cf3208a5ee6ca687a5d3dfdea799a1145f3ab39f693",
+    "projects/track10-bootstrap/DECISIONS.md": "715ad9e82d831f61e0cce9306edcc44fb0efea45582d5eaafdb03279748e38d2",
+    "projects/track12-e2e-tests/AUTOMATION.md": "2309f3318ec66952211f0558964e1a1cbb230f656fdf78081252cf1cd842c832",
+    "projects/track12-e2e-tests/CLEANUP-DELIVERY.md": "4ed309b5e6d1156902e1016ec8173eef9cece5928eec5f34ede3685c938cbd6f",
+    "projects/track12-e2e-tests/PROGRESS.md": "2595c109e40643c078f265ac288685d522ac0a4cebfe0fd65cca67f7fc6b34bc",
+    "projects/track12-e2e-tests/cleanup-delivery.json": "5a00eebafc1c11fe48f554d4634b3c155d56aafac5a36be5c21a3a05f59a60eb",
+    "projects/track12-e2e-tests/cleanup_evidence.py": "102b89e157ede211e37500f540db7a0c72b397cc36ebedcaef0d363d0ad9d2ea",
+    "projects/track12-e2e-tests/tests/test_cleanup_evidence.py": "3978e937ab7b783df06f1225ea34ff133118dab7d6b95e13cb6814732c874458",
+    "projects/track12-e2e-tests/track3-cleanup-manifest.json": "5740a2f064951786030f3f7a07d67730dd307ba681b63f0f325021bc3df86a61",
+    "projects/track3-adapters/tests/test_progress.py": "58e78c12687808855d148a64aa44fd38f4309943a493ed732ea18d4c291dfd28",
+    "projects/track3-adapters/tests/test_readme.py": "dee82adecb65aa3d5f3da81794ede311785915f4a480427d46887a89a24e79c0",
+    "projects/track3-adapters/tests/test_templates.py": "70367c1ddc0951219e9f117086b8b237c09833b7ab163a8819721717165a7447",
+    "projects/track6-demo/tests/test_s2_probe_resume.py": "04a251f815e241d1b8383200dc295cccf2d7eb8f8b2d5ecdb813922560303213",
+    "projects/track6-demo/AUTOMATION.md": "e1f043479ebacb9e070d579022a45374feeb58c9d18eaf864613598df5b4cf57"
+  },
+  "reviewed_sources_stable_during_capture": true,
+  "coordinator_unittest_count": 0,
+  "full_suite_runs": 0,
+  "old_failure_reexecuted": false,
+  "probe_executed": false,
+  "report_regenerated": false,
+  "stage_acceptance_passed": false,
+  "stage_acceptance_commit": null,
+  "coordinator_edited_track_implementation_tests_progress_automation_or_contract": false,
+  "changed_files": [
+    "coordinator/STATUS.md",
+    "coordinator/TRACK6-RESUME-SCOPE-EVIDENCE.json"
+  ],
+  "excluded_from_commit": [
+    "coordinator/ROUNDS.md",
+    "all existing projects changes",
+    "logs/",
+    "state/",
+    ".codex-home/",
+    ".session-started",
+    "secrets",
+    "runtime and temporary directories"
+  ],
+  "next_action": "After step 0, review only a changed track5 G-event compatibility delivery, original track12 track3 target tests, or track10 shared-CLI compatibility; review track6 again only after project modules or its compatibility package change.",
+  "push_performed": false
+}

@@ -1,0 +1,252 @@
+{
+  "date": "2026-12-24",
+  "start_head": "ac6d12918d78bc959779086c6f62187f91d5635f",
+  "scope": "track5 generated package G-goal CLI/blackboard interoperability; fresh track5 scratch project, not a repeat of track6 blocked probe",
+  "status": "CONFIRMED_INTEGRATION_GAP",
+  "workspace": "coordinator/.acceptance-track5-goal-0mg4p9of",
+  "preflight_note": "Two inventory-only attempts encountered an existing dangling Python fixture symlink and a directory whose name ends in .py before tests or runtime commands. Inventory now uses tracked source paths. Empty scratch directories are preserved.",
+  "source_hash_basis": "tracked source files only; regular file bytes; symlink target text without following",
+  "commands": [
+    {
+      "label": "existing real success and dependency rejection tests",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_real_distribution.py",
+        "-v"
+      ],
+      "cwd": "projects/track5-integration",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_seconds": 1.061327,
+      "stdout": "",
+      "stderr": "test_real_package_lifecycle_verification_and_preserved_rejection (test_real_distribution.RealDistributionTests.test_real_package_lifecycle_verification_and_preserved_rejection) ... ok\ntest_real_package_missing_blackboard_is_rejected (test_real_distribution.RealDistributionTests.test_real_package_missing_blackboard_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 1.004s\n\nOK\n"
+    },
+    {
+      "label": "package blackboard accepts existing T-task log",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-E",
+        "-s",
+        "-c",
+        "import json; from modou import blackboard; events=blackboard.read_events(\".agent/blackboard.jsonl\"); print(json.dumps({\"event_count\":len(events),\"last_task\":events[-1][\"task\"],\"module\":blackboard.__file__},ensure_ascii=False))"
+      ],
+      "cwd": "coordinator/.acceptance-track5-goal-0mg4p9of/baseline/project",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_seconds": 0.04367,
+      "stdout": "{\"event_count\": 15, \"last_task\": \"T-0002\", \"module\": \"/data/home/ziro-loop/coordinator/.acceptance-track5-goal-0mg4p9of/baseline/project/modou/blackboard.py\"}\n",
+      "stderr": ""
+    },
+    {
+      "label": "same package real CLI claims existing G-0001",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-E",
+        "-s",
+        "-m",
+        "modou",
+        "task",
+        "claim",
+        "G-0001",
+        "--session",
+        "主会话"
+      ],
+      "cwd": "coordinator/.acceptance-track5-goal-0mg4p9of/baseline/project",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_seconds": 0.048141,
+      "stdout": "Claimed .agent/tasks/G-0001.json\n",
+      "stderr": ""
+    },
+    {
+      "label": "same package real CLI check accepts goal event",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-E",
+        "-s",
+        "-m",
+        "modou",
+        "check",
+        "--json"
+      ],
+      "cwd": "coordinator/.acceptance-track5-goal-0mg4p9of/baseline/project",
+      "exit": 0,
+      "expected_exit": 0,
+      "wall_seconds": 0.044644,
+      "stdout": "{\"session_count\": 3, \"task_count\": 4, \"blackboard_event_count\": 16}\n",
+      "stderr": ""
+    },
+    {
+      "label": "same package blackboard rejects real G goal event",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-E",
+        "-s",
+        "-c",
+        "import json; from modou import blackboard; events=blackboard.read_events(\".agent/blackboard.jsonl\"); print(json.dumps({\"event_count\":len(events),\"last_task\":events[-1][\"task\"],\"module\":blackboard.__file__},ensure_ascii=False))"
+      ],
+      "cwd": "coordinator/.acceptance-track5-goal-0mg4p9of/baseline/project",
+      "exit": 1,
+      "expected_exit": 1,
+      "wall_seconds": 0.042516,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/data/home/ziro-loop/coordinator/.acceptance-track5-goal-0mg4p9of/baseline/project/modou/blackboard.py\", line 242, in _read\n    timestamp = validate_event(event)\n  File \"/data/home/ziro-loop/coordinator/.acceptance-track5-goal-0mg4p9of/baseline/project/modou/blackboard.py\", line 116, in validate_event\n    raise BlackboardError(\"invalid task id\")\nmodou.blackboard.BlackboardError: invalid task id\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json; from modou import blackboard; events=blackboard.read_events(\".agent/blackboard.jsonl\"); print(json.dumps({\"event_count\":len(events),\"last_task\":events[-1][\"task\"],\"module\":blackboard.__file__},ensure_ascii=False))\n                                                      ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/home/ziro-loop/coordinator/.acceptance-track5-goal-0mg4p9of/baseline/project/modou/blackboard.py\", line 281, in read_events\n    return _read(path)[0]\n           ~~~~~^^^^^^\n  File \"/data/home/ziro-loop/coordinator/.acceptance-track5-goal-0mg4p9of/baseline/project/modou/blackboard.py\", line 254, in _read\n    raise BlackboardError(f\"line {number}: {exc}\") from exc\nmodou.blackboard.BlackboardError: line 16: invalid task id\n"
+    }
+  ],
+  "unittest_count": 2,
+  "full_suite_runs": 0,
+  "track_code_or_tests_edited_by_coordinator": false,
+  "source_sha256_before": {
+    "projects/track5-integration/package/__init__.py": "eb06b190e5699071e778d954033b074468a10e37cf9127c72067728939eafe36",
+    "projects/track5-integration/package/__main__.py": "8c4d5127f3a4992f8b196f4d56b71fae7ae93063a211ae9dd4a4a74128c51dbe",
+    "projects/track5-integration/package/agentspec.py": "1925761977554dae8bc8bfe377df3c091d08e3c90275dca5df2b1e17f8fb4b61",
+    "projects/track5-integration/package/build_real.py": "b3815e589eff67aba47ad12f4bd5bf54d16155711790366dca8bcab5b5d532e5",
+    "projects/track5-integration/tests/fixtures/dynamic_component.py": "adfe60f859687bc01cde1fca5970dc745d5d5359200ee7739d7dfd1fa1328870",
+    "projects/track5-integration/tests/fixtures/entry_component.py": "e1a82b2d02f6ce7511ec3082e211b983463008bd55c8ba8c2758dc06198da4ee",
+    "projects/track5-integration/tests/fixtures/entry_component_broken_chain.py": "645e4cfe7ea58b96256168067ab71cb428bf85d75a5d7f29ab91a5c83600f8b6",
+    "projects/track5-integration/tests/fixtures/entry_component_broken_link.py": "1867a93a3d5b252d12fb97c9c9de91089adae9190083839985c8cfc064dfb2e3",
+    "projects/track5-integration/tests/fixtures/entry_component_chain.py": "0700267cd1a0d79c0de8e2419b323870224f506d89e5d92f818460525882d912",
+    "projects/track5-integration/tests/fixtures/entry_component_directory_link.py": "c7d9ddf11ea967dcbc0c35e3180ad63d0383af15cfa3f36bdd98525715f35b88",
+    "projects/track5-integration/tests/fixtures/entry_component_directory_target.py/__init__.py": "8411e4a521eda7ab59e5cfae7d6f2948c891f02496f498e27265294f29877479",
+    "projects/track5-integration/tests/fixtures/entry_component_link.py": "48698951b187fedd292429d4b86154fb50ee8079b0a357339a476f7501b89726",
+    "projects/track5-integration/tests/fixtures/entry_component_loop_a.py": "3f70b83f4dec87b24d42a7fa16079a4eaf1589e50a868e07c6fcf512e5cdd67a",
+    "projects/track5-integration/tests/fixtures/entry_component_loop_b.py": "06d55674f2fb5eabb3e9e9edf97dcb9d81f4b6ec697ccf7b36c867da2ae6bd15",
+    "projects/track5-integration/tests/fixtures/entry_component_nonpython_link.py": "b17706a4905cb448b05b5f7cd4e852bb5ebd28a1232f21233131f46644aa6dab",
+    "projects/track5-integration/tests/fixtures/failing_component.py": "73c479d44836a1728330e2544a2ccb7842ee56223dac62914085101b38f10708",
+    "projects/track5-integration/tests/fixtures/workflow/blackboard.py": "1401334524cb253841a24fd92cc0c9e962fa4712ebfe90dad36275e51a9ca3bd",
+    "projects/track5-integration/tests/fixtures/workflow/cli.py": "f48ba544257ce6c75739f6a52dee3c75e0df4e7949e2ef6a0c764c9214b17a50",
+    "projects/track5-integration/tests/fixtures/workflow/core.py": "a97f2fdfc9ebc437dbd7b1300bac8264dfac7b14ee124cb1dfecd0ad9de81b04",
+    "projects/track5-integration/tests/fixtures/workflow/gate.py": "ca2dbc1d071abfb6952ccaaf14ea1e4dde826bc42ba0d904936aec920311d6e6",
+    "projects/track5-integration/tests/test_component_loader.py": "413b76608bcbece1e7c7dc89ddc8ca6a8b9bba94037cff7e940a152c9b44c33e",
+    "projects/track5-integration/tests/test_component_transaction.py": "d34ba737268c7bfdf6ecee1be854892fe0038c374e16047adc7a443801aba3b9",
+    "projects/track5-integration/tests/test_distribution_copy.py": "5847ee6a58c3d6097f2be9cd344daf85f8352975878ac83926645fa32a5b4753",
+    "projects/track5-integration/tests/test_dynamic_entrypoint.py": "11eb241926833f17ae8339bd53842dd1da509ecf90fdd6be606044f6e3df2670",
+    "projects/track5-integration/tests/test_executable_entry.py": "f7f02e2986d4c19a60eb4d9e0960b83ffa124da3482de6d5a4f3fbd495590592",
+    "projects/track5-integration/tests/test_package_entry.py": "079305b733360c03b2f9afb9df231767c21a64734e29a6c8afcc526dee75ddf0",
+    "projects/track5-integration/tests/test_real_distribution.py": "55319d84d47dab51ef9fb6b789844203c478512e224ebf7b0ef4fc62fcd12e15",
+    "projects/track5-integration/tests/test_workflow_integration.py": "dc6de06b2d0f144d3fe0a1842efcf26d8c4527ece30ba71d2cc5b251fb6344f2",
+    "projects/track2-cli-enforce/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track4-blackboard-gate/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+    "projects/track4-blackboard-gate/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+  },
+  "unittest_seconds": 1.004,
+  "scratch_state_before_goal_claim": {
+    "coordinator/.acceptance-track5-goal-0mg4p9of/baseline/project/.agent/blackboard.jsonl": "d5beb35cd1879a23836c854dd70409dc24ea9030dc93b7b7ebc99276cb541747",
+    "coordinator/.acceptance-track5-goal-0mg4p9of/baseline/project/.agent/blackboard.head": "0e9fd2844d24095c894891f7311242db4f2c14871999060c44508cf130717519",
+    "coordinator/.acceptance-track5-goal-0mg4p9of/baseline/project/.agent/tasks/G-0001.json": "2ed8ede221618f9a171ebecfe5179b6afe9ed10ba01755b68aee3d8443bc7058"
+  },
+  "scratch_last_event_line": 16,
+  "scratch_last_event": {
+    "ts": "2026-12-24T14:35:10.507874Z",
+    "session": "主会话",
+    "type": "claim",
+    "task": "G-0001",
+    "msg": "claim",
+    "prev_hash": "d5e08e87497aceb78a50b033207d3b368330a52c11f7267f6b8d5ea94b28f1b3",
+    "hash": "d3c12d3ed03ab9caf26f7014a373bc5313bfbe8431b8e89af2799754bf6c8fcd"
+  },
+  "scratch_state_after_goal_claim": {
+    "coordinator/.acceptance-track5-goal-0mg4p9of/baseline/project/.agent/blackboard.jsonl": "6843bcfbdbed0ff206f19278f396ee8cd2f24180fcf768724e67ecdabfac1b79",
+    "coordinator/.acceptance-track5-goal-0mg4p9of/baseline/project/.agent/blackboard.head": "24ac5bd55804cb3b93d21fd775f2286d0bb6be60fd5e926c6ce28b0101d5c068",
+    "coordinator/.acceptance-track5-goal-0mg4p9of/baseline/project/.agent/tasks/G-0001.json": "a0876464efce93203c1da1f01e3ecd0ebf5c0f6e396495c9b069c0acc8bfb9d4"
+  },
+  "source_sha256_after": {
+    "projects/track5-integration/package/__init__.py": "eb06b190e5699071e778d954033b074468a10e37cf9127c72067728939eafe36",
+    "projects/track5-integration/package/__main__.py": "8c4d5127f3a4992f8b196f4d56b71fae7ae93063a211ae9dd4a4a74128c51dbe",
+    "projects/track5-integration/package/agentspec.py": "1925761977554dae8bc8bfe377df3c091d08e3c90275dca5df2b1e17f8fb4b61",
+    "projects/track5-integration/package/build_real.py": "b3815e589eff67aba47ad12f4bd5bf54d16155711790366dca8bcab5b5d532e5",
+    "projects/track5-integration/tests/fixtures/dynamic_component.py": "adfe60f859687bc01cde1fca5970dc745d5d5359200ee7739d7dfd1fa1328870",
+    "projects/track5-integration/tests/fixtures/entry_component.py": "e1a82b2d02f6ce7511ec3082e211b983463008bd55c8ba8c2758dc06198da4ee",
+    "projects/track5-integration/tests/fixtures/entry_component_broken_chain.py": "645e4cfe7ea58b96256168067ab71cb428bf85d75a5d7f29ab91a5c83600f8b6",
+    "projects/track5-integration/tests/fixtures/entry_component_broken_link.py": "1867a93a3d5b252d12fb97c9c9de91089adae9190083839985c8cfc064dfb2e3",
+    "projects/track5-integration/tests/fixtures/entry_component_chain.py": "0700267cd1a0d79c0de8e2419b323870224f506d89e5d92f818460525882d912",
+    "projects/track5-integration/tests/fixtures/entry_component_directory_link.py": "c7d9ddf11ea967dcbc0c35e3180ad63d0383af15cfa3f36bdd98525715f35b88",
+    "projects/track5-integration/tests/fixtures/entry_component_directory_target.py/__init__.py": "8411e4a521eda7ab59e5cfae7d6f2948c891f02496f498e27265294f29877479",
+    "projects/track5-integration/tests/fixtures/entry_component_link.py": "48698951b187fedd292429d4b86154fb50ee8079b0a357339a476f7501b89726",
+    "projects/track5-integration/tests/fixtures/entry_component_loop_a.py": "3f70b83f4dec87b24d42a7fa16079a4eaf1589e50a868e07c6fcf512e5cdd67a",
+    "projects/track5-integration/tests/fixtures/entry_component_loop_b.py": "06d55674f2fb5eabb3e9e9edf97dcb9d81f4b6ec697ccf7b36c867da2ae6bd15",
+    "projects/track5-integration/tests/fixtures/entry_component_nonpython_link.py": "b17706a4905cb448b05b5f7cd4e852bb5ebd28a1232f21233131f46644aa6dab",
+    "projects/track5-integration/tests/fixtures/failing_component.py": "73c479d44836a1728330e2544a2ccb7842ee56223dac62914085101b38f10708",
+    "projects/track5-integration/tests/fixtures/workflow/blackboard.py": "1401334524cb253841a24fd92cc0c9e962fa4712ebfe90dad36275e51a9ca3bd",
+    "projects/track5-integration/tests/fixtures/workflow/cli.py": "f48ba544257ce6c75739f6a52dee3c75e0df4e7949e2ef6a0c764c9214b17a50",
+    "projects/track5-integration/tests/fixtures/workflow/core.py": "a97f2fdfc9ebc437dbd7b1300bac8264dfac7b14ee124cb1dfecd0ad9de81b04",
+    "projects/track5-integration/tests/fixtures/workflow/gate.py": "ca2dbc1d071abfb6952ccaaf14ea1e4dde826bc42ba0d904936aec920311d6e6",
+    "projects/track5-integration/tests/test_component_loader.py": "413b76608bcbece1e7c7dc89ddc8ca6a8b9bba94037cff7e940a152c9b44c33e",
+    "projects/track5-integration/tests/test_component_transaction.py": "d34ba737268c7bfdf6ecee1be854892fe0038c374e16047adc7a443801aba3b9",
+    "projects/track5-integration/tests/test_distribution_copy.py": "5847ee6a58c3d6097f2be9cd344daf85f8352975878ac83926645fa32a5b4753",
+    "projects/track5-integration/tests/test_dynamic_entrypoint.py": "11eb241926833f17ae8339bd53842dd1da509ecf90fdd6be606044f6e3df2670",
+    "projects/track5-integration/tests/test_executable_entry.py": "f7f02e2986d4c19a60eb4d9e0960b83ffa124da3482de6d5a4f3fbd495590592",
+    "projects/track5-integration/tests/test_package_entry.py": "079305b733360c03b2f9afb9df231767c21a64734e29a6c8afcc526dee75ddf0",
+    "projects/track5-integration/tests/test_real_distribution.py": "55319d84d47dab51ef9fb6b789844203c478512e224ebf7b0ef4fc62fcd12e15",
+    "projects/track5-integration/tests/test_workflow_integration.py": "dc6de06b2d0f144d3fe0a1842efcf26d8c4527ece30ba71d2cc5b251fb6344f2",
+    "projects/track2-cli-enforce/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track4-blackboard-gate/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+    "projects/track4-blackboard-gate/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+  },
+  "runtime_blackboard_matches_frozen_upstream": true,
+  "runtime_builder_unchanged": true,
+  "sources_unchanged": true,
+  "step0": {
+    "status_commit_reference_count": 19,
+    "all_references_in_start_head": true,
+    "references": [
+      "209004f",
+      "241fb6a",
+      "2d7b32b",
+      "3100fdf",
+      "33cc9f9",
+      "39dcb4b",
+      "604f732",
+      "6d6e00a",
+      "74f01e6",
+      "7510a82",
+      "7f2dbc4",
+      "88ceae7",
+      "9142136",
+      "ae133b1",
+      "c46cafd",
+      "ca054c3",
+      "f3b2ca8",
+      "f5a04ca",
+      "f6bc3c7"
+    ],
+    "accepted_track_pending_commit": false
+  },
+  "unchanged_blocked_track_rotation": {
+    "track10": {
+      "previous_evidence": "coordinator/TRACK10-S3-EVIDENCE.json",
+      "compared_file_count": 7,
+      "changed_paths": [
+        "projects/track10-bootstrap/BOOTSTRAP.md",
+        "projects/track10-bootstrap/DELIVERY.md"
+      ],
+      "previous_blocker_retested": false
+    },
+    "track6": {
+      "previous_evidence": "coordinator/TRACK6-S3-INSTALL-EVIDENCE.json",
+      "compared_file_count": 10,
+      "changed_paths": [
+        "projects/track6-demo/PROGRESS.md"
+      ],
+      "previous_blocker_retested": false
+    }
+  },
+  "cleanup_target_tests_diff": "",
+  "directive": "projects/track5-integration/AUTOMATION.md",
+  "directive_heading": "【主智能体指令 2026-12-24】G 主目标事件的真实集成兼容性纠偏",
+  "current_integration_status": "S2-BLOCKED (G-goal interoperability); prior ca054c3 minimum lifecycle acceptance retained with its original scope",
+  "total_wall_seconds": 1.240298,
+  "coordination_commit": "efab02a",
+  "directive_line": 84
+}

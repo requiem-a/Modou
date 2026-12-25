@@ -1,0 +1,375 @@
+{
+  "date": "2026-12-24",
+  "recorded_at_utc": "2026-12-24T16:08:05.329904+00:00",
+  "start_head": "408eb66a96477a3390d90642a5629cf49a8bc646",
+  "scope": "One review of the new unapplied track8 candidate from track12; existing correction reused. No stage acceptance or candidate execution.",
+  "step0": {
+    "status_commit_reference_count": 35,
+    "all_references_in_head": true,
+    "initial_index_empty": true,
+    "accepted_stage_awaiting_commit": false
+  },
+  "required_reading": [
+    "coordinator/STATUS.md",
+    "coordinator/ROUNDS.md last four rounds",
+    "DECISIONS.md rulings 9-12",
+    "PLAN.md phase definitions and quantification",
+    "projects/*/PROGRESS.md top sections (13 project tracks)",
+    "supervisor.py:90-129 TRACK_OVERRIDES and formation update"
+  ],
+  "queue_source_comparisons": {
+    "track5": {
+      "baseline": "coordinator/TRACK12-TRACK7-SCOPE-EVIDENCE.json queue_source_comparisons.track5.source_sha256",
+      "file_count": 15,
+      "changed_paths": [],
+      "source_sha256": {
+        "projects/track5-integration/package/__init__.py": "eb06b190e5699071e778d954033b074468a10e37cf9127c72067728939eafe36",
+        "projects/track5-integration/package/__main__.py": "8c4d5127f3a4992f8b196f4d56b71fae7ae93063a211ae9dd4a4a74128c51dbe",
+        "projects/track5-integration/package/agentspec.py": "1925761977554dae8bc8bfe377df3c091d08e3c90275dca5df2b1e17f8fb4b61",
+        "projects/track5-integration/package/build_real.py": "b3815e589eff67aba47ad12f4bd5bf54d16155711790366dca8bcab5b5d532e5",
+        "projects/track5-integration/tests/test_component_loader.py": "413b76608bcbece1e7c7dc89ddc8ca6a8b9bba94037cff7e940a152c9b44c33e",
+        "projects/track5-integration/tests/test_component_transaction.py": "d34ba737268c7bfdf6ecee1be854892fe0038c374e16047adc7a443801aba3b9",
+        "projects/track5-integration/tests/test_distribution_copy.py": "5847ee6a58c3d6097f2be9cd344daf85f8352975878ac83926645fa32a5b4753",
+        "projects/track5-integration/tests/test_dynamic_entrypoint.py": "11eb241926833f17ae8339bd53842dd1da509ecf90fdd6be606044f6e3df2670",
+        "projects/track5-integration/tests/test_executable_entry.py": "f7f02e2986d4c19a60eb4d9e0960b83ffa124da3482de6d5a4f3fbd495590592",
+        "projects/track5-integration/tests/test_package_entry.py": "079305b733360c03b2f9afb9df231767c21a64734e29a6c8afcc526dee75ddf0",
+        "projects/track5-integration/tests/test_real_distribution.py": "55319d84d47dab51ef9fb6b789844203c478512e224ebf7b0ef4fc62fcd12e15",
+        "projects/track5-integration/tests/test_workflow_integration.py": "dc6de06b2d0f144d3fe0a1842efcf26d8c4527ece30ba71d2cc5b251fb6344f2",
+        "projects/track2-cli-enforce/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "projects/track4-blackboard-gate/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "projects/track4-blackboard-gate/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+      }
+    },
+    "track6": {
+      "baseline": "coordinator/TRACK12-TRACK7-SCOPE-EVIDENCE.json queue_source_comparisons.track6.source_sha256",
+      "file_count": 10,
+      "changed_paths": [],
+      "source_sha256": {
+        "projects/track6-demo/demo/probe_s2_hierarchy.py": "316a6c7b7eccd160fbbf5ce5d06d6a33ef702bcf0f869a8d1be49a6b1226eac6",
+        "projects/track6-demo/tests/test_s2_probe_authorization.py": "87ef95fc92d7547629727faa575faea737bdb626a9042c9a1c02b41d3303ccfa",
+        "projects/track6-demo/PROGRESS.md": "df8e09cdab2aae4ae91429ca8d5f21233a55052097eeea8ed991a96558f44a02",
+        "projects/track6-demo/DEMO.md": "5ed6f2cf564462b84f14b3253e73b9031dac0e9bd22030f35370c79de40d4ab9",
+        "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/__init__.py": "06174c352587b13669f16fbe7fac133158511f71d7fd3972526acab16e08d8a4",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+        "projects/track6-demo/tests/test_demo_docs.py": "9974d9369c7e2948a1df0e6b379cd345e9c2e3c31049c9840ee26c6f19b27110",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/agentspec_core.py": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252"
+      }
+    },
+    "track10": {
+      "baseline": "coordinator/TRACK12-TRACK7-SCOPE-EVIDENCE.json queue_source_comparisons.track10.source_sha256",
+      "file_count": 7,
+      "changed_paths": [],
+      "source_sha256": {
+        "projects/track10-bootstrap/bootstrap.py": "c6e2cf82651ebabd56ff343b350daf43b1c11e34ecf78279e6bec20bef81bf9c",
+        "projects/track10-bootstrap/tests/test_bootstrap.py": "ca2a6c1be655e22023328d65ff756452688325969d9b6ebecb9576f45f247efa",
+        "projects/track10-bootstrap/BOOTSTRAP.md": "55270f8104c99a33790f23d652f8ce90a792d730a6c8cfadc46f908dd0206cb1",
+        "projects/track10-bootstrap/DELIVERY.md": "4ea093d3240d964141175f2244bdbfcdbdda251053ddb853bbf4dfa3e4805cff",
+        "projects/track10-bootstrap/SPEC.md": "b786eb98f24ab42bcd8c89a55bab44a2035bfb814a2bcc6a2ad020936a19270d",
+        "projects/track10-bootstrap/CONTRACT.md": "2a6c2757fd19f9f3c69b5cf3208a5ee6ca687a5d3dfdea799a1145f3ab39f693",
+        "projects/track10-bootstrap/DECISIONS.md": "715ad9e82d831f61e0cce9306edcc44fb0efea45582d5eaafdb03279748e38d2"
+      }
+    }
+  },
+  "root_instance": {
+    "baseline": "coordinator/TRACK10-CORRECTION-FOLLOWUP-EVIDENCE.json root_instance.sha256",
+    "file_count": 9,
+    "changed_paths": [],
+    "shared_lock_exists": false,
+    "sha256": {
+      "blackboard.head": "cce51eec6e40825f89975a3766ce58004d562043b85ec0d3013e70f61c36068d",
+      "blackboard.jsonl": "a76e1bdfc9cff1caa7b8a302cc2cf680978717f2575518f9fa0871855ef67ae5",
+      "bootstrap.json": "37c3083806f4a29eb28dfbff0c437a35413f22ef92d1974a3788f23114c96649",
+      "reports/G-0010-20261224-132519.json": "2df4fdd1353870a03d03e00c56b3eeb000c16a74ecf1ab3111b3b63443fff1e7",
+      "sessions.json": "9ed630a0b730a0b8c17e6b672c678e7deee252ac1e5e67c7d223be48c86267ca",
+      "spec.md": "b9dc9a1f7020b9eea2e1ccde0d3f2b9cb8383f9e13270b988c08f7ece6f003b3",
+      "tasks/G-0010.json": "8008413368ff0afce93102bbe23d979a86b5e6d57cca9604081e13cf5f39e2af",
+      "tasks/T-1000.json": "4717c1aaf8824eec1c72390ab2aaf9dfe6157c92cae08a495698b4badef9538f",
+      "tasks/T-1001.json": "8c8fd2d3f6084f5c21f7a75c10fc7f81457988e982b2f44fd883f532f8e70feb"
+    },
+    "paths_relative_to": ".agent/"
+  },
+  "track6_project_modou_exists": false,
+  "head_diffs": {
+    "track8_target_tests": "",
+    "track3_target_tests": "",
+    "frozen_track2_implementation_and_tests": "",
+    "frozen_track4": "",
+    "track7_target_tests": ""
+  },
+  "track8_candidate": {
+    "manifest": "projects/track12-e2e-tests/track8-cleanup-manifest.json",
+    "target_written": false,
+    "target": "projects/track8-docs/tests/test_adapters_guide.py",
+    "worktree_test_method_count": 93,
+    "proposed_removed_method_count": 71,
+    "actually_removed_method_count": 0,
+    "proposed_methods_still_present_at_lines": {
+      "test_adapters_guide.AdapterGuideTests.test_empty_or_whitespace_guide_is_rejected": 10,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rows_with_leading_space_are_rejected": 16,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rows_with_trailing_space_are_rejected": 22,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_accepts_extra_cell_padding_spaces": 28,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_repeated_internal_spaces_in_entries": 34,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_repeated_internal_spaces_in_references": 49,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_tabs_inside_project_entries": 64,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_tabs_inside_references": 79,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_nonbreaking_spaces_inside_entries": 94,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_nonbreaking_spaces_inside_references": 109,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_zero_width_spaces_inside_entries": 124,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_zero_width_spaces_inside_references": 139,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_bom_inside_project_entries": 154,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_bom_inside_references": 169,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_bidi_overrides_inside_project_entries": 184,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_bidi_overrides_inside_references": 199,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_bidi_isolates_inside_project_entries": 214,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_bidi_isolates_inside_references": 229,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_combining_marks_inside_project_entries": 244,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_combining_marks_inside_references": 259,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_mixed_script_homoglyphs_in_file_entries": 274,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_mixed_script_homoglyphs_in_references": 284,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_fullwidth_ascii_in_project_entries": 299,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_fullwidth_ascii_in_references": 314,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_compatibility_characters_in_project_entries": 329,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_compatibility_characters_in_references": 344,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_soft_hyphens_inside_project_entries": 359,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_soft_hyphens_inside_references": 374,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_variation_selectors_inside_project_entries": 389,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_variation_selectors_inside_references": 404,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_unicode_line_separators_in_entries_and_references": 419,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_unicode_paragraph_separators_in_entries_and_references": 437,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_vertical_controls_in_entries_and_references": 455,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_next_line_controls_in_entries_and_references": 471,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_nul_in_project_entries": 486,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_nul_in_references": 496,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_rejects_other_c0_controls_in_entries_and_references": 511,
+      "test_adapters_guide.AdapterGuideTests.test_guide_without_final_newline_passes": 536,
+      "test_adapters_guide.AdapterGuideTests.test_guide_without_final_crlf_or_cr_terminator_passes": 540,
+      "test_adapters_guide.AdapterGuideTests.test_guide_with_crlf_line_endings_passes": 548,
+      "test_adapters_guide.AdapterGuideTests.test_guide_with_cr_line_endings_passes": 552,
+      "test_adapters_guide.AdapterGuideTests.test_guide_with_mixed_cr_lf_and_crlf_passes": 556,
+      "test_adapters_guide.AdapterGuideTests.test_guide_with_mixed_lf_and_crlf_line_endings_passes": 561,
+      "test_adapters_guide.AdapterGuideTests.test_shared_example_with_mixed_lf_and_crlf_passes": 566,
+      "test_adapters_guide.AdapterGuideTests.test_entry_examples_with_crlf_body_and_closing_fences_pass": 571,
+      "test_adapters_guide.AdapterGuideTests.test_each_entry_example_accepts_mixed_cr_lf_and_crlf": 582,
+      "test_adapters_guide.AdapterGuideTests.test_each_entry_example_accepts_cr_only_internal_lines": 594,
+      "test_adapters_guide.AdapterGuideTests.test_each_agent_reference_mapping_rejects_extra_text": 655,
+      "test_adapters_guide.AdapterGuideTests.test_each_agent_reference_requires_single_inline_code_span": 671,
+      "test_adapters_guide.AdapterGuideTests.test_each_agent_reference_rejects_unpaired_backticks": 688,
+      "test_adapters_guide.AdapterGuideTests.test_claude_example_must_be_a_complete_markdown_code_block": 714,
+      "test_adapters_guide.AdapterGuideTests.test_shared_example_must_be_a_complete_markdown_code_block": 734,
+      "test_adapters_guide.AdapterGuideTests.test_drifted_duplicate_entry_examples_are_rejected": 758,
+      "test_adapters_guide.AdapterGuideTests.test_unclosed_duplicate_examples_do_not_consume_later_fences": 770,
+      "test_adapters_guide.AdapterGuideTests.test_entry_examples_reject_fences_with_extra_backticks": 783,
+      "test_adapters_guide.AdapterGuideTests.test_entry_examples_reject_fence_whitespace": 802,
+      "test_adapters_guide.AdapterGuideTests.test_entry_examples_reject_indented_fences": 822,
+      "test_adapters_guide.AdapterGuideTests.test_entry_examples_reject_indented_content_lines": 841,
+      "test_adapters_guide.AdapterGuideTests.test_entry_examples_reject_tab_indented_content": 856,
+      "test_adapters_guide.AdapterGuideTests.test_claude_example_rejects_duplicate_spec_reference_line": 869,
+      "test_adapters_guide.AdapterGuideTests.test_shared_example_rejects_duplicate_instruction_line": 876,
+      "test_adapters_guide.AdapterGuideTests.test_entry_examples_reject_extra_blank_or_explanatory_lines": 894,
+      "test_adapters_guide.AdapterGuideTests.test_entry_examples_reject_whitespace_only_content_lines": 907,
+      "test_adapters_guide.AdapterGuideTests.test_entry_examples_reject_trailing_content_whitespace": 919,
+      "test_adapters_guide.AdapterGuideTests.test_each_agent_project_entry_mapping_rejects_extra_text": 951,
+      "test_adapters_guide.AdapterGuideTests.test_project_and_reference_cells_require_single_inline_code_spans": 973,
+      "test_adapters_guide.AdapterGuideTests.test_project_and_reference_cells_reject_unpaired_backticks": 988,
+      "test_adapters_guide.AdapterGuideTests.test_agent_rows_reject_extra_columns": 1037,
+      "test_adapters_guide.AdapterGuideTests.test_agent_rows_require_both_outer_pipes": 1052,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_separator_accepts_alignment_and_rejects_bad_colons": 1071,
+      "test_adapters_guide.AdapterGuideTests.test_adapter_table_separator_requires_at_least_three_hyphens_per_column": 1079
+    },
+    "whole_target_bytes_equal_head": true,
+    "source_patch_runner_hashes_match": {
+      "source_manifest": true,
+      "source_replay": true,
+      "patch_manifest": true,
+      "patch_replay": true,
+      "runner_replay": true
+    },
+    "patch_removes_exactly_manifest_methods": true,
+    "patch_adds_test_methods": false,
+    "retained_ids_match_manifest": true,
+    "categories_match_manifest": true,
+    "runner_scope": {
+      "path": "projects/track12-e2e-tests/verify_track8_cleanup.py",
+      "discovery_line": 21,
+      "in_memory_replacement_lines": [
+        75,
+        80
+      ],
+      "target_unchanged_check_lines": [
+        89,
+        91
+      ],
+      "selection": "test_adapters_guide.py",
+      "executed_by_this_coordinator": false
+    },
+    "handoff_to_main_session": {
+      "progress_lines": [
+        5,
+        12,
+        14
+      ],
+      "document": "projects/track12-e2e-tests/TRACK8-CLEANUP.md",
+      "lines": [
+        22,
+        26,
+        29
+      ],
+      "applied_by_this_coordinator": false
+    }
+  },
+  "track3_original_required_methods": [
+    {
+      "test_id": "test_progress.ProgressTests.test_module_summary_counts_match_managed_template_mappings",
+      "path": "projects/track3-adapters/tests/test_progress.py",
+      "line": 14,
+      "present": true
+    },
+    {
+      "test_id": "test_readme.ReadmeTests.test_conflicting_managed_source_hardlinks_are_documented",
+      "path": "projects/track3-adapters/tests/test_readme.py",
+      "line": 78,
+      "present": true
+    },
+    {
+      "test_id": "test_readme.ReadmeTests.test_documented_workflow_and_exit_contract_are_present",
+      "path": "projects/track3-adapters/tests/test_readme.py",
+      "line": 9,
+      "present": true
+    },
+    {
+      "test_id": "test_readme.ReadmeTests.test_hardlink_merge_behavior_is_documented",
+      "path": "projects/track3-adapters/tests/test_readme.py",
+      "line": 60,
+      "present": true
+    },
+    {
+      "test_id": "test_readme.ReadmeTests.test_independent_template_links_resolve_to_existing_files",
+      "path": "projects/track3-adapters/tests/test_readme.py",
+      "line": 43,
+      "present": true
+    },
+    {
+      "test_id": "test_readme.ReadmeTests.test_install_targets_match_installer_mapping",
+      "path": "projects/track3-adapters/tests/test_readme.py",
+      "line": 28,
+      "present": true
+    },
+    {
+      "test_id": "test_readme.ReadmeTests.test_recovery_documentation_preserves_verified_limits",
+      "path": "projects/track3-adapters/tests/test_readme.py",
+      "line": 50,
+      "present": true
+    },
+    {
+      "test_id": "test_readme.ReadmeTests.test_source_sync_hardlink_alias_behavior_is_documented",
+      "path": "projects/track3-adapters/tests/test_readme.py",
+      "line": 74,
+      "present": true
+    },
+    {
+      "test_id": "test_templates.TemplateTests.test_all_entry_templates_reference_spec_and_registration",
+      "path": "projects/track3-adapters/tests/test_templates.py",
+      "line": 10,
+      "present": true
+    }
+  ],
+  "track_self_report_only": {
+    "path": "projects/track12-e2e-tests/track8-replay-validation.json",
+    "before": {
+      "cmd": "python3 -B verify_track8_cleanup.py",
+      "exit": 0,
+      "tests": 93,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "output_tail": ".............................................................................................\n----------------------------------------------------------------------\nRan 93 tests in 0.018s\n\nOK\n"
+    },
+    "after": {
+      "cmd": "python3 -B verify_track8_cleanup.py",
+      "exit": 0,
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "output_tail": "......................\n----------------------------------------------------------------------\nRan 22 tests in 0.002s\n\nOK\n"
+    },
+    "kind": "targeted_isolated_validation",
+    "unexecuted_other_track8_tests": 198,
+    "not_coordinator_results": true,
+    "not_actual_cleanup_or_full_suite_acceptance": true,
+    "track12_own_suite_self_report": {
+      "path": "projects/track12-e2e-tests/PROGRESS.md",
+      "line": 13,
+      "tests": 2,
+      "reported_seconds": 0.038,
+      "executed_by_this_coordinator": false
+    }
+  },
+  "correction_deduplication": {
+    "directive_path": "projects/track12-e2e-tests/AUTOMATION.md",
+    "effective_lines": [
+      88,
+      92,
+      94,
+      96,
+      100,
+      102,
+      103
+    ],
+    "covers_only_original_track3_no_next_track_no_new_candidates_no_main_application": true,
+    "new_directive_appended": false,
+    "permission_retry": false
+  },
+  "current_coordinator_unittest_count": 0,
+  "full_suite_runs": 0,
+  "real_cli_executions": 0,
+  "stage_status": "BLOCKED",
+  "stage_acceptance_passed": false,
+  "stage_acceptance_commit": null,
+  "coordinator_edited_track_code_tests_progress_automation_or_contract": false,
+  "source_sha256_before": {
+    "projects/track12-e2e-tests/AUTOMATION.md": "2309f3318ec66952211f0558964e1a1cbb230f656fdf78081252cf1cd842c832",
+    "projects/track12-e2e-tests/PROGRESS.md": "015bcdebd2be0e79c4b4dd8afb86231895062287e36c95e49fb06b620056e58c",
+    "projects/track12-e2e-tests/TRACK8-CLEANUP.md": "3766e35ce9958c1cf6011e8e7ca4e10793685968c77500982ccbe4d2d96315ac",
+    "projects/track12-e2e-tests/track3-cleanup-manifest.json": "5740a2f064951786030f3f7a07d67730dd307ba681b63f0f325021bc3df86a61",
+    "projects/track12-e2e-tests/track8-adapters-cleanup.patch": "d559f0b6dc2626a204b6b75bc087472c7b9792ab1f78c3724bc3f3b684f382bd",
+    "projects/track12-e2e-tests/track8-cleanup-manifest.json": "962848194e2be72e82d66803eeed33e66a490a11ff35aba1fd2fbe40e40fbe37",
+    "projects/track12-e2e-tests/track8-replay-validation.json": "7f3303af3da0ca3b43992f3b258ae5f8d96f643aea0dfe29844a05263ca6b926",
+    "projects/track12-e2e-tests/verify_track8_cleanup.py": "92c3f25a99405c4d9b293ca4b865f5d71683eb922764cf17b077002d75202403",
+    "projects/track3-adapters/tests/test_progress.py": "58e78c12687808855d148a64aa44fd38f4309943a493ed732ea18d4c291dfd28",
+    "projects/track3-adapters/tests/test_readme.py": "dee82adecb65aa3d5f3da81794ede311785915f4a480427d46887a89a24e79c0",
+    "projects/track3-adapters/tests/test_templates.py": "70367c1ddc0951219e9f117086b8b237c09833b7ab163a8819721717165a7447",
+    "projects/track8-docs/tests/test_adapters_guide.py": "96cbe32e3ac09309b07223e49644f5fafe6fe1f2afdaed4e0dd45eec6dd43f75"
+  },
+  "changed_files": [
+    "coordinator/STATUS.md",
+    "coordinator/TRACK12-TRACK8-SCOPE-EVIDENCE.json"
+  ],
+  "excluded_from_commit": [
+    "ROUNDS.md",
+    "all project worktree changes and unapplied candidates",
+    "logs/",
+    "state/",
+    ".codex-home/",
+    ".session-started",
+    "secrets",
+    "temporary or runtime directories"
+  ],
+  "next_action": "Check actual original track3 target diff and evidence; unchanged blockers receive no repeat tests or synonymous instructions.",
+  "source_sha256_after": {
+    "projects/track12-e2e-tests/AUTOMATION.md": "2309f3318ec66952211f0558964e1a1cbb230f656fdf78081252cf1cd842c832",
+    "projects/track12-e2e-tests/PROGRESS.md": "015bcdebd2be0e79c4b4dd8afb86231895062287e36c95e49fb06b620056e58c",
+    "projects/track12-e2e-tests/TRACK8-CLEANUP.md": "3766e35ce9958c1cf6011e8e7ca4e10793685968c77500982ccbe4d2d96315ac",
+    "projects/track12-e2e-tests/track3-cleanup-manifest.json": "5740a2f064951786030f3f7a07d67730dd307ba681b63f0f325021bc3df86a61",
+    "projects/track12-e2e-tests/track8-adapters-cleanup.patch": "d559f0b6dc2626a204b6b75bc087472c7b9792ab1f78c3724bc3f3b684f382bd",
+    "projects/track12-e2e-tests/track8-cleanup-manifest.json": "962848194e2be72e82d66803eeed33e66a490a11ff35aba1fd2fbe40e40fbe37",
+    "projects/track12-e2e-tests/track8-replay-validation.json": "7f3303af3da0ca3b43992f3b258ae5f8d96f643aea0dfe29844a05263ca6b926",
+    "projects/track12-e2e-tests/verify_track8_cleanup.py": "92c3f25a99405c4d9b293ca4b865f5d71683eb922764cf17b077002d75202403",
+    "projects/track3-adapters/tests/test_progress.py": "58e78c12687808855d148a64aa44fd38f4309943a493ed732ea18d4c291dfd28",
+    "projects/track3-adapters/tests/test_readme.py": "dee82adecb65aa3d5f3da81794ede311785915f4a480427d46887a89a24e79c0",
+    "projects/track3-adapters/tests/test_templates.py": "70367c1ddc0951219e9f117086b8b237c09833b7ab163a8819721717165a7447",
+    "projects/track8-docs/tests/test_adapters_guide.py": "96cbe32e3ac09309b07223e49644f5fafe6fe1f2afdaed4e0dd45eec6dd43f75"
+  }
+}

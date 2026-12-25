@@ -11,6 +11,8 @@ class TemplateTests(unittest.TestCase):
         paths = (
             "AGENTS.md",
             "CLAUDE.md",
+            "GEMINI.md",
+            "copilot-instructions.md",
             "cursor-rules.md",
             "README-片段.md",
         )

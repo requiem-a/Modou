@@ -1,0 +1,342 @@
+{
+  "date": "2026-12-24",
+  "recorded_at_utc": "2026-12-24T16:45:51.131909+00:00",
+  "start_head": "f7374569c1d13db6a757832c192d293b4db30c60",
+  "scope": "One track6 existing-correction follow-up prompted by its new blocked-state full-suite self-report; no unchanged stage reacceptance or duplicate directive.",
+  "step0": {
+    "valid_status_commit_reference_count": 35,
+    "references": [
+      {
+        "commit": "0755bfb",
+        "in_head": true
+      },
+      {
+        "commit": "160c0aa",
+        "in_head": true
+      },
+      {
+        "commit": "209004f",
+        "in_head": true
+      },
+      {
+        "commit": "241fb6a",
+        "in_head": true
+      },
+      {
+        "commit": "2d7b32b",
+        "in_head": true
+      },
+      {
+        "commit": "3100fdf",
+        "in_head": true
+      },
+      {
+        "commit": "336141f",
+        "in_head": true
+      },
+      {
+        "commit": "33cc9f9",
+        "in_head": true
+      },
+      {
+        "commit": "39dcb4b",
+        "in_head": true
+      },
+      {
+        "commit": "408eb66",
+        "in_head": true
+      },
+      {
+        "commit": "490d1b7",
+        "in_head": true
+      },
+      {
+        "commit": "604f732",
+        "in_head": true
+      },
+      {
+        "commit": "6990710",
+        "in_head": true
+      },
+      {
+        "commit": "6d6e00a",
+        "in_head": true
+      },
+      {
+        "commit": "72bca1b",
+        "in_head": true
+      },
+      {
+        "commit": "74f01e6",
+        "in_head": true
+      },
+      {
+        "commit": "7510a82",
+        "in_head": true
+      },
+      {
+        "commit": "7f2dbc4",
+        "in_head": true
+      },
+      {
+        "commit": "8faa7e1",
+        "in_head": true
+      },
+      {
+        "commit": "90fa3e2",
+        "in_head": true
+      },
+      {
+        "commit": "9142136",
+        "in_head": true
+      },
+      {
+        "commit": "9f11197",
+        "in_head": true
+      },
+      {
+        "commit": "a1e8200",
+        "in_head": true
+      },
+      {
+        "commit": "ac6d129",
+        "in_head": true
+      },
+      {
+        "commit": "ae133b1",
+        "in_head": true
+      },
+      {
+        "commit": "af93634",
+        "in_head": true
+      },
+      {
+        "commit": "c46cafd",
+        "in_head": true
+      },
+      {
+        "commit": "ca054c3",
+        "in_head": true
+      },
+      {
+        "commit": "cf4663f",
+        "in_head": true
+      },
+      {
+        "commit": "dd06ab4",
+        "in_head": true
+      },
+      {
+        "commit": "efab02a",
+        "in_head": true
+      },
+      {
+        "commit": "f3b2ca8",
+        "in_head": true
+      },
+      {
+        "commit": "f5a04ca",
+        "in_head": true
+      },
+      {
+        "commit": "f804fa8",
+        "in_head": true
+      },
+      {
+        "commit": "ff43fcf",
+        "in_head": true
+      }
+    ],
+    "all_references_in_head": true,
+    "initial_index_empty": true,
+    "accepted_stage_awaiting_commit": false
+  },
+  "required_reading": [
+    "coordinator/STATUS.md",
+    "coordinator/ROUNDS.md final four records",
+    "DECISIONS.md rulings 9-12",
+    "PLAN.md stage definitions",
+    "all thirteen projects/*/PROGRESS.md top sections",
+    "supervisor.py TRACK_OVERRIDES and frozen roster"
+  ],
+  "queue_source_comparisons": {
+    "track5": {
+      "baseline": "coordinator/TRACK12-HANDOFF-INDEX-EVIDENCE.json queue_source_comparisons.track5.source_sha256",
+      "file_count": 15,
+      "changed_paths": [],
+      "source_sha256": {
+        "projects/track5-integration/package/__init__.py": "eb06b190e5699071e778d954033b074468a10e37cf9127c72067728939eafe36",
+        "projects/track5-integration/package/__main__.py": "8c4d5127f3a4992f8b196f4d56b71fae7ae93063a211ae9dd4a4a74128c51dbe",
+        "projects/track5-integration/package/agentspec.py": "1925761977554dae8bc8bfe377df3c091d08e3c90275dca5df2b1e17f8fb4b61",
+        "projects/track5-integration/package/build_real.py": "b3815e589eff67aba47ad12f4bd5bf54d16155711790366dca8bcab5b5d532e5",
+        "projects/track5-integration/tests/test_component_loader.py": "413b76608bcbece1e7c7dc89ddc8ca6a8b9bba94037cff7e940a152c9b44c33e",
+        "projects/track5-integration/tests/test_component_transaction.py": "d34ba737268c7bfdf6ecee1be854892fe0038c374e16047adc7a443801aba3b9",
+        "projects/track5-integration/tests/test_distribution_copy.py": "5847ee6a58c3d6097f2be9cd344daf85f8352975878ac83926645fa32a5b4753",
+        "projects/track5-integration/tests/test_dynamic_entrypoint.py": "11eb241926833f17ae8339bd53842dd1da509ecf90fdd6be606044f6e3df2670",
+        "projects/track5-integration/tests/test_executable_entry.py": "f7f02e2986d4c19a60eb4d9e0960b83ffa124da3482de6d5a4f3fbd495590592",
+        "projects/track5-integration/tests/test_package_entry.py": "079305b733360c03b2f9afb9df231767c21a64734e29a6c8afcc526dee75ddf0",
+        "projects/track5-integration/tests/test_real_distribution.py": "55319d84d47dab51ef9fb6b789844203c478512e224ebf7b0ef4fc62fcd12e15",
+        "projects/track5-integration/tests/test_workflow_integration.py": "dc6de06b2d0f144d3fe0a1842efcf26d8c4527ece30ba71d2cc5b251fb6344f2",
+        "projects/track2-cli-enforce/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "projects/track4-blackboard-gate/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "projects/track4-blackboard-gate/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+      }
+    },
+    "track6": {
+      "baseline": "coordinator/TRACK12-HANDOFF-INDEX-EVIDENCE.json queue_source_comparisons.track6.source_sha256",
+      "file_count": 10,
+      "changed_paths": [
+        "projects/track6-demo/PROGRESS.md"
+      ],
+      "source_sha256": {
+        "projects/track6-demo/demo/probe_s2_hierarchy.py": "316a6c7b7eccd160fbbf5ce5d06d6a33ef702bcf0f869a8d1be49a6b1226eac6",
+        "projects/track6-demo/tests/test_s2_probe_authorization.py": "87ef95fc92d7547629727faa575faea737bdb626a9042c9a1c02b41d3303ccfa",
+        "projects/track6-demo/PROGRESS.md": "e90380a4663af802ba9267497c10abaa1b7dd091acf004e30b4e38df7c2243f9",
+        "projects/track6-demo/DEMO.md": "5ed6f2cf564462b84f14b3253e73b9031dac0e9bd22030f35370c79de40d4ab9",
+        "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/__init__.py": "06174c352587b13669f16fbe7fac133158511f71d7fd3972526acab16e08d8a4",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002",
+        "projects/track6-demo/tests/test_demo_docs.py": "9974d9369c7e2948a1df0e6b379cd345e9c2e3c31049c9840ee26c6f19b27110",
+        "projects/track6-demo/s2-handoff-20261224/runtime/modou/agentspec_core.py": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252"
+      }
+    },
+    "track10": {
+      "baseline": "coordinator/TRACK12-HANDOFF-INDEX-EVIDENCE.json queue_source_comparisons.track10.source_sha256",
+      "file_count": 7,
+      "changed_paths": [],
+      "source_sha256": {
+        "projects/track10-bootstrap/bootstrap.py": "c6e2cf82651ebabd56ff343b350daf43b1c11e34ecf78279e6bec20bef81bf9c",
+        "projects/track10-bootstrap/tests/test_bootstrap.py": "ca2a6c1be655e22023328d65ff756452688325969d9b6ebecb9576f45f247efa",
+        "projects/track10-bootstrap/BOOTSTRAP.md": "55270f8104c99a33790f23d652f8ce90a792d730a6c8cfadc46f908dd0206cb1",
+        "projects/track10-bootstrap/DELIVERY.md": "4ea093d3240d964141175f2244bdbfcdbdda251053ddb853bbf4dfa3e4805cff",
+        "projects/track10-bootstrap/SPEC.md": "b786eb98f24ab42bcd8c89a55bab44a2035bfb814a2bcc6a2ad020936a19270d",
+        "projects/track10-bootstrap/CONTRACT.md": "2a6c2757fd19f9f3c69b5cf3208a5ee6ca687a5d3dfdea799a1145f3ab39f693",
+        "projects/track10-bootstrap/DECISIONS.md": "715ad9e82d831f61e0cce9306edcc44fb0efea45582d5eaafdb03279748e38d2"
+      }
+    }
+  },
+  "frozen_and_accepted_tracked_diffs": {
+    "track7-control-plane": [
+      "projects/track7-control-plane/PROGRESS.md"
+    ],
+    "track13-release": [
+      "projects/track13-release/PROGRESS.md"
+    ],
+    "track9-package": [],
+    "track11-adapters-verify": []
+  },
+  "root_instance": {
+    "file_count": 9,
+    "changed_paths": [],
+    "shared_lock_exists": false,
+    "sha256": {
+      "blackboard.head": "cce51eec6e40825f89975a3766ce58004d562043b85ec0d3013e70f61c36068d",
+      "blackboard.jsonl": "a76e1bdfc9cff1caa7b8a302cc2cf680978717f2575518f9fa0871855ef67ae5",
+      "bootstrap.json": "37c3083806f4a29eb28dfbff0c437a35413f22ef92d1974a3788f23114c96649",
+      "reports/G-0010-20261224-132519.json": "2df4fdd1353870a03d03e00c56b3eeb000c16a74ecf1ab3111b3b63443fff1e7",
+      "sessions.json": "9ed630a0b730a0b8c17e6b672c678e7deee252ac1e5e67c7d223be48c86267ca",
+      "spec.md": "b9dc9a1f7020b9eea2e1ccde0d3f2b9cb8383f9e13270b988c08f7ece6f003b3",
+      "tasks/G-0010.json": "8008413368ff0afce93102bbe23d979a86b5e6d57cca9604081e13cf5f39e2af",
+      "tasks/T-1000.json": "4717c1aaf8824eec1c72390ab2aaf9dfe6157c92cae08a495698b4badef9538f",
+      "tasks/T-1001.json": "8c8fd2d3f6084f5c21f7a75c10fc7f81457988e982b2f44fd883f532f8e70feb"
+    }
+  },
+  "track6_project_modules": {
+    "path": "projects/track6-demo/demo/s3-bootstrap/modou",
+    "exists": false
+  },
+  "track6_findings": [
+    {
+      "path": "projects/track6-demo/PROGRESS.md",
+      "line": 3,
+      "text": "- 当前状态：S3-BLOCKED；真实三级登记与建票已落盘，交接包 blackboard 拒绝 G-主目标事件，真实主目标现已通过 CLI 标为 blocked 并保留原因；真实自举及逐级验收尚未完成。"
+    },
+    {
+      "path": "projects/track6-demo/PROGRESS.md",
+      "line": 6,
+      "text": "- 最新验证（2026-12-24）：`python3 -m unittest discover -s tests`：231 项通过，4.686 秒；公开 `modou.blackboard.read_events` 读取现有黑板仍因 `line 6: invalid task id` 返回 1。本轮仅刷新验收记录，未推进自举；此前阻塞状态验收通过，既有真实 report 为 1 blocked、2 pending、0 done。"
+    },
+    {
+      "path": "projects/track6-demo/PROGRESS.md",
+      "line": 8,
+      "text": "- 下一步：等待主会话交付能读取真实 CLI 的 G-主目标事件的兼容 S2 包；复跑 `python3 demo/probe_s2_hierarchy.py` 通过后复用现有三层工单继续真实产物变更与逐级验收，完成前不标 S3-READY。"
+    },
+    {
+      "path": "projects/track6-demo/AUTOMATION.md",
+      "line": 92,
+      "text": "## 【主智能体指令 2026-12-24】双阻塞状态与执行顺序纠偏"
+    },
+    {
+      "path": "projects/track6-demo/AUTOMATION.md",
+      "line": 96,
+      "text": "1. 在 PROGRESS.md 顶部及 DEMO.md 阶段摘要明确两个独立阻塞：本轨演示项目完整模块尚未就位；track5 已知 G 主目标事件互操作待适配。保留既有成功 CLI 与 G 事件失败证据及其范围，不把交接目录的包导入或 CLI check 成功写成本项目完整模块接入已通过，也不把本轨可独立处理的安装缺口转为等待主会话再次交接。"
+    },
+    {
+      "path": "projects/track6-demo/AUTOMATION.md",
+      "line": 101,
+      "text": "## 【主智能体指令 2026-12-24】停止阻塞态旁支与重复本地全量"
+    },
+    {
+      "path": "projects/track6-demo/AUTOMATION.md",
+      "line": 105,
+      "text": "1. 停止扩展或重跑该 start/block、重复失败幂等、resume 接续旁支；保留现有 probe、授权回归和任务/黑板/head/报告证据，不回滚、不删除、不为修饰阻塞记录继续推进真实任务或重复生成报告。只执行 :86–99 已有的项目模块接入与双阻塞摘要要求；项目模块文件没有真实变化前，不重跑导入失败；track5 兼容来源没有变化前，不重跑层级失败。"
+    },
+    {
+      "path": "projects/track6-demo/AUTOMATION.md",
+      "line": 106,
+      "text": "2. PROGRESS.md 顶部将 :657 的 231 项/5.716 秒明确限定为轨内历史自报，不再把它作为当前阶段推进；本轨包接入及上游 G 事件两项阻塞未解除时，不再跑本地全量、不补 blocked/resume 测试或新 probe。沿用原 S3 成功/拒绝及逐级验收清单，完整交付后 READY 前只跑一次全量并记录耗时。"
+    }
+  ],
+  "new_track_self_report_only": {
+    "path": "projects/track6-demo/PROGRESS.md",
+    "line": 6,
+    "text": "- 最新验证（2026-12-24）：`python3 -m unittest discover -s tests`：231 项通过，4.686 秒；公开 `modou.blackboard.read_events` 读取现有黑板仍因 `line 6: invalid task id` 返回 1。本轮仅刷新验收记录，未推进自举；此前阻塞状态验收通过，既有真实 report 为 1 blocked、2 pending、0 done。",
+    "unittest_count": 231,
+    "unittest_seconds": 4.686,
+    "coordinator_executed": false,
+    "new_S3_acceptance_evidence": false
+  },
+  "instruction_deduplication": {
+    "path": "projects/track6-demo/AUTOMATION.md",
+    "existing_lines": "86-108",
+    "new_instruction_appended": false,
+    "reason": "Existing instructions already cover project module installation, the two independent blockers, historical-only local suite reporting, and stopping unchanged full-suite/probe/report reruns."
+  },
+  "other_queue_monitor_only": {
+    "track12_original_track3_target_tests_diff": [],
+    "track12_target_candidate_or_stage_not_reverified": true
+  },
+  "coordinator_unittest_count": 0,
+  "full_suite_runs": 0,
+  "old_import_failure_reexecuted": false,
+  "old_G_goal_failure_reexecuted": false,
+  "report_regenerated": false,
+  "stage_status": "S3-BLOCKED",
+  "stage_acceptance_passed": false,
+  "stage_acceptance_commit": null,
+  "coordinator_edited_track_code_tests_progress_automation_or_contract": false,
+  "changed_files": [
+    "coordinator/STATUS.md",
+    "coordinator/TRACK6-CORRECTION-FOLLOWUP-EVIDENCE.json"
+  ],
+  "excluded_from_commit": [
+    "coordinator/ROUNDS.md (Muse owned)",
+    "other track modifications and untracked deliveries",
+    "logs/",
+    "state/",
+    ".codex-home/",
+    ".session-started",
+    "root .agent runtime",
+    "acceptance scratch directories",
+    "secrets"
+  ],
+  "next_action": "After step 0, only accept a materially changed delivery in queue: track5 G-event compatibility; track6 project module installation; track12 original track3 target cleanup; track10 shared CLI compatibility. Do not repeat unchanged blockers or frozen-track acceptance.",
+  "validation": {
+    "json_parse_ok": true,
+    "compared_sources_still_unchanged": true,
+    "unittest_not_run": "No implementation changes; follow-up only. New 231-test result is track self-report.",
+    "git_diff_check_exit": 0
+  },
+  "coordination_commit": "cb32e87"
+}

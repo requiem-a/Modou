@@ -9,7 +9,9 @@ from agentspec import reject_task
 
 
 CLI = Path(__file__).resolve().parents[1] / "agentspec.py"
+AUTH = {"mode": "off", "rule_id": "explicit-instruction", "approved_by": "青木"}
 OWNER = "二级-开发-01"
+PREDICATE = {"cmd": "python3 -m unittest", "expect_contains": "OK"}
 
 
 class TaskRejectTests(unittest.TestCase):
@@ -19,7 +21,8 @@ class TaskRejectTests(unittest.TestCase):
         self.root = Path(self.temporary.name)
         self.assertEqual(self.cli("init").returncode, 0)
         result = self.cli("task", "create", "T-0001", "task", "--level", "2",
-                          "--domain", "开发", "--owner", OWNER, "--acceptance", "test")
+                          "--domain", "开发", "--owner", OWNER, "--parent", "T-0000",
+                          "--auth", json.dumps(AUTH), "--acceptance-predicate", json.dumps(PREDICATE))
         self.assertEqual(result.returncode, 0, result.stderr)
         self.path = self.root / ".agent/tasks/T-0001.json"
         for command in ("claim", "start", "review"):
@@ -62,8 +65,9 @@ class TaskRejectTests(unittest.TestCase):
             with self.subTest(state=state):
                 candidate = {**card, "status": state}
                 if state == "done":
-                    candidate["evidence"] = [{"acceptance": "test", "command": "test",
-                                              "exit_code": 0, "result": "OK"}]
+                    candidate["acceptance"] = [PREDICATE]
+                    candidate["evidence"] = [{"cmd": PREDICATE["cmd"], "exit": 0,
+                                              "output_tail": "OK"}]
                 self.path.write_text(json.dumps(candidate))
                 before = self.path.read_bytes()
                 result = self.reject()

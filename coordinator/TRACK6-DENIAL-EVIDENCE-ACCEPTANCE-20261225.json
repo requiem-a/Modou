@@ -1,0 +1,332 @@
+{
+  "date": "2026-12-25",
+  "recorded_at_utc": "2026-12-25T02:24:31.841539+00:00",
+  "start_head": "cfb20dab19ce080e921af9d95fc6f8fa22fe1e2a",
+  "scope": "Targeted acceptance of the newly changed track6 authorization-denial evidence refresh only; not S3 stage acceptance.",
+  "step0": {
+    "status_commit_references_in_HEAD": 137,
+    "non_commit_date_literals": [
+      "20261224",
+      "20261225"
+    ],
+    "initial_index_empty": true,
+    "initial_status_diff_empty": true,
+    "pending_accepted_stage_commit": false
+  },
+  "required_reading": [
+    "coordinator/STATUS.md",
+    "coordinator/ROUNDS.md last 3 entries",
+    "DECISIONS.md decisions 9-12",
+    "PLAN.md stage definitions",
+    "projects/*/PROGRESS.md top (13 projects; coordinator is track0)",
+    "supervisor.py:90-129"
+  ],
+  "selection": {
+    "track12_actual_track3_test_diff": [],
+    "track12_original_methods_still_present": 9,
+    "track12_static_total_methods_not_test_run": 200,
+    "track12_actual_patches_applied": 0,
+    "unchanged_blocked_targets_not_retested": true,
+    "previous_probe_sha256": "3764f8aa3cf99fa3afea7f9e7630ee8e28db45fb02a27f0f5b8e1b11cfad45cc",
+    "current_tested_probe_sha256": "d25f650aa79e5fd8baeef9bcf565e43d824490badb89bebf5e862eb88c59bade"
+  },
+  "targeted_tests": {
+    "cwd": "projects/track6-demo",
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_s2_probe*.py",
+      "-k",
+      "test_denial_replaces_previous_probe_report_and_preserves_task_state",
+      "-k",
+      "test_existing_off_policy_blocks_probe_without_changing_project_state",
+      "-v"
+    ],
+    "environment_overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "projects/track6-demo (absolute path at runtime)"
+    },
+    "returncode": 0,
+    "test_count": 2,
+    "unittest_seconds": 0.238,
+    "wall_seconds": 0.311105,
+    "stdout": "",
+    "stderr": "test_existing_off_policy_blocks_probe_without_changing_project_state (test_s2_probe_authorization.ProbeAuthorizationRegression.test_existing_off_policy_blocks_probe_without_changing_project_state) ... ok\ntest_denial_replaces_previous_probe_report_and_preserves_task_state (test_s2_probe_denial_evidence.ProbeDenialEvidenceRegression.test_denial_replaces_previous_probe_report_and_preserves_task_state) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.238s\n\nOK\n"
+  },
+  "source_sha256_before": {
+    "projects/track6-demo/demo/probe_s2_hierarchy.py": "d25f650aa79e5fd8baeef9bcf565e43d824490badb89bebf5e862eb88c59bade",
+    "projects/track6-demo/tests/test_s2_probe_denial_evidence.py": "133efc33375f2e3dcd17c39270d926b341c8fd16899f0efb6d210538e5c7d814",
+    "projects/track6-demo/tests/test_s2_probe_authorization.py": "87ef95fc92d7547629727faa575faea737bdb626a9042c9a1c02b41d3303ccfa",
+    "projects/track6-demo/AUTOMATION.md": "63fb283725183036eacf0ee9ff2853b0119d7966f53bcdf8f810d43ed3147f82",
+    "projects/track6-demo/PROGRESS.md": "d09799419eddc699007f5a5b813bb3f13b37d92d78c62b0e48d272a718dbfa87",
+    "projects/track6-demo/DEMO.md": "c5e04864b5900ba7d69ce6dd988d8097a369979f49cecf5d0b7411c4bee63a26"
+  },
+  "source_sha256_after": {
+    "projects/track6-demo/demo/probe_s2_hierarchy.py": "d25f650aa79e5fd8baeef9bcf565e43d824490badb89bebf5e862eb88c59bade",
+    "projects/track6-demo/tests/test_s2_probe_denial_evidence.py": "133efc33375f2e3dcd17c39270d926b341c8fd16899f0efb6d210538e5c7d814",
+    "projects/track6-demo/tests/test_s2_probe_authorization.py": "87ef95fc92d7547629727faa575faea737bdb626a9042c9a1c02b41d3303ccfa",
+    "projects/track6-demo/AUTOMATION.md": "63fb283725183036eacf0ee9ff2853b0119d7966f53bcdf8f810d43ed3147f82",
+    "projects/track6-demo/PROGRESS.md": "d09799419eddc699007f5a5b813bb3f13b37d92d78c62b0e48d272a718dbfa87",
+    "projects/track6-demo/DEMO.md": "c5e04864b5900ba7d69ce6dd988d8097a369979f49cecf5d0b7411c4bee63a26"
+  },
+  "sources_unchanged": true,
+  "live_original_sha256_before": {
+    "projects/track6-demo/demo/s3-bootstrap/.agent/authorization.json": "7fde93bd9cbd0669784692088bd768cf46e154611c08cbbfe69fbb3d32423594",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/sessions.json": "9f5e57ffb596c9d79df2c4dde59954383e9729fdfc87be2413d2e06c26575a92",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.jsonl": "0a34eea68d6de8917e678a933aa2d071d1b92e8e319ab80023318a7e340ea92e",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.head": "a3bc3979f1e955aa9cd581dcd36b19ec0b51703840c2a480e1bce04797573eb0",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/G-0001.json": "0ee74e829ef18d962858565e49d486b68df50ef6c8870fa587cf2d85ac004662",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/T-0001.json": "ea78757c4f02adec8214f2117942bc5dffc925b81296586bd4125c45520c3151",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/T-0002.json": "1d7fbbd4faf4b58021d13de5ca6334b413a8bb02e24b7d7c28878ea0bd740124",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/check.json": "7bdf71be5b9334ad218bc9c70666b97ab4abb2886e6bb0ca0db4727e4125ac19",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/commands.json": "0e7c2fc31d70a24c0f6b76af6943058e0157d2a812fd7f893e843412bf8670a7",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/hierarchy-commands.json": "964965afe141eb924ad55226934205f1b0da607979f884f9b00307419f6fdee4",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/hierarchy-probe.json": "3403749a7523e9398e85184acd23f1726449a2a42f29536c27c46ac52576ace1",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/parent-claim-observation.json": "d9a1c0de745c0be4b95a5ead180a1348b26a56e5489e4e1c412bb78b6519312a"
+  },
+  "live_original_sha256_after": {
+    "projects/track6-demo/demo/s3-bootstrap/.agent/authorization.json": "7fde93bd9cbd0669784692088bd768cf46e154611c08cbbfe69fbb3d32423594",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/sessions.json": "9f5e57ffb596c9d79df2c4dde59954383e9729fdfc87be2413d2e06c26575a92",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.jsonl": "0a34eea68d6de8917e678a933aa2d071d1b92e8e319ab80023318a7e340ea92e",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.head": "a3bc3979f1e955aa9cd581dcd36b19ec0b51703840c2a480e1bce04797573eb0",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/G-0001.json": "0ee74e829ef18d962858565e49d486b68df50ef6c8870fa587cf2d85ac004662",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/T-0001.json": "ea78757c4f02adec8214f2117942bc5dffc925b81296586bd4125c45520c3151",
+    "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/T-0002.json": "1d7fbbd4faf4b58021d13de5ca6334b413a8bb02e24b7d7c28878ea0bd740124",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/check.json": "7bdf71be5b9334ad218bc9c70666b97ab4abb2886e6bb0ca0db4727e4125ac19",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/commands.json": "0e7c2fc31d70a24c0f6b76af6943058e0157d2a812fd7f893e843412bf8670a7",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/hierarchy-commands.json": "964965afe141eb924ad55226934205f1b0da607979f884f9b00307419f6fdee4",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/hierarchy-probe.json": "3403749a7523e9398e85184acd23f1726449a2a42f29536c27c46ac52576ace1",
+    "projects/track6-demo/demo/s3-bootstrap/s3-evidence/parent-claim-observation.json": "d9a1c0de745c0be4b95a5ead180a1348b26a56e5489e4e1c412bb78b6519312a"
+  },
+  "original_project_unchanged": true,
+  "isolated_test_directories_retained_not_committed": [
+    "projects/track6-demo/demo/.s3-auth-regression/run-kc53q3fy",
+    "projects/track6-demo/demo/.s3-auth-regression/run-wa_a_vk8",
+    "projects/track6-demo/demo/.s3-denial-evidence/run-23f59mt5",
+    "projects/track6-demo/demo/.s3-denial-evidence/run-6gqqiwyn"
+  ],
+  "accepted_behavior": [
+    {
+      "path": "projects/track6-demo/demo/probe_s2_hierarchy.py",
+      "lines": [
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "evidence": "Actual off/reject result replaces the previous probe result; authorization_exit=3, stopped_at=authorization and blackboard_passed=false are stored."
+    },
+    {
+      "path": "projects/track6-demo/tests/test_s2_probe_denial_evidence.py",
+      "lines": [
+        14,
+        35,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "evidence": "Existing real-CLI regression checks replacement of stale blackboard error and unchanged copied authorization, sessions, task cards, blackboard/head."
+    },
+    {
+      "path": "projects/track6-demo/tests/test_s2_probe_authorization.py",
+      "lines": [
+        15,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "evidence": "Existing real-CLI off policy regression checks rejection and unchanged copied project state."
+    }
+  ],
+  "authorized_branch_review": {
+    "path": "projects/track6-demo/demo/probe_s2_hierarchy.py",
+    "lines": [
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      87,
+      104,
+      105,
+      106,
+      107
+    ],
+    "method": "static only",
+    "fact": "Static inspection only: accepted assessment and the now policy-derived rule_id appear in the result. The new accepted-path rule selection is outside the two denial regressions and has no coordinator runtime acceptance in this round."
+  },
+  "remaining_S3_gaps": {
+    "project_modou_exists": false,
+    "artifact_verifier_exists": false,
+    "probe_still_uses_old_runtime_lines": [
+      11,
+      30,
+      31,
+      32
+    ],
+    "project_task_states": {
+      "G-0001": "blocked",
+      "T-0001": "claimed",
+      "T-0002": "pending"
+    },
+    "existing_instructions": "projects/track6-demo/AUTOMATION.md:110-128",
+    "new_instruction_appended": false,
+    "reason": "Existing package/probe-source handoff and resolved-parent-question instructions already cover the unchanged gaps; do not duplicate them."
+  },
+  "accepted_source_comparisons_monitor_only": {
+    "track7": {
+      "matched": 10,
+      "total": 10
+    },
+    "track9": {
+      "matched": 7,
+      "total": 7
+    },
+    "track5_own": {
+      "matched": 28,
+      "total": 28
+    },
+    "track11": {
+      "matched": 34,
+      "total": 34
+    }
+  },
+  "full_suite_runs": 0,
+  "new_READY": false,
+  "stage_acceptance_passed": false,
+  "track6_status": "S3-BLOCKED",
+  "track_code_or_tests_edited_by_coordinator": false,
+  "original_runtime_edited_by_coordinator": false,
+  "CONTRACT_edited": false,
+  "push_performed": false,
+  "commit_paths": [
+    "coordinator/STATUS.md",
+    "coordinator/TRACK6-DENIAL-EVIDENCE-ACCEPTANCE-20261225.json"
+  ],
+  "excluded_from_commit": [
+    "coordinator/ROUNDS.md",
+    "all track changes",
+    "root .agent and original project runtime",
+    "retained test directories",
+    "logs/",
+    "state/",
+    ".codex-home/",
+    ".session-started",
+    "secrets"
+  ],
+  "next_action": "Rotate to actual original track12/track10/track9 deliverable changes; resume track6 S3 acceptance only after the existing project package/probe-source handoff changes.",
+  "previous_revision_run": {
+    "targeted_tests": {
+      "cwd": "projects/track6-demo",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_s2_probe*.py",
+        "-k",
+        "test_denial_replaces_previous_probe_report_and_preserves_task_state",
+        "-k",
+        "test_existing_off_policy_blocks_probe_without_changing_project_state",
+        "-v"
+      ],
+      "environment_overrides": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "projects/track6-demo (absolute path at runtime)"
+      },
+      "returncode": 0,
+      "test_count": 2,
+      "unittest_seconds": 0.238,
+      "wall_seconds": 0.311105,
+      "stdout": "",
+      "stderr": "test_existing_off_policy_blocks_probe_without_changing_project_state (test_s2_probe_authorization.ProbeAuthorizationRegression.test_existing_off_policy_blocks_probe_without_changing_project_state) ... ok\ntest_denial_replaces_previous_probe_report_and_preserves_task_state (test_s2_probe_denial_evidence.ProbeDenialEvidenceRegression.test_denial_replaces_previous_probe_report_and_preserves_task_state) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.238s\n\nOK\n"
+    },
+    "source_sha256_before": {
+      "projects/track6-demo/demo/probe_s2_hierarchy.py": "ed26e38f026ad4bcb8677f1d92ebb4ebd443fc91ee3bd15b1cae9e32c2690602",
+      "projects/track6-demo/tests/test_s2_probe_denial_evidence.py": "133efc33375f2e3dcd17c39270d926b341c8fd16899f0efb6d210538e5c7d814",
+      "projects/track6-demo/tests/test_s2_probe_authorization.py": "87ef95fc92d7547629727faa575faea737bdb626a9042c9a1c02b41d3303ccfa",
+      "projects/track6-demo/AUTOMATION.md": "63fb283725183036eacf0ee9ff2853b0119d7966f53bcdf8f810d43ed3147f82",
+      "projects/track6-demo/PROGRESS.md": "8ff8ae3ca9f8a36de8a38a24cba158ee15716c12cf43f79a71c85efeba91dfb9",
+      "projects/track6-demo/DEMO.md": "82e5a84ee32b9dc12dbdcb1722c570cb35ffa51c722dc1e8e0d6339f37efd927"
+    },
+    "source_sha256_after": {
+      "projects/track6-demo/demo/probe_s2_hierarchy.py": "ed26e38f026ad4bcb8677f1d92ebb4ebd443fc91ee3bd15b1cae9e32c2690602",
+      "projects/track6-demo/tests/test_s2_probe_denial_evidence.py": "133efc33375f2e3dcd17c39270d926b341c8fd16899f0efb6d210538e5c7d814",
+      "projects/track6-demo/tests/test_s2_probe_authorization.py": "87ef95fc92d7547629727faa575faea737bdb626a9042c9a1c02b41d3303ccfa",
+      "projects/track6-demo/AUTOMATION.md": "63fb283725183036eacf0ee9ff2853b0119d7966f53bcdf8f810d43ed3147f82",
+      "projects/track6-demo/PROGRESS.md": "8ff8ae3ca9f8a36de8a38a24cba158ee15716c12cf43f79a71c85efeba91dfb9",
+      "projects/track6-demo/DEMO.md": "82e5a84ee32b9dc12dbdcb1722c570cb35ffa51c722dc1e8e0d6339f37efd927"
+    },
+    "sources_unchanged": true,
+    "live_original_sha256_before": {
+      "projects/track6-demo/demo/s3-bootstrap/.agent/authorization.json": "7fde93bd9cbd0669784692088bd768cf46e154611c08cbbfe69fbb3d32423594",
+      "projects/track6-demo/demo/s3-bootstrap/.agent/sessions.json": "9f5e57ffb596c9d79df2c4dde59954383e9729fdfc87be2413d2e06c26575a92",
+      "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.jsonl": "0a34eea68d6de8917e678a933aa2d071d1b92e8e319ab80023318a7e340ea92e",
+      "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.head": "a3bc3979f1e955aa9cd581dcd36b19ec0b51703840c2a480e1bce04797573eb0",
+      "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+      "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/G-0001.json": "0ee74e829ef18d962858565e49d486b68df50ef6c8870fa587cf2d85ac004662",
+      "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/T-0001.json": "ea78757c4f02adec8214f2117942bc5dffc925b81296586bd4125c45520c3151",
+      "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/T-0002.json": "1d7fbbd4faf4b58021d13de5ca6334b413a8bb02e24b7d7c28878ea0bd740124",
+      "projects/track6-demo/demo/s3-bootstrap/s3-evidence/check.json": "7bdf71be5b9334ad218bc9c70666b97ab4abb2886e6bb0ca0db4727e4125ac19",
+      "projects/track6-demo/demo/s3-bootstrap/s3-evidence/commands.json": "0e7c2fc31d70a24c0f6b76af6943058e0157d2a812fd7f893e843412bf8670a7",
+      "projects/track6-demo/demo/s3-bootstrap/s3-evidence/hierarchy-commands.json": "5d8e8f06ff638089b9d004081e1afeab71406d43fd7e5edc6b18cf5afd3e4adf",
+      "projects/track6-demo/demo/s3-bootstrap/s3-evidence/hierarchy-probe.json": "dbdb4c4b8504226e348173080ab061cd146dc13f154b15bff6d9ddd2f64d1787",
+      "projects/track6-demo/demo/s3-bootstrap/s3-evidence/parent-claim-observation.json": "d9a1c0de745c0be4b95a5ead180a1348b26a56e5489e4e1c412bb78b6519312a"
+    },
+    "live_original_sha256_after": {
+      "projects/track6-demo/demo/s3-bootstrap/.agent/authorization.json": "7fde93bd9cbd0669784692088bd768cf46e154611c08cbbfe69fbb3d32423594",
+      "projects/track6-demo/demo/s3-bootstrap/.agent/sessions.json": "9f5e57ffb596c9d79df2c4dde59954383e9729fdfc87be2413d2e06c26575a92",
+      "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.jsonl": "0a34eea68d6de8917e678a933aa2d071d1b92e8e319ab80023318a7e340ea92e",
+      "projects/track6-demo/demo/s3-bootstrap/.agent/blackboard.head": "a3bc3979f1e955aa9cd581dcd36b19ec0b51703840c2a480e1bce04797573eb0",
+      "projects/track6-demo/demo/s3-bootstrap/.agent/tools/modou/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+      "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/G-0001.json": "0ee74e829ef18d962858565e49d486b68df50ef6c8870fa587cf2d85ac004662",
+      "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/T-0001.json": "ea78757c4f02adec8214f2117942bc5dffc925b81296586bd4125c45520c3151",
+      "projects/track6-demo/demo/s3-bootstrap/.agent/tasks/T-0002.json": "1d7fbbd4faf4b58021d13de5ca6334b413a8bb02e24b7d7c28878ea0bd740124",
+      "projects/track6-demo/demo/s3-bootstrap/s3-evidence/check.json": "7bdf71be5b9334ad218bc9c70666b97ab4abb2886e6bb0ca0db4727e4125ac19",
+      "projects/track6-demo/demo/s3-bootstrap/s3-evidence/commands.json": "0e7c2fc31d70a24c0f6b76af6943058e0157d2a812fd7f893e843412bf8670a7",
+      "projects/track6-demo/demo/s3-bootstrap/s3-evidence/hierarchy-commands.json": "5d8e8f06ff638089b9d004081e1afeab71406d43fd7e5edc6b18cf5afd3e4adf",
+      "projects/track6-demo/demo/s3-bootstrap/s3-evidence/hierarchy-probe.json": "dbdb4c4b8504226e348173080ab061cd146dc13f154b15bff6d9ddd2f64d1787",
+      "projects/track6-demo/demo/s3-bootstrap/s3-evidence/parent-claim-observation.json": "d9a1c0de745c0be4b95a5ead180a1348b26a56e5489e4e1c412bb78b6519312a"
+    },
+    "original_project_unchanged": true,
+    "isolated_test_directories_retained_not_committed": [
+      "projects/track6-demo/demo/.s3-auth-regression/run-kc53q3fy",
+      "projects/track6-demo/demo/.s3-denial-evidence/run-6gqqiwyn"
+    ],
+    "scope": "Earlier revision passed these two tests before an independent worker changed probe, DEMO and live evidence; not the final-current-revision result."
+  },
+  "repeat_reason": "Final source-digest verification detected a concurrent worker change to probe and DEMO; repeat only the same two denial regressions for the current probe, without full-suite or live-auto reruns.",
+  "concurrent_changed_sources_before_repeat": [
+    "projects/track6-demo/demo/probe_s2_hierarchy.py",
+    "projects/track6-demo/PROGRESS.md",
+    "projects/track6-demo/DEMO.md"
+  ],
+  "total_coordinator_test_executions": 4,
+  "current_probe_revision_test_count": 2,
+  "source_selection_original_revision_sha256": "ed26e38f026ad4bcb8677f1d92ebb4ebd443fc91ee3bd15b1cae9e32c2690602",
+  "current_scope_statement": "Only the existing two denial regressions are dynamically accepted for the recorded probe digest; concurrently added accepted-path rule selection and overall S3 delivery are not dynamically accepted."
+}

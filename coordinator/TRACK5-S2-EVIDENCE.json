@@ -1,0 +1,987 @@
+{
+  "date": "2026-12-24",
+  "stage": "S2",
+  "track": "track5-integration",
+  "starting_head": "241fb6ac7bca15290ff7c1fd0fbc6c4a39211b86",
+  "status": "S2-READY",
+  "artifact_directory": "projects/track5-integration/.main-acceptance-head-20261224-241fb6a",
+  "source_snapshot": {
+    "projects/track1-spec-core/agentspec_core.py": {
+      "sha256": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252"
+    },
+    "projects/track1-spec-core/spec.md": {
+      "sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152"
+    },
+    "projects/track2-cli-enforce/agentspec.py": {
+      "sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001"
+    },
+    "projects/track4-blackboard-gate/blackboard.py": {
+      "sha256": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f"
+    },
+    "projects/track4-blackboard-gate/gate.py": {
+      "sha256": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+    },
+    "projects/track3-adapters/distribution/spec.md": {
+      "sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152"
+    },
+    "projects/track3-adapters/distribution/agentspec.py": {
+      "sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001"
+    },
+    "projects/track3-adapters/automation_guidance.py": {
+      "sha256": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863"
+    },
+    "projects/track3-adapters/role_mapping_template.py": {
+      "sha256": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1"
+    },
+    "projects/track3-adapters/template_sync.py": {
+      "sha256": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab"
+    },
+    "projects/track3-adapters/verification_template.py": {
+      "sha256": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365"
+    },
+    "projects/track3-adapters/install.py": {
+      "sha256": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356"
+    },
+    "projects/track3-adapters/templates/AGENTS.md": {
+      "sha256": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6"
+    },
+    "projects/track3-adapters/templates/CLAUDE.md": {
+      "sha256": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a"
+    },
+    "projects/track3-adapters/templates/GEMINI.md": {
+      "sha256": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1"
+    },
+    "projects/track3-adapters/templates/README-片段.md": {
+      "sha256": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e"
+    },
+    "projects/track3-adapters/templates/ROLE-MAP.md": {
+      "sha256": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892"
+    },
+    "projects/track3-adapters/templates/VERIFY.md": {
+      "sha256": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b"
+    },
+    "projects/track3-adapters/templates/copilot-instructions.md": {
+      "sha256": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85"
+    },
+    "projects/track3-adapters/templates/cursor-rules.md": {
+      "sha256": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3"
+    },
+    "projects/track5-integration/package/__init__.py": {
+      "sha256": "eb06b190e5699071e778d954033b074468a10e37cf9127c72067728939eafe36"
+    },
+    "projects/track5-integration/package/__main__.py": {
+      "sha256": "8c4d5127f3a4992f8b196f4d56b71fae7ae93063a211ae9dd4a4a74128c51dbe"
+    },
+    "projects/track5-integration/package/agentspec.py": {
+      "sha256": "1925761977554dae8bc8bfe377df3c091d08e3c90275dca5df2b1e17f8fb4b61"
+    },
+    "projects/track5-integration/package/build_real.py": {
+      "sha256": "b3815e589eff67aba47ad12f4bd5bf54d16155711790366dca8bcab5b5d532e5"
+    },
+    "projects/track5-integration/tests/fixtures/dynamic_component.py": {
+      "sha256": "adfe60f859687bc01cde1fca5970dc745d5d5359200ee7739d7dfd1fa1328870"
+    },
+    "projects/track5-integration/tests/fixtures/entry_component.py": {
+      "sha256": "e1a82b2d02f6ce7511ec3082e211b983463008bd55c8ba8c2758dc06198da4ee"
+    },
+    "projects/track5-integration/tests/fixtures/entry_component_broken_chain.py": {
+      "symlink": "entry_component_broken_link.py"
+    },
+    "projects/track5-integration/tests/fixtures/entry_component_broken_link.py": {
+      "symlink": "entry_component_missing_target.py"
+    },
+    "projects/track5-integration/tests/fixtures/entry_component_chain.py": {
+      "symlink": "entry_component_link.py"
+    },
+    "projects/track5-integration/tests/fixtures/entry_component_directory_link.py": {
+      "symlink": "entry_component_directory_target.py"
+    },
+    "projects/track5-integration/tests/fixtures/entry_component_directory_target.py/__init__.py": {
+      "sha256": "8411e4a521eda7ab59e5cfae7d6f2948c891f02496f498e27265294f29877479"
+    },
+    "projects/track5-integration/tests/fixtures/entry_component_link.py": {
+      "symlink": "entry_component.py"
+    },
+    "projects/track5-integration/tests/fixtures/entry_component_loop_a.py": {
+      "symlink": "entry_component_loop_b.py"
+    },
+    "projects/track5-integration/tests/fixtures/entry_component_loop_b.py": {
+      "symlink": "entry_component_loop_a.py"
+    },
+    "projects/track5-integration/tests/fixtures/entry_component_nonpython_link.py": {
+      "symlink": "../../PROGRESS.md"
+    },
+    "projects/track5-integration/tests/fixtures/failing_component.py": {
+      "sha256": "73c479d44836a1728330e2544a2ccb7842ee56223dac62914085101b38f10708"
+    },
+    "projects/track5-integration/tests/fixtures/workflow/blackboard.py": {
+      "sha256": "1401334524cb253841a24fd92cc0c9e962fa4712ebfe90dad36275e51a9ca3bd"
+    },
+    "projects/track5-integration/tests/fixtures/workflow/cli.py": {
+      "sha256": "f48ba544257ce6c75739f6a52dee3c75e0df4e7949e2ef6a0c764c9214b17a50"
+    },
+    "projects/track5-integration/tests/fixtures/workflow/core.py": {
+      "sha256": "a97f2fdfc9ebc437dbd7b1300bac8264dfac7b14ee124cb1dfecd0ad9de81b04"
+    },
+    "projects/track5-integration/tests/fixtures/workflow/gate.py": {
+      "sha256": "ca2dbc1d071abfb6952ccaaf14ea1e4dde826bc42ba0d904936aec920311d6e6"
+    },
+    "projects/track5-integration/tests/test_component_loader.py": {
+      "sha256": "413b76608bcbece1e7c7dc89ddc8ca6a8b9bba94037cff7e940a152c9b44c33e"
+    },
+    "projects/track5-integration/tests/test_component_transaction.py": {
+      "sha256": "d34ba737268c7bfdf6ecee1be854892fe0038c374e16047adc7a443801aba3b9"
+    },
+    "projects/track5-integration/tests/test_distribution_copy.py": {
+      "sha256": "5847ee6a58c3d6097f2be9cd344daf85f8352975878ac83926645fa32a5b4753"
+    },
+    "projects/track5-integration/tests/test_dynamic_entrypoint.py": {
+      "sha256": "11eb241926833f17ae8339bd53842dd1da509ecf90fdd6be606044f6e3df2670"
+    },
+    "projects/track5-integration/tests/test_executable_entry.py": {
+      "sha256": "f7f02e2986d4c19a60eb4d9e0960b83ffa124da3482de6d5a4f3fbd495590592"
+    },
+    "projects/track5-integration/tests/test_package_entry.py": {
+      "sha256": "079305b733360c03b2f9afb9df231767c21a64734e29a6c8afcc526dee75ddf0"
+    },
+    "projects/track5-integration/tests/test_real_distribution.py": {
+      "sha256": "55319d84d47dab51ef9fb6b789844203c478512e224ebf7b0ef4fc62fcd12e15"
+    },
+    "projects/track5-integration/tests/test_workflow_integration.py": {
+      "sha256": "dc6de06b2d0f144d3fe0a1842efcf26d8c4527ece30ba71d2cc5b251fb6344f2"
+    }
+  },
+  "runs": [
+    {
+      "kind": "directed-clean-committed-upstream-candidate",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_real_distribution.py",
+        "-v"
+      ],
+      "cwd": "projects/track5-integration/.main-acceptance-head-20261224-241fb6a/projects/track5-integration",
+      "exit": 0,
+      "test_count": 2,
+      "unittest_seconds": 1.011,
+      "elapsed_seconds": 1.055225,
+      "stdout": "",
+      "stderr": "test_real_package_lifecycle_verification_and_preserved_rejection (test_real_distribution.RealDistributionTests.test_real_package_lifecycle_verification_and_preserved_rejection) ... ok\ntest_real_package_missing_blackboard_is_rejected (test_real_distribution.RealDistributionTests.test_real_package_missing_blackboard_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 1.011s\n\nOK\n",
+      "retained_output": "projects/track5-integration/.main-acceptance-head-20261224-241fb6a/closed-loop"
+    },
+    {
+      "kind": "copied-installed-cli-check",
+      "argv": [
+        "/usr/bin/python3",
+        "-E",
+        "-s",
+        "-B",
+        "-m",
+        "modou",
+        "check",
+        "--json"
+      ],
+      "cwd": "projects/track5-integration/.main-acceptance-head-20261224-241fb6a/closed-loop/project",
+      "exit": 0,
+      "elapsed_seconds": 0.066827,
+      "stdout_sha256": "765bf2ab43a76388a8297f21dbd07c0fd2e6e7781e94743c358d493a13a43a3d",
+      "stdout_bytes": 68,
+      "stderr": "",
+      "check_summary": {
+        "session_count": 3,
+        "task_count": 4,
+        "blackboard_event_count": 15
+      }
+    },
+    {
+      "kind": "copied-installed-cli-report",
+      "argv": [
+        "/usr/bin/python3",
+        "-E",
+        "-s",
+        "-B",
+        "-m",
+        "modou",
+        "report"
+      ],
+      "cwd": "projects/track5-integration/.main-acceptance-head-20261224-241fb6a/closed-loop/project",
+      "exit": 0,
+      "elapsed_seconds": 0.042056,
+      "stdout_sha256": "23fbb7595d99ea71c8aa05d2992007739c1e8abd7c337647860982711abab4de",
+      "stdout_bytes": 4784,
+      "stderr": "",
+      "report_stdout_matches_new_file": true,
+      "report_file": "projects/track5-integration/.main-acceptance-head-20261224-241fb6a/closed-loop/project/.agent/reports/G-0001-20261224-135947.json",
+      "prior_report_preserved": true
+    }
+  ],
+  "source_snapshot_unchanged": true,
+  "full_suite_runs_this_round": 0,
+  "acceptance_passed": true,
+  "full_suite_test_count": 140,
+  "current_reacceptance": {
+    "date": "2026-12-24",
+    "starting_head": "241fb6ac7bca15290ff7c1fd0fbc6c4a39211b86",
+    "status": "S2-READY-accepted-and-committed",
+    "artifact_directory": "projects/track5-integration/.main-acceptance-head-20261224-241fb6a",
+    "source_origin": "20 upstream public files exported byte-for-byte from starting HEAD; 28 track5 candidate implementation/test/fixture files match the prior verified snapshot",
+    "upstream_head_paths": [
+      "projects/track1-spec-core/agentspec_core.py",
+      "projects/track1-spec-core/spec.md",
+      "projects/track2-cli-enforce/agentspec.py",
+      "projects/track4-blackboard-gate/blackboard.py",
+      "projects/track4-blackboard-gate/gate.py",
+      "projects/track3-adapters/distribution/spec.md",
+      "projects/track3-adapters/distribution/agentspec.py",
+      "projects/track3-adapters/automation_guidance.py",
+      "projects/track3-adapters/role_mapping_template.py",
+      "projects/track3-adapters/template_sync.py",
+      "projects/track3-adapters/verification_template.py",
+      "projects/track3-adapters/install.py",
+      "projects/track3-adapters/templates/AGENTS.md",
+      "projects/track3-adapters/templates/CLAUDE.md",
+      "projects/track3-adapters/templates/GEMINI.md",
+      "projects/track3-adapters/templates/README-片段.md",
+      "projects/track3-adapters/templates/ROLE-MAP.md",
+      "projects/track3-adapters/templates/VERIFY.md",
+      "projects/track3-adapters/templates/copilot-instructions.md",
+      "projects/track3-adapters/templates/cursor-rules.md"
+    ],
+    "candidate_paths": [
+      "projects/track5-integration/package/__init__.py",
+      "projects/track5-integration/package/__main__.py",
+      "projects/track5-integration/package/agentspec.py",
+      "projects/track5-integration/package/build_real.py",
+      "projects/track5-integration/tests/fixtures/dynamic_component.py",
+      "projects/track5-integration/tests/fixtures/entry_component.py",
+      "projects/track5-integration/tests/fixtures/entry_component_broken_chain.py",
+      "projects/track5-integration/tests/fixtures/entry_component_broken_link.py",
+      "projects/track5-integration/tests/fixtures/entry_component_chain.py",
+      "projects/track5-integration/tests/fixtures/entry_component_directory_link.py",
+      "projects/track5-integration/tests/fixtures/entry_component_directory_target.py/__init__.py",
+      "projects/track5-integration/tests/fixtures/entry_component_link.py",
+      "projects/track5-integration/tests/fixtures/entry_component_loop_a.py",
+      "projects/track5-integration/tests/fixtures/entry_component_loop_b.py",
+      "projects/track5-integration/tests/fixtures/entry_component_nonpython_link.py",
+      "projects/track5-integration/tests/fixtures/failing_component.py",
+      "projects/track5-integration/tests/fixtures/workflow/blackboard.py",
+      "projects/track5-integration/tests/fixtures/workflow/cli.py",
+      "projects/track5-integration/tests/fixtures/workflow/core.py",
+      "projects/track5-integration/tests/fixtures/workflow/gate.py",
+      "projects/track5-integration/tests/test_component_loader.py",
+      "projects/track5-integration/tests/test_component_transaction.py",
+      "projects/track5-integration/tests/test_distribution_copy.py",
+      "projects/track5-integration/tests/test_dynamic_entrypoint.py",
+      "projects/track5-integration/tests/test_executable_entry.py",
+      "projects/track5-integration/tests/test_package_entry.py",
+      "projects/track5-integration/tests/test_real_distribution.py",
+      "projects/track5-integration/tests/test_workflow_integration.py"
+    ],
+    "previous_full_suite_snapshot_match": true,
+    "previous_full_suite_test_count": 140,
+    "full_suite_runs_this_round": 0,
+    "runs": [
+      {
+        "kind": "directed-clean-committed-upstream-candidate",
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-p",
+          "test_real_distribution.py",
+          "-v"
+        ],
+        "cwd": "projects/track5-integration/.main-acceptance-head-20261224-241fb6a/projects/track5-integration",
+        "exit": 0,
+        "test_count": 2,
+        "unittest_seconds": 1.011,
+        "elapsed_seconds": 1.055225,
+        "stdout": "",
+        "stderr": "test_real_package_lifecycle_verification_and_preserved_rejection (test_real_distribution.RealDistributionTests.test_real_package_lifecycle_verification_and_preserved_rejection) ... ok\ntest_real_package_missing_blackboard_is_rejected (test_real_distribution.RealDistributionTests.test_real_package_missing_blackboard_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 1.011s\n\nOK\n",
+        "retained_output": "projects/track5-integration/.main-acceptance-head-20261224-241fb6a/closed-loop"
+      },
+      {
+        "kind": "copied-installed-cli-check",
+        "argv": [
+          "/usr/bin/python3",
+          "-E",
+          "-s",
+          "-B",
+          "-m",
+          "modou",
+          "check",
+          "--json"
+        ],
+        "cwd": "projects/track5-integration/.main-acceptance-head-20261224-241fb6a/closed-loop/project",
+        "exit": 0,
+        "elapsed_seconds": 0.066827,
+        "stdout_sha256": "765bf2ab43a76388a8297f21dbd07c0fd2e6e7781e94743c358d493a13a43a3d",
+        "stdout_bytes": 68,
+        "stderr": "",
+        "check_summary": {
+          "session_count": 3,
+          "task_count": 4,
+          "blackboard_event_count": 15
+        }
+      },
+      {
+        "kind": "copied-installed-cli-report",
+        "argv": [
+          "/usr/bin/python3",
+          "-E",
+          "-s",
+          "-B",
+          "-m",
+          "modou",
+          "report"
+        ],
+        "cwd": "projects/track5-integration/.main-acceptance-head-20261224-241fb6a/closed-loop/project",
+        "exit": 0,
+        "elapsed_seconds": 0.042056,
+        "stdout_sha256": "23fbb7595d99ea71c8aa05d2992007739c1e8abd7c337647860982711abab4de",
+        "stdout_bytes": 4784,
+        "stderr": "",
+        "report_stdout_matches_new_file": true,
+        "report_file": "projects/track5-integration/.main-acceptance-head-20261224-241fb6a/closed-loop/project/.agent/reports/G-0001-20261224-135947.json",
+        "prior_report_preserved": true
+      }
+    ],
+    "artifacts": {
+      "closed_loop": {
+        "kind": "real-sibling-source-integration",
+        "distribution_manifest": {
+          "sources": [
+            "agentspec_core.py",
+            "spec.md",
+            "agentspec.py",
+            "blackboard.py",
+            "gate.py",
+            "distribution/spec.md",
+            "distribution/agentspec.py",
+            "automation_guidance.py",
+            "role_mapping_template.py",
+            "template_sync.py",
+            "verification_template.py",
+            "install.py",
+            "templates/AGENTS.md",
+            "templates/CLAUDE.md",
+            "templates/GEMINI.md",
+            "templates/README-片段.md",
+            "templates/ROLE-MAP.md",
+            "templates/VERIFY.md",
+            "templates/copilot-instructions.md",
+            "templates/cursor-rules.md",
+            "__init__.py",
+            "__main__.py"
+          ]
+        },
+        "commands": [
+          {
+            "argv": [
+              "python3",
+              "modou/install.py",
+              "<project-root>"
+            ],
+            "exit": 0,
+            "output": "create: AGENTS.md\ncreate: CLAUDE.md\ncreate: GEMINI.md\ncreate: .github/copilot-instructions.md\ncreate: .cursor/rules/agent.mdc\ncreate: README.md\ncreate: .agent/verify/VERIFY.md\ncreate: .agent/ROLE-MAP.md"
+          },
+          {
+            "argv": [
+              "python3",
+              "-E",
+              "-s",
+              "-m",
+              "modou",
+              "init"
+            ],
+            "exit": 0,
+            "output": "Initialized .agent layout."
+          },
+          {
+            "argv": [
+              "python3",
+              "-E",
+              "-s",
+              "-m",
+              "modou",
+              "session",
+              "register",
+              "主会话",
+              "--goal",
+              "G-0001",
+              "--dir",
+              "."
+            ],
+            "exit": 0,
+            "output": "Registered session 主会话"
+          },
+          {
+            "argv": [
+              "python3",
+              "-E",
+              "-s",
+              "-m",
+              "modou",
+              "assess",
+              "--trigger-kind",
+              "issue"
+            ],
+            "exit": 0,
+            "output": "accept"
+          },
+          {
+            "argv": [
+              "python3",
+              "-E",
+              "-s",
+              "-m",
+              "modou",
+              "task",
+              "create",
+              "G-0001",
+              "automation target",
+              "--level",
+              "0",
+              "--domain",
+              "开发",
+              "--owner",
+              "主会话",
+              "--auth",
+              "{\"mode\":\"auto\",\"rule_id\":\"issue-rule\",\"approved_by\":\"\"}",
+              "--acceptance-predicate",
+              "{\"cmd\": \"unused\", \"expect_exit\": 0}"
+            ],
+            "exit": 0,
+            "output": "Created .agent/tasks/G-0001.json"
+          },
+          {
+            "argv": [
+              "python3",
+              "-E",
+              "-s",
+              "-m",
+              "modou",
+              "session",
+              "register",
+              "一级-开发",
+              "--parent",
+              "主会话",
+              "--goal",
+              "G-0001",
+              "--dir",
+              "workers/lead"
+            ],
+            "exit": 0,
+            "output": "Registered session 一级-开发"
+          },
+          {
+            "argv": [
+              "python3",
+              "-E",
+              "-s",
+              "-m",
+              "modou",
+              "session",
+              "register",
+              "二级-开发-01",
+              "--parent",
+              "一级-开发",
+              "--goal",
+              "G-0001",
+              "--dir",
+              "workers/worker-01"
+            ],
+            "exit": 0,
+            "output": "Registered session 二级-开发-01"
+          },
+          {
+            "argv": [
+              "python3",
+              "-E",
+              "-s",
+              "-m",
+              "modou",
+              "task",
+              "create",
+              "T-0001",
+              "domain work",
+              "--level",
+              "1",
+              "--domain",
+              "开发",
+              "--owner",
+              "一级-开发",
+              "--auth",
+              "{\"mode\":\"auto\",\"rule_id\":\"issue-rule\",\"approved_by\":\"\"}",
+              "--acceptance-predicate",
+              "{\"cmd\": \"unused\", \"expect_exit\": 0}",
+              "--parent",
+              "G-0001"
+            ],
+            "exit": 0,
+            "output": "Created .agent/tasks/T-0001.json"
+          },
+          {
+            "argv": [
+              "python3",
+              "-E",
+              "-s",
+              "-m",
+              "modou",
+              "task",
+              "create",
+              "T-0002",
+              "accepted work",
+              "--level",
+              "2",
+              "--domain",
+              "开发",
+              "--owner",
+              "二级-开发-01",
+              "--auth",
+              "{\"mode\":\"auto\",\"rule_id\":\"issue-rule\",\"approved_by\":\"\"}",
+              "--acceptance-predicate",
+              "{\"cmd\": \"/usr/bin/python3 -c 'print('\\\"'\\\"'real-ok'\\\"'\\\"')'\", \"expect_exit\": 0, \"expect_contains\": \"real-ok\"}",
+              "--parent",
+              "T-0001"
+            ],
+            "exit": 0,
+            "output": "Created .agent/tasks/T-0002.json"
+          },
+          {
+            "argv": [
+              "python3",
+              "-E",
+              "-s",
+              "-m",
+              "modou",
+              "task",
+              "create",
+              "T-0003",
+              "rejected work",
+              "--level",
+              "2",
+              "--domain",
+              "开发",
+              "--owner",
+              "二级-开发-01",
+              "--auth",
+              "{\"mode\":\"auto\",\"rule_id\":\"issue-rule\",\"approved_by\":\"\"}",
+              "--acceptance-predicate",
+              "{\"cmd\": \"/usr/bin/python3 -c 'import sys; print('\\\"'\\\"'worker failed'\\\"'\\\"'); sys.exit(5)'\", \"expect_exit\": 0, \"expect_contains\": \"worker failed\"}",
+              "--parent",
+              "T-0001"
+            ],
+            "exit": 0,
+            "output": "Created .agent/tasks/T-0003.json"
+          },
+          {
+            "argv": [
+              "python3",
+              "-E",
+              "-s",
+              "-m",
+              "modou",
+              "task",
+              "claim",
+              "T-0003",
+              "--session",
+              "二级-开发-01"
+            ],
+            "exit": 0,
+            "output": "Claimed .agent/tasks/T-0003.json"
+          },
+          {
+            "argv": [
+              "python3",
+              "-E",
+              "-s",
+              "-m",
+              "modou",
+              "task",
+              "start",
+              "T-0003",
+              "--session",
+              "二级-开发-01"
+            ],
+            "exit": 0,
+            "output": "Started .agent/tasks/T-0003.json"
+          },
+          {
+            "argv": [
+              "python3",
+              "-E",
+              "-s",
+              "-m",
+              "modou",
+              "task",
+              "review",
+              "T-0003",
+              "--session",
+              "二级-开发-01"
+            ],
+            "exit": 0,
+            "output": "Submitted for review .agent/tasks/T-0003.json"
+          },
+          {
+            "argv": [
+              "python3",
+              "-E",
+              "-s",
+              "-m",
+              "modou",
+              "task",
+              "done",
+              "T-0003",
+              "--session",
+              "二级-开发-01",
+              "--evidence",
+              "{\"cmd\": \"/usr/bin/python3 -c 'import sys; print('\\\"'\\\"'worker failed'\\\"'\\\"'); sys.exit(5)'\", \"exit\": 5, \"output_tail\": \"worker failed\\n\"}"
+            ],
+            "exit": 1,
+            "output": "error: evidence does not satisfy acceptance cmd: /usr/bin/python3 -c 'import sys; print('\"'\"'worker failed'\"'\"'); sys.exit(5)'"
+          },
+          {
+            "argv": [
+              "python3",
+              "-E",
+              "-s",
+              "-m",
+              "modou",
+              "task",
+              "claim",
+              "T-0002",
+              "--session",
+              "二级-开发-01"
+            ],
+            "exit": 0,
+            "output": "Claimed .agent/tasks/T-0002.json"
+          },
+          {
+            "argv": [
+              "python3",
+              "-E",
+              "-s",
+              "-m",
+              "modou",
+              "task",
+              "start",
+              "T-0002",
+              "--session",
+              "二级-开发-01"
+            ],
+            "exit": 0,
+            "output": "Started .agent/tasks/T-0002.json"
+          },
+          {
+            "argv": [
+              "python3",
+              "-E",
+              "-s",
+              "-m",
+              "modou",
+              "task",
+              "review",
+              "T-0002",
+              "--session",
+              "二级-开发-01"
+            ],
+            "exit": 0,
+            "output": "Submitted for review .agent/tasks/T-0002.json"
+          },
+          {
+            "argv": [
+              "python3",
+              "-E",
+              "-s",
+              "-m",
+              "modou",
+              "task",
+              "done",
+              "T-0002",
+              "--session",
+              "二级-开发-01",
+              "--evidence",
+              "{\"cmd\": \"/usr/bin/python3 -c 'print('\\\"'\\\"'real-ok'\\\"'\\\"')'\", \"exit\": 0, \"output_tail\": \"real-ok\\n\"}"
+            ],
+            "exit": 0,
+            "output": "Completed .agent/tasks/T-0002.json"
+          },
+          {
+            "argv": [
+              "python3",
+              "-E",
+              "-s",
+              "-m",
+              "modou",
+              "check",
+              "--json"
+            ],
+            "exit": 0,
+            "output": "{\"session_count\": 3, \"task_count\": 4, \"blackboard_event_count\": 15}"
+          },
+          {
+            "argv": [
+              "python3",
+              "-E",
+              "-s",
+              "-m",
+              "modou",
+              "report"
+            ],
+            "exit": 0,
+            "output": "{\n  \"task_count\": 4,\n  \"task_status_counts\": {\n    \"pending\": 2,\n    \"claimed\": 0,\n    \"doing\": 0,\n    \"review\": 1,\n    \"done\": 1,\n    \"blocked\": 0\n  },\n  \"tasks\": [\n    {\n      \"id\": \"G-0001\",\n      \"title\": \"automation target\",\n      \"level\": 0,\n      \"domain\": \"开发\",\n      \"owner\": \"主会话\",\n      \"parent\": null,\n      \"status\": \"pending\"\n    },\n    {\n      \"id\": \"T-0001\",\n      \"title\": \"domain work\",\n      \"level\": 1,\n      \"domain\": \"开发\",\n      \"owner\": \"一级-开发\",\n      \"parent\": \"G-0001\",\n      \"status\": \"pending\"\n    },\n    {\n      \"id\": \"T-0002\",\n      \"title\": \"accepted work\",\n      \"level\": 2,\n      \"domain\": \"开发\",\n      \"owner\": \"二级-开发-01\",\n      \"parent\": \"T-0001\",\n      \"status\": \"done\"\n    },\n    {\n      \"id\": \"T-0003\",\n      \"title\": \"rejected work\",\n      \"level\": 2,\n      \"domain\": \"开发\",\n      \"owner\": \"二级-开发-01\",\n      \"parent\": \"T-0001\",\n      \"status\": \"review\"\n    }\n  ],\n  \"blackboard_event_count\": 15,\n  \"recent_events\": [\n    {\n      \"ts\": \"2026-12-24T13:59:16.836232Z\",\n      \"session\": \"主会话\",\n      \"type\": \"register\",\n      \"task\": null,\n      \"msg\": \"{\\\"registration\\\": {\\\"parent\\\": null, \\\"goal\\\": \\\"G-0001\\\", \\\"dir\\\": \\\".\\\", \\\"registered_at\\\": \\\"2026-12-24T13:59:16.836232Z\\\", \\\"spec_hash\\\": \\\"cef75ed1256ebcb11e6d0bf7ad9db280e1643339273d0e23b4603ee8150b47e7\\\"}}\"\n    },\n    {\n      \"ts\": \"2026-12-24T13:59:16.852393+00:00\",\n      \"session\": \"主会话\",\n      \"type\": \"trigger\",\n      \"task\": null,\n      \"msg\": \"issue received\"\n    },\n    {\n      \"ts\": \"2026-12-24T13:59:16.897693+00:00\",\n      \"session\": \"主会话\",\n      \"type\": \"assess\",\n      \"task\": null,\n      \"msg\": \"auto accepted issue-rule\"\n    },\n    {\n      \"ts\": \"2026-12-24T13:59:16.966378Z\",\n      \"session\": \"一级-开发\",\n      \"type\": \"register\",\n      \"task\": null,\n      \"msg\": \"{\\\"registration\\\": {\\\"parent\\\": \\\"主会话\\\", \\\"goal\\\": \\\"G-0001\\\", \\\"dir\\\": \\\"workers/lead\\\", \\\"registered_at\\\": \\\"2026-12-24T13:59:16.966378Z\\\", \\\"spec_hash\\\": \\\"cef75ed1256ebcb11e6d0bf7ad9db280e1643339273d0e23b4603ee8150b47e7\\\"}}\"\n    },\n    {\n      \"ts\": \"2026-12-24T13:59:17.008983Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"register\",\n      \"task\": null,\n      \"msg\": \"{\\\"registration\\\": {\\\"parent\\\": \\\"一级-开发\\\", \\\"goal\\\": \\\"G-0001\\\", \\\"dir\\\": \\\"workers/worker-01\\\", \\\"registered_at\\\": \\\"2026-12-24T13:59:17.008983Z\\\", \\\"spec_hash\\\": \\\"cef75ed1256ebcb11e6d0bf7ad9db280e1643339273d0e23b4603ee8150b47e7\\\"}}\"\n    },\n    {\n      \"ts\": \"2026-12-24T13:59:17.192007Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"claim\",\n      \"task\": \"T-0003\",\n      \"msg\": \"claim\"\n    },\n    {\n      \"ts\": \"2026-12-24T13:59:17.235951Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"progress\",\n      \"task\": \"T-0003\",\n      \"msg\": \"started\"\n    },\n    {\n      \"ts\": \"2026-12-24T13:59:17.277948Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"review\",\n      \"task\": \"T-0003\",\n      \"msg\": \"{\\\"action\\\":\\\"reviewed\\\",\\\"source_hash\\\":\\\"fe89584e27ab9117909810bec1d10028b1ba21bd1d4cf4835d1e15d42be56e2d\\\"}\"\n    },\n    {\n      \"ts\": \"2026-12-24T13:59:17.306086+00:00\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"test\",\n      \"task\": \"T-0003\",\n      \"msg\": \"{\\\"exit_code\\\": 5, \\\"cmd\\\": \\\"/usr/bin/python3 -c 'import sys; print('\\\\\\\"'\\\\\\\"'worker failed'\\\\\\\"'\\\\\\\"'); sys.exit(5)'\\\", \\\"output_tail\\\": \\\"worker failed\\\\n\\\"}\"\n    },\n    {\n      \"ts\": \"2026-12-24T13:59:17.377844Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"claim\",\n      \"task\": \"T-0002\",\n      \"msg\": \"claim\"\n    },\n    {\n      \"ts\": \"2026-12-24T13:59:17.421846Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"progress\",\n      \"task\": \"T-0002\",\n      \"msg\": \"started\"\n    },\n    {\n      \"ts\": \"2026-12-24T13:59:17.468462Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"review\",\n      \"task\": \"T-0002\",\n      \"msg\": \"{\\\"action\\\":\\\"reviewed\\\",\\\"source_hash\\\":\\\"fb5b607902ab8efc7733352b704d6b22fff1e578ef4b28a80337a61da191fa8a\\\"}\"\n    },\n    {\n      \"ts\": \"2026-12-24T13:59:17.522066Z\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"done\",\n      \"task\": \"T-0002\",\n      \"msg\": \"{\\\"action\\\":\\\"completed\\\",\\\"evidence_hash\\\":\\\"2d1005f96f1996fff965f18211336cc25653f5441babe4cf623c886c2e2b8768\\\",\\\"previous_evidence\\\":{\\\"present\\\":false,\\\"value\\\":null},\\\"source_hash\\\":\\\"950faa7a8017209b9aa4823b15dcd274ed8a37029cc7d15a51a86defc5ea798d\\\"}\"\n    },\n    {\n      \"ts\": \"2026-12-24T13:59:17.534261+00:00\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"deliver\",\n      \"task\": \"T-0002\",\n      \"msg\": \"successful task delivered\"\n    },\n    {\n      \"ts\": \"2026-12-24T13:59:17.536559+00:00\",\n      \"session\": \"二级-开发-01\",\n      \"type\": \"followup\",\n      \"task\": \"T-0002\",\n      \"msg\": \"routed to original worker\"\n    }\n  ]\n}"
+          }
+        ],
+        "pipeline_event_order": [
+          "trigger",
+          "assess",
+          "test",
+          "done",
+          "deliver",
+          "followup"
+        ],
+        "module_checks": {
+          "track1_core": "acceptance evidence pass and fail; task parent relations checked",
+          "track2_cli": "init, assess, register, create, claim, start, review, done, check, report",
+          "track3_adapter": "install.py installed templates into copied project",
+          "track4_gate_blackboard": "gate accepts/rejects evidence; board appends and reads hash chain",
+          "gate_blackboard_binding": "gate.validate_event is package blackboard.validate_event"
+        },
+        "rejected_task": {
+          "id": "T-0003",
+          "done_exit": 1,
+          "worker_exit": 5,
+          "gate_passed": false,
+          "status": "review",
+          "evidence_file": "project/failed-evidence.json"
+        },
+        "check_stdout": "{\"session_count\": 3, \"task_count\": 4, \"blackboard_event_count\": 15}",
+        "report_task_status": "done",
+        "last_blackboard_event": "followup"
+      },
+      "missing_blackboard": {
+        "kind": "real-package-missing-dependency-rejection",
+        "omitted_dependency": "modou/blackboard.py",
+        "argv": [
+          "python3",
+          "-E",
+          "-s",
+          "-m",
+          "modou",
+          "init"
+        ],
+        "cwd": "project",
+        "exit": 1,
+        "stdout": "",
+        "stderr": "/usr/bin/python3: Error while finding module specification for 'modou.__main__' (ImportError: cannot import name 'blackboard' from 'modou' (consider renaming '/data/home/ziro-loop/projects/track5-integration/.main-acceptance-head-20261224-241fb6a/projects/track5-integration/.modou-missing-rfxhoux5/project/modou/__init__.py' if it has the same name as a library you intended to import))\n",
+        "agent_state_created": false
+      },
+      "upstream_copy_hashes": [
+        {
+          "source": "projects/track1-spec-core/agentspec_core.py",
+          "packaged": "agentspec_core.py",
+          "sha256": "85fe9b9e4dea1d959cb0a21a1f13d250d8789c3bbe926ed0311b907132af9252"
+        },
+        {
+          "source": "projects/track1-spec-core/spec.md",
+          "packaged": "spec.md",
+          "sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152"
+        },
+        {
+          "source": "projects/track2-cli-enforce/agentspec.py",
+          "packaged": "agentspec.py",
+          "sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001"
+        },
+        {
+          "source": "projects/track4-blackboard-gate/blackboard.py",
+          "packaged": "blackboard.py",
+          "sha256": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f"
+        },
+        {
+          "source": "projects/track4-blackboard-gate/gate.py",
+          "packaged": "gate.py",
+          "sha256": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+        },
+        {
+          "source": "projects/track3-adapters/distribution/spec.md",
+          "packaged": "distribution/spec.md",
+          "sha256": "6a8f077d5e8abe27e8c48964b065916bf0e9393b024a00a73b893626f6841152"
+        },
+        {
+          "source": "projects/track3-adapters/distribution/agentspec.py",
+          "packaged": "distribution/agentspec.py",
+          "sha256": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001"
+        },
+        {
+          "source": "projects/track3-adapters/automation_guidance.py",
+          "packaged": "automation_guidance.py",
+          "sha256": "298cc5b7a2779823b5eb1cf7d9904587567c131d100627904d8cba8f69da1863"
+        },
+        {
+          "source": "projects/track3-adapters/role_mapping_template.py",
+          "packaged": "role_mapping_template.py",
+          "sha256": "16bd71074c965f5444e5f8f51ecdf5893209f57d4f40b45050c67d6bb85ab8e1"
+        },
+        {
+          "source": "projects/track3-adapters/template_sync.py",
+          "packaged": "template_sync.py",
+          "sha256": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab"
+        },
+        {
+          "source": "projects/track3-adapters/verification_template.py",
+          "packaged": "verification_template.py",
+          "sha256": "7b64d30ff0e431ee43b964aa7ec6465df9972d7d65785317cffcc0de916a6365"
+        },
+        {
+          "source": "projects/track3-adapters/install.py",
+          "packaged": "install.py",
+          "sha256": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356"
+        },
+        {
+          "source": "projects/track3-adapters/templates/AGENTS.md",
+          "packaged": "templates/AGENTS.md",
+          "sha256": "62370b5708e3c5ad522a5680ccb9b5ad044dd99e7c03156e69a813c992de41e6"
+        },
+        {
+          "source": "projects/track3-adapters/templates/CLAUDE.md",
+          "packaged": "templates/CLAUDE.md",
+          "sha256": "d119a4100729f60e2fa441a982941387f70f337db55814183c4bf31746d00c2a"
+        },
+        {
+          "source": "projects/track3-adapters/templates/GEMINI.md",
+          "packaged": "templates/GEMINI.md",
+          "sha256": "9d9412849c4d7121667c331736b11b8d45f9a8cfbddd798c69f67af9d0dcbbf1"
+        },
+        {
+          "source": "projects/track3-adapters/templates/README-片段.md",
+          "packaged": "templates/README-片段.md",
+          "sha256": "bfc23e0748efc593dfe72d5e451cb252c2a357c440fff1f6fa0aae75cac0de9e"
+        },
+        {
+          "source": "projects/track3-adapters/templates/ROLE-MAP.md",
+          "packaged": "templates/ROLE-MAP.md",
+          "sha256": "7447426226e3a330bc95b0d6e6ab33fc6afecbcb939c3adaed6039f9ae1a4892"
+        },
+        {
+          "source": "projects/track3-adapters/templates/VERIFY.md",
+          "packaged": "templates/VERIFY.md",
+          "sha256": "1b0ee7dd4dfd33f842378d812c037d144d4b7bcf3b8788a801c8d0adf118779b"
+        },
+        {
+          "source": "projects/track3-adapters/templates/copilot-instructions.md",
+          "packaged": "templates/copilot-instructions.md",
+          "sha256": "8757c0f876f20c85af5c99408d6167ae41b9d9f4cd2b5c6466524c6b17a1cc85"
+        },
+        {
+          "source": "projects/track3-adapters/templates/cursor-rules.md",
+          "packaged": "templates/cursor-rules.md",
+          "sha256": "60b870f1c4436df1999b0ff2f618c45858c32c40b34eaeb00f0710eac25562e3"
+        }
+      ],
+      "upstream_copy_hash_count": 20,
+      "manifest_file_count": 22,
+      "source_snapshot_unchanged": true,
+      "pipeline_order": [
+        "trigger",
+        "assess",
+        "test",
+        "done",
+        "deliver",
+        "followup"
+      ],
+      "preserved_original_report_count": 1
+    },
+    "acceptance_passed": true,
+    "acceptance_commit": "ca054c3"
+  },
+  "previous_acceptance": {
+    "starting_head": "9b691b3",
+    "status": "S2-BLOCKED-uncommitted-upstream-dependencies",
+    "artifact_directory": "projects/track5-integration/.main-acceptance-20261224",
+    "runs": [
+      {
+        "kind": "directed",
+        "command": "python3 -B -m unittest discover -s tests -p test_real_distribution.py -v",
+        "test_count": 2,
+        "loader_errors": [],
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed_seconds": 1.270994,
+        "exit": 0,
+        "output": "test_real_package_lifecycle_verification_and_preserved_rejection (test_real_distribution.RealDistributionTests.test_real_package_lifecycle_verification_and_preserved_rejection) ... ok\ntest_real_package_missing_blackboard_is_rejected (test_real_distribution.RealDistributionTests.test_real_package_missing_blackboard_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 1.271s\n\nOK\n",
+        "retained_temporary_directories": true
+      },
+      {
+        "kind": "full-suite-before-ready",
+        "argv": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "cwd": "projects/track5-integration",
+        "elapsed_seconds": 12.706898,
+        "exit": 0,
+        "output": "test_failed_import_preserves_explicit_none_registration (test_component_loader.ComponentLoaderTests.test_failed_import_preserves_explicit_none_registration) ... ok\ntest_failed_import_removes_new_registration (test_component_loader.ComponentLoaderTests.test_failed_import_removes_new_registration) ... ok\ntest_failed_import_restores_previous_module (test_component_loader.ComponentLoaderTests.test_failed_import_restores_previous_module) ... ok\ntest_interrupts_propagate_once_and_restore_registration (test_component_loader.ComponentLoaderTests.test_interrupts_propagate_once_and_restore_registration) ... ok\ntest_success_registers_returned_module (test_component_loader.ComponentLoaderTests.test_success_registers_returned_module) ... ok\ntest_import_failure_at_each_role_restores_all_previous_states (test_component_transaction.ComponentTransactionTests.test_import_failure_at_each_role_restores_all_previous_states) ... ok\ntest_import_value_error_preserves_original_error_and_restores_batch (test_component_transaction.ComponentTransactionTests.test_import_value_error_preserves_original_error_and_restores_batch) ... ok\ntest_interrupts_restore_batch_and_propagate_original_exception (test_component_transaction.ComponentTransactionTests.test_interrupts_restore_batch_and_propagate_original_exception) ... ok\ntest_invalid_callable_restores_batch_without_dispatch (test_component_transaction.ComponentTransactionTests.test_invalid_callable_restores_batch_without_dispatch) ... ok\ntest_nul_preflight_failure_can_be_corrected_without_implicit_retry (test_component_transaction.ComponentTransactionTests.test_nul_preflight_failure_can_be_corrected_without_implicit_retry) ... ok\ntest_success_keeps_all_loaded_registrations_and_dispatches_once (test_component_transaction.ComponentTransactionTests.test_success_keeps_all_loaded_registrations_and_dispatches_once) ... ok\ntest_worker_failure_preserves_successful_imports_without_retry (test_component_transaction.ComponentTransactionTests.test_worker_failure_preserves_successful_imports_without_retry) ... ok\ntest_worker_value_error_is_not_reclassified_or_retried (test_component_transaction.ComponentTransactionTests.test_worker_value_error_is_not_reclassified_or_retried) ... ok\ntest_copied_package_help_and_missing_arguments_without_components (test_distribution_copy.CopiedDistributionTests.test_copied_package_help_and_missing_arguments_without_components) ... ok\ntest_copied_package_reports_missing_component_file_with_complete_options (test_distribution_copy.CopiedDistributionTests.test_copied_package_reports_missing_component_file_with_complete_options) ... ok\ntest_copied_package_runs_workflow_with_its_own_project_boundary (test_distribution_copy.CopiedDistributionTests.test_copied_package_runs_workflow_with_its_own_project_boundary) ... ok\ntest_copied_package_supports_spaces_and_unicode_in_component_paths (test_distribution_copy.CopiedDistributionTests.test_copied_package_supports_spaces_and_unicode_in_component_paths) ... ok\ntest_executable_runs_dynamic_entrypoint_once (test_dynamic_entrypoint.DynamicEntrypointTests.test_executable_runs_dynamic_entrypoint_once) ... ok\ntest_main_executes_preflight_callable_without_resolving_again (test_dynamic_entrypoint.DynamicEntrypointTests.test_main_executes_preflight_callable_without_resolving_again) ... ok\ntest_public_dispatch_resolves_once_and_copies_arguments (test_dynamic_entrypoint.DynamicEntrypointTests.test_public_dispatch_resolves_once_and_copies_arguments) ... ok\ntest_absolute_external_component_path_is_rejected_before_import (test_executable_entry.ExecutableEntryTests.test_absolute_external_component_path_is_rejected_before_import) ... ok\ntest_absolute_external_component_paths_in_remaining_roles_are_rejected (test_executable_entry.ExecutableEntryTests.test_absolute_external_component_paths_in_remaining_roles_are_rejected) ... ok\ntest_all_component_paths_are_preflighted_before_first_load (test_executable_entry.ExecutableEntryTests.test_all_component_paths_are_preflighted_before_first_load) ... ok\ntest_all_paths_are_validated_before_any_component_executes (test_executable_entry.ExecutableEntryTests.test_all_paths_are_validated_before_any_component_executes) ... ok\ntest_broken_local_component_symlinks_are_rejected_before_import (test_executable_entry.ExecutableEntryTests.test_broken_local_component_symlinks_are_rejected_before_import) ... ok\ntest_broken_local_symlink_chains_are_rejected_before_import (test_executable_entry.ExecutableEntryTests.test_broken_local_symlink_chains_are_rejected_before_import) ... ok\ntest_component_file_check_oserror_precedes_loading_for_every_role (test_executable_entry.ExecutableEntryTests.test_component_file_check_oserror_precedes_loading_for_every_role) ... ok\ntest_component_resolution_oserror_precedes_loading_for_every_role (test_executable_entry.ExecutableEntryTests.test_component_resolution_oserror_precedes_loading_for_every_role) ... ok\ntest_cyclic_local_component_symlinks_are_rejected_before_import (test_executable_entry.ExecutableEntryTests.test_cyclic_local_component_symlinks_are_rejected_before_import) ... ok\ntest_empty_component_paths_are_rejected_before_import (test_executable_entry.ExecutableEntryTests.test_empty_component_paths_are_rejected_before_import) ... ok\ntest_executable_accepts_absolute_project_component_paths (test_executable_entry.ExecutableEntryTests.test_executable_accepts_absolute_project_component_paths) ... ok\ntest_executable_accepts_chained_project_local_component_symlinks (test_executable_entry.ExecutableEntryTests.test_executable_accepts_chained_project_local_component_symlinks) ... ok\ntest_executable_accepts_explicit_current_directory_component_paths (test_executable_entry.ExecutableEntryTests.test_executable_accepts_explicit_current_directory_component_paths) ... ok\ntest_executable_accepts_mixed_local_component_path_forms (test_executable_entry.ExecutableEntryTests.test_executable_accepts_mixed_local_component_path_forms) ... ok\ntest_executable_accepts_project_local_component_symlinks (test_executable_entry.ExecutableEntryTests.test_executable_accepts_project_local_component_symlinks) ... ok\ntest_executable_loads_local_components_and_preserves_exit_code (test_executable_entry.ExecutableEntryTests.test_executable_loads_local_components_and_preserves_exit_code) ... ok\ntest_executable_supports_empty_worker_arguments (test_executable_entry.ExecutableEntryTests.test_executable_supports_empty_worker_arguments) ... ok\ntest_help_does_not_require_components (test_executable_entry.ExecutableEntryTests.test_help_does_not_require_components) ... ok\ntest_invalid_entrypoint_names_are_rejected_before_component_loading (test_executable_entry.ExecutableEntryTests.test_invalid_entrypoint_names_are_rejected_before_component_loading) ... ok\ntest_invalid_name_precedes_failing_import_in_executable (test_executable_entry.ExecutableEntryTests.test_invalid_name_precedes_failing_import_in_executable) ... ok\ntest_last_component_validation_failure_keeps_all_components_unloaded (test_executable_entry.ExecutableEntryTests.test_last_component_validation_failure_keeps_all_components_unloaded) ... ok\ntest_late_path_preflight_failure_preserves_component_registrations (test_executable_entry.ExecutableEntryTests.test_late_path_preflight_failure_preserves_component_registrations) ... ok\ntest_local_component_symlinks_to_directories_are_rejected_before_import (test_executable_entry.ExecutableEntryTests.test_local_component_symlinks_to_directories_are_rejected_before_import) ... ok\ntest_local_missing_python_component_paths_are_rejected_before_import (test_executable_entry.ExecutableEntryTests.test_local_missing_python_component_paths_are_rejected_before_import) ... ok\ntest_local_non_python_files_and_directories_are_rejected_before_import (test_executable_entry.ExecutableEntryTests.test_local_non_python_files_and_directories_are_rejected_before_import) ... ok\ntest_local_parent_segment_paths_in_remaining_roles_are_rejected (test_executable_entry.ExecutableEntryTests.test_local_parent_segment_paths_in_remaining_roles_are_rejected) ... ok\ntest_missing_component_options_report_configuration_error (test_executable_entry.ExecutableEntryTests.test_missing_component_options_report_configuration_error) ... ok\ntest_missing_or_non_callable_entry_reports_configuration_error (test_executable_entry.ExecutableEntryTests.test_missing_or_non_callable_entry_reports_configuration_error) ... ok\ntest_non_file_path_preflight_failure_preserves_component_registrations (test_executable_entry.ExecutableEntryTests.test_non_file_path_preflight_failure_preserves_component_registrations) ... ok\ntest_normalized_local_path_with_parent_segment_is_rejected_before_import (test_executable_entry.ExecutableEntryTests.test_normalized_local_path_with_parent_segment_is_rejected_before_import) ... ok\ntest_nul_component_paths_are_rejected_without_loading (test_executable_entry.ExecutableEntryTests.test_nul_component_paths_are_rejected_without_loading) ... ok\ntest_project_local_py_symlink_to_non_python_file_is_rejected_before_import (test_executable_entry.ExecutableEntryTests.test_project_local_py_symlink_to_non_python_file_is_rejected_before_import) ... ok\ntest_project_local_resolved_path_is_used_for_check_and_loading (test_executable_entry.ExecutableEntryTests.test_project_local_resolved_path_is_used_for_check_and_loading) ... ok\ntest_project_root_directory_component_paths_are_rejected_before_import (test_executable_entry.ExecutableEntryTests.test_project_root_directory_component_paths_are_rejected_before_import) ... ok\ntest_project_root_spellings_share_rejection_stderr (test_executable_entry.ExecutableEntryTests.test_project_root_spellings_share_rejection_stderr) ... ok\ntest_project_root_trailing_separator_component_paths_are_rejected (test_executable_entry.ExecutableEntryTests.test_project_root_trailing_separator_component_paths_are_rejected) ... ok\ntest_relative_external_component_paths_in_remaining_roles_are_rejected (test_executable_entry.ExecutableEntryTests.test_relative_external_component_paths_in_remaining_roles_are_rejected) ... ok\ntest_resolution_errors_preserve_component_registrations_for_every_role (test_executable_entry.ExecutableEntryTests.test_resolution_errors_preserve_component_registrations_for_every_role) ... ok\ntest_resolved_external_component_target_is_rejected_without_stat (test_executable_entry.ExecutableEntryTests.test_resolved_external_component_target_is_rejected_without_stat) ... ok\ntest_resolved_external_target_preserves_component_registrations (test_executable_entry.ExecutableEntryTests.test_resolved_external_target_preserves_component_registrations) ... ok\ntest_resolved_non_python_suffixes_reject_before_stat_and_loading (test_executable_entry.ExecutableEntryTests.test_resolved_non_python_suffixes_reject_before_stat_and_loading) ... ok\ntest_whitespace_component_paths_are_rejected_before_import (test_executable_entry.ExecutableEntryTests.test_whitespace_component_paths_are_rejected_before_import) ... ok\ntest_empty_argument_list_is_forwarded (test_package_entry.CliDispatchTests.test_empty_argument_list_is_forwarded) ... ok\ntest_explicit_entry_receives_arguments_and_preserves_exit_code (test_package_entry.CliDispatchTests.test_explicit_entry_receives_arguments_and_preserves_exit_code) ... ok\ntest_invalid_arguments_are_rejected_before_execution (test_package_entry.CliDispatchTests.test_invalid_arguments_are_rejected_before_execution) ... ok\ntest_invalid_entrypoints_are_rejected_before_execution (test_package_entry.CliDispatchTests.test_invalid_entrypoints_are_rejected_before_execution) ... ok\ntest_non_integer_exit_codes_are_rejected (test_package_entry.CliDispatchTests.test_non_integer_exit_codes_are_rejected) ... ok\ntest_public_identifier_boundaries_are_accepted (test_package_entry.CliDispatchTests.test_public_identifier_boundaries_are_accepted) ... ok\ntest_unassembled_components_are_rejected (test_package_entry.CliDispatchTests.test_unassembled_components_are_rejected) ... ok\ntest_worker_failure_propagates_without_retry (test_package_entry.CliDispatchTests.test_worker_failure_propagates_without_retry) ... ok\ntest_assemble_preserves_named_module_references (test_package_entry.PackageEntryTests.test_assemble_preserves_named_module_references) ... ok\ntest_assemble_rejects_non_module_component (test_package_entry.PackageEntryTests.test_assemble_rejects_non_module_component) ... ok\ntest_assemble_reports_every_invalid_component (test_package_entry.PackageEntryTests.test_assemble_reports_every_invalid_component) ... ok\ntest_real_package_lifecycle_verification_and_preserved_rejection (test_real_distribution.RealDistributionTests.test_real_package_lifecycle_verification_and_preserved_rejection) ... ok\ntest_real_package_missing_blackboard_is_rejected (test_real_distribution.RealDistributionTests.test_real_package_missing_blackboard_is_rejected) ... ok\ntest_authorized_success_verifies_delivers_and_routes_followup (test_workflow_integration.WorkflowIntegrationTests.test_authorized_success_verifies_delivers_and_routes_followup) ... ok\ntest_auto_after_worker_rejection_uses_fresh_success_evidence_preserving_failure (test_workflow_integration.WorkflowIntegrationTests.test_auto_after_worker_rejection_uses_fresh_success_evidence_preserving_failure) ... ok\ntest_auto_then_observe_does_not_reuse_previous_delivery_state (test_workflow_integration.WorkflowIntegrationTests.test_auto_then_observe_does_not_reuse_previous_delivery_state) ... ok\ntest_cli_help_exits_without_workflow_preserving_previous_delivery (test_workflow_integration.WorkflowIntegrationTests.test_cli_help_exits_without_workflow_preserving_previous_delivery) ... ok\ntest_cli_json_serialization_failure_preserves_workflow_without_retry (test_workflow_integration.WorkflowIntegrationTests.test_cli_json_serialization_failure_preserves_workflow_without_retry) ... ok\ntest_cli_json_serialization_failure_recovery_rejects_successful_worker (test_workflow_integration.WorkflowIntegrationTests.test_cli_json_serialization_failure_recovery_rejects_successful_worker) ... ok\ntest_cli_parse_errors_stop_before_workflow_preserving_previous_delivery (test_workflow_integration.WorkflowIntegrationTests.test_cli_parse_errors_stop_before_workflow_preserving_previous_delivery) ... ok\ntest_corrected_assembly_configuration_discards_failed_modules_and_preserves_history (test_workflow_integration.WorkflowIntegrationTests.test_corrected_assembly_configuration_discards_failed_modules_and_preserves_history) ... ok\ntest_corrected_cli_arguments_run_fresh_workflow_preserving_previous_delivery (test_workflow_integration.WorkflowIntegrationTests.test_corrected_cli_arguments_run_fresh_workflow_preserving_previous_delivery) ... ok\ntest_corrected_preflight_configuration_runs_fresh_workflow_preserving_history (test_workflow_integration.WorkflowIntegrationTests.test_corrected_preflight_configuration_runs_fresh_workflow_preserving_history) ... ok\ntest_default_observe_does_not_ticket_execute_or_deliver (test_workflow_integration.WorkflowIntegrationTests.test_default_observe_does_not_ticket_execute_or_deliver) ... ok\ntest_delivery_failure_after_side_effect_stops_followup (test_workflow_integration.WorkflowIntegrationTests.test_delivery_failure_after_side_effect_stops_followup) ... ok\ntest_delivery_failure_before_side_effect_stops_followup (test_workflow_integration.WorkflowIntegrationTests.test_delivery_failure_before_side_effect_stops_followup) ... ok\ntest_distributed_entry_runs_all_four_fixture_components (test_workflow_integration.WorkflowIntegrationTests.test_distributed_entry_runs_all_four_fixture_components) ... ok\ntest_failed_reassembly_preserves_completed_workflow_without_replaying_worker (test_workflow_integration.WorkflowIntegrationTests.test_failed_reassembly_preserves_completed_workflow_without_replaying_worker) ... ok\ntest_failed_worker_evidence_prevents_delivery_and_followup (test_workflow_integration.WorkflowIntegrationTests.test_failed_worker_evidence_prevents_delivery_and_followup) ... ok\ntest_followup_failure_after_routing_preserves_delivery (test_workflow_integration.WorkflowIntegrationTests.test_followup_failure_after_routing_preserves_delivery) ... ok\ntest_followup_failure_before_routing_preserves_delivery (test_workflow_integration.WorkflowIntegrationTests.test_followup_failure_before_routing_preserves_delivery) ... ok\ntest_gate_error_preserves_evidence_without_delivery (test_workflow_integration.WorkflowIntegrationTests.test_gate_error_preserves_evidence_without_delivery) ... ok\ntest_gate_interrupt_preserves_evidence_without_delivery (test_workflow_integration.WorkflowIntegrationTests.test_gate_interrupt_preserves_evidence_without_delivery) ... ok\ntest_invalid_entrypoint_restores_completed_workflow_without_replaying_worker (test_workflow_integration.WorkflowIntegrationTests.test_invalid_entrypoint_restores_completed_workflow_without_replaying_worker) ... ok\ntest_module_process_blocked_exit_preserves_failure_report (test_workflow_integration.WorkflowIntegrationTests.test_module_process_blocked_exit_preserves_failure_report) ... ok\ntest_module_process_invalid_component_argument_stops_before_report (test_workflow_integration.WorkflowIntegrationTests.test_module_process_invalid_component_argument_stops_before_report) ... ok\ntest_module_process_missing_component_file_is_rejected_before_import (test_workflow_integration.WorkflowIntegrationTests.test_module_process_missing_component_file_is_rejected_before_import) ... ok\ntest_module_process_missing_component_stops_in_main_parser (test_workflow_integration.WorkflowIntegrationTests.test_module_process_missing_component_stops_in_main_parser) ... ok\ntest_module_process_missing_entrypoint_stops_in_main_parser (test_workflow_integration.WorkflowIntegrationTests.test_module_process_missing_entrypoint_stops_in_main_parser) ... ok\ntest_module_process_non_identifier_entrypoint_name_is_rejected (test_workflow_integration.WorkflowIntegrationTests.test_module_process_non_identifier_entrypoint_name_is_rejected) ... ok\ntest_module_process_noncallable_entrypoint_stops_before_cli (test_workflow_integration.WorkflowIntegrationTests.test_module_process_noncallable_entrypoint_stops_before_cli) ... ok\ntest_module_process_observe_returns_zero_without_worker_execution (test_workflow_integration.WorkflowIntegrationTests.test_module_process_observe_returns_zero_without_worker_execution) ... ok\ntest_module_process_parent_component_path_is_rejected_without_access (test_workflow_integration.WorkflowIntegrationTests.test_module_process_parent_component_path_is_rejected_without_access) ... ok\ntest_module_process_private_entrypoint_name_is_rejected (test_workflow_integration.WorkflowIntegrationTests.test_module_process_private_entrypoint_name_is_rejected) ... ok\ntest_module_process_success_exit_matches_delivery_report (test_workflow_integration.WorkflowIntegrationTests.test_module_process_success_exit_matches_delivery_report) ... ok\ntest_native_blocked_cli_return_is_forwarded_without_delivery (test_workflow_integration.WorkflowIntegrationTests.test_native_blocked_cli_return_is_forwarded_without_delivery) ... ok\ntest_native_done_cli_return_is_forwarded_after_delivery_without_replay (test_workflow_integration.WorkflowIntegrationTests.test_native_done_cli_return_is_forwarded_after_delivery_without_replay) ... ok\ntest_native_observe_cli_return_is_forwarded_without_execution (test_workflow_integration.WorkflowIntegrationTests.test_native_observe_cli_return_is_forwarded_without_execution) ... ok\ntest_negative_cli_return_is_forwarded_after_blocked_workflow_without_replay (test_workflow_integration.WorkflowIntegrationTests.test_negative_cli_return_is_forwarded_after_blocked_workflow_without_replay) ... ok\ntest_negative_cli_return_is_forwarded_after_observe_without_execution (test_workflow_integration.WorkflowIntegrationTests.test_negative_cli_return_is_forwarded_after_observe_without_execution) ... ok\ntest_negative_integer_cli_return_is_forwarded_after_delivery_without_replay (test_workflow_integration.WorkflowIntegrationTests.test_negative_integer_cli_return_is_forwarded_after_delivery_without_replay) ... ok\ntest_non_integer_cli_return_after_blocked_workflow_preserves_failure (test_workflow_integration.WorkflowIntegrationTests.test_non_integer_cli_return_after_blocked_workflow_preserves_failure) ... ok\ntest_non_integer_cli_return_after_delivery_preserves_completed_workflow (test_workflow_integration.WorkflowIntegrationTests.test_non_integer_cli_return_after_delivery_preserves_completed_workflow) ... ok\ntest_non_integer_cli_return_after_observe_preserves_assessment (test_workflow_integration.WorkflowIntegrationTests.test_non_integer_cli_return_after_observe_preserves_assessment) ... ok\ntest_nonzero_cli_return_is_forwarded_after_blocked_workflow_without_replay (test_workflow_integration.WorkflowIntegrationTests.test_nonzero_cli_return_is_forwarded_after_blocked_workflow_without_replay) ... ok\ntest_nonzero_cli_return_is_forwarded_after_observe_without_execution (test_workflow_integration.WorkflowIntegrationTests.test_nonzero_cli_return_is_forwarded_after_observe_without_execution) ... ok\ntest_nonzero_integer_cli_return_is_forwarded_after_delivery_without_replay (test_workflow_integration.WorkflowIntegrationTests.test_nonzero_integer_cli_return_is_forwarded_after_delivery_without_replay) ... ok\ntest_nul_correction_expected_nonzero_worker_exit_allows_delivery (test_workflow_integration.WorkflowIntegrationTests.test_nul_correction_expected_nonzero_worker_exit_allows_delivery) ... ok\ntest_nul_correction_matching_exit_rejects_mismatched_acceptance_command (test_workflow_integration.WorkflowIntegrationTests.test_nul_correction_matching_exit_rejects_mismatched_acceptance_command) ... ok\ntest_nul_correction_successful_worker_must_satisfy_acceptance (test_workflow_integration.WorkflowIntegrationTests.test_nul_correction_successful_worker_must_satisfy_acceptance) ... ok\ntest_nul_correction_with_failed_worker_does_not_reuse_previous_success (test_workflow_integration.WorkflowIntegrationTests.test_nul_correction_with_failed_worker_does_not_reuse_previous_success) ... ok\ntest_nul_correction_worker_launch_error_keeps_old_delivery_and_new_doing_state (test_workflow_integration.WorkflowIntegrationTests.test_nul_correction_worker_launch_error_keeps_old_delivery_and_new_doing_state) ... ok\ntest_nul_correction_worker_timeout_keeps_partial_output_without_evidence (test_workflow_integration.WorkflowIntegrationTests.test_nul_correction_worker_timeout_keeps_partial_output_without_evidence) ... ok\ntest_observe_after_delivery_exception_preserves_delivery_state_without_retry (test_workflow_integration.WorkflowIntegrationTests.test_observe_after_delivery_exception_preserves_delivery_state_without_retry) ... ok\ntest_observe_after_followup_exception_preserves_delivery_without_rerouting (test_workflow_integration.WorkflowIntegrationTests.test_observe_after_followup_exception_preserves_delivery_without_rerouting) ... ok\ntest_observe_after_gate_exception_preserves_review_evidence_without_retry (test_workflow_integration.WorkflowIntegrationTests.test_observe_after_gate_exception_preserves_review_evidence_without_retry) ... ok\ntest_observe_after_worker_exception_preserves_failed_state_without_retry (test_workflow_integration.WorkflowIntegrationTests.test_observe_after_worker_exception_preserves_failed_state_without_retry) ... ok\ntest_observe_after_worker_rejection_preserves_blocked_evidence_without_retry (test_workflow_integration.WorkflowIntegrationTests.test_observe_after_worker_rejection_preserves_blocked_evidence_without_retry) ... ok\ntest_observe_report_write_failure_preserves_assessment_without_retry (test_workflow_integration.WorkflowIntegrationTests.test_observe_report_write_failure_preserves_assessment_without_retry) ... ok\ntest_observe_then_auto_uses_new_components_without_mutating_previous_state (test_workflow_integration.WorkflowIntegrationTests.test_observe_then_auto_uses_new_components_without_mutating_previous_state) ... ok\ntest_preflight_errors_preserve_completed_workflow_without_loading_components (test_workflow_integration.WorkflowIntegrationTests.test_preflight_errors_preserve_completed_workflow_without_loading_components) ... ok\ntest_rejection_after_success_uses_fresh_failure_evidence_preserving_delivery (test_workflow_integration.WorkflowIntegrationTests.test_rejection_after_success_uses_fresh_failure_evidence_preserving_delivery) ... ok\ntest_rejection_report_write_failure_preserves_blocked_evidence_without_delivery (test_workflow_integration.WorkflowIntegrationTests.test_rejection_report_write_failure_preserves_blocked_evidence_without_delivery) ... ok\ntest_report_write_failure_recovery_rejects_successful_worker (test_workflow_integration.WorkflowIntegrationTests.test_report_write_failure_recovery_rejects_successful_worker) ... ok\ntest_success_report_write_failure_preserves_delivery_without_replaying (test_workflow_integration.WorkflowIntegrationTests.test_success_report_write_failure_preserves_delivery_without_replaying) ... ok\ntest_worker_launch_error_propagates_without_evidence_or_delivery (test_workflow_integration.WorkflowIntegrationTests.test_worker_launch_error_propagates_without_evidence_or_delivery) ... ok\ntest_worker_timeout_propagates_without_evidence_or_delivery (test_workflow_integration.WorkflowIntegrationTests.test_worker_timeout_propagates_without_evidence_or_delivery) ... ok\ntest_zero_cli_return_is_forwarded_after_observe_without_execution (test_workflow_integration.WorkflowIntegrationTests.test_zero_cli_return_is_forwarded_after_observe_without_execution) ... ok\n\n----------------------------------------------------------------------\nRan 140 tests in 12.631s\n\nOK\n"
+      },
+      {
+        "kind": "candidate-commit-reproducibility",
+        "scope": "current track5 build_real.py plus HEAD public upstream files only",
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "/data/home/ziro-loop/projects/track5-integration/.main-acceptance-20261224/candidate-commit-public-sources/projects/track5-integration/package/build_real.py",
+          "/data/home/ziro-loop/projects/track5-integration/.main-acceptance-20261224/candidate-commit-public-sources/new-project"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/data/home/ziro-loop/projects/track5-integration/.main-acceptance-20261224/candidate-commit-public-sources/projects/track5-integration/package/build_real.py\", line 90, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/data/home/ziro-loop/projects/track5-integration/.main-acceptance-20261224/candidate-commit-public-sources/projects/track5-integration/package/build_real.py\", line 84, in main\n    package = build(argv[0])\n  File \"/data/home/ziro-loop/projects/track5-integration/.main-acceptance-20261224/candidate-commit-public-sources/projects/track5-integration/package/build_real.py\", line 55, in build\n    raise FileNotFoundError(source)\nFileNotFoundError: /data/home/ziro-loop/projects/track5-integration/.main-acceptance-20261224/candidate-commit-public-sources/projects/track3-adapters/distribution/spec.md\n",
+        "elapsed_seconds": 0.027536,
+        "head_source_gaps": [
+          {
+            "path": "projects/track3-adapters/distribution/spec.md",
+            "head_status": "missing"
+          },
+          {
+            "path": "projects/track3-adapters/distribution/agentspec.py",
+            "head_status": "missing"
+          },
+          {
+            "path": "projects/track3-adapters/template_sync.py",
+            "head_status": "differs",
+            "head_sha256": "27db2175487caf5b346d8c3f510b5c3e1b5514a68a9fd96dc3f27690359de86b",
+            "verified_worktree_sha256": "a0baf6f3ebd0b6bd1b429d6fdb20057966bc6ae08c5fb7e8701fba5b20649aab"
+          },
+          {
+            "path": "projects/track3-adapters/install.py",
+            "head_status": "differs",
+            "head_sha256": "91e2171afa33cf01d3c49f626b9dc91d06d931721f7351e4696bb8f68aebe7a0",
+            "verified_worktree_sha256": "aad51f16a9626d85814a490af00735c451bc251d18c24c5ebca811eacbd40356"
+          }
+        ]
+      }
+    ],
+    "source_snapshot_unchanged": true,
+    "full_suite_runs_this_round": 1,
+    "acceptance_passed": false,
+    "full_suite_test_count": 140
+  },
+  "full_suite_evidence_reused_reason": "All 48 implementation, test, fixture, template and upstream source entries match the prior full-suite snapshot exactly; prior 140 tests passed in unittest 12.631s / wall 12.706898s. This round only reruns the two real-distribution acceptance tests against committed upstream sources.",
+  "acceptance_commit": "ca054c3"
+}

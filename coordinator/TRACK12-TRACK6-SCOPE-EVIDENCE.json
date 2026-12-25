@@ -1,0 +1,236 @@
+{
+  "date": "2026-12-24",
+  "recorded_at_utc": "2026-12-24T15:43:31.798469+00:00",
+  "start_head": "90fa3e289112c25635b11936573594a8c06ad1c4",
+  "scope": "One track12 scope review: newly reported track6 in-memory cleanup candidate remains unapplied; reuse existing corrective instructions without duplication.",
+  "step0": {
+    "status_commit_reference_count": 32,
+    "references": [
+      "160c0aa",
+      "209004f",
+      "241fb6a",
+      "25330ac",
+      "2d7b32b",
+      "3100fdf",
+      "33cc9f9",
+      "39dcb4b",
+      "604f732",
+      "6990710",
+      "6d6e00a",
+      "72bca1b",
+      "74f01e6",
+      "7510a82",
+      "7e2d3dd",
+      "7f2dbc4",
+      "8faa7e1",
+      "9142136",
+      "9f11197",
+      "a1e8200",
+      "ac6d129",
+      "ae133b1",
+      "af93634",
+      "c4204a7",
+      "c46cafd",
+      "ca054c3",
+      "cf4663f",
+      "efab02a",
+      "f210dbb",
+      "f3b2ca8",
+      "f5a04ca",
+      "f6bc3c7"
+    ],
+    "all_references_in_head": true,
+    "initial_index_empty": true,
+    "accepted_stage_awaiting_commit": false
+  },
+  "required_reading": [
+    "coordinator/STATUS.md",
+    "coordinator/ROUNDS.md last four rounds",
+    "DECISIONS.md:27-62 rulings 9-12",
+    "PLAN.md:57-85 stage definitions",
+    "projects/*/PROGRESS.md top (13 tracks)",
+    "supervisor.py:93-129 TRACK_OVERRIDES and roster"
+  ],
+  "source_comparisons": {
+    "track10": {
+      "baseline": "coordinator/TRACK6-SCOPE-DRIFT-EVIDENCE.json",
+      "compared_file_count": 7,
+      "changed_paths": [],
+      "source_sha256": {
+        "projects/track10-bootstrap/bootstrap.py": "c6e2cf82651ebabd56ff343b350daf43b1c11e34ecf78279e6bec20bef81bf9c",
+        "projects/track10-bootstrap/tests/test_bootstrap.py": "ca2a6c1be655e22023328d65ff756452688325969d9b6ebecb9576f45f247efa",
+        "projects/track10-bootstrap/BOOTSTRAP.md": "55270f8104c99a33790f23d652f8ce90a792d730a6c8cfadc46f908dd0206cb1",
+        "projects/track10-bootstrap/DELIVERY.md": "4ea093d3240d964141175f2244bdbfcdbdda251053ddb853bbf4dfa3e4805cff",
+        "projects/track10-bootstrap/SPEC.md": "b786eb98f24ab42bcd8c89a55bab44a2035bfb814a2bcc6a2ad020936a19270d",
+        "projects/track10-bootstrap/CONTRACT.md": "2a6c2757fd19f9f3c69b5cf3208a5ee6ca687a5d3dfdea799a1145f3ab39f693",
+        "projects/track10-bootstrap/DECISIONS.md": "715ad9e82d831f61e0cce9306edcc44fb0efea45582d5eaafdb03279748e38d2"
+      }
+    },
+    "track5": {
+      "baseline": "coordinator/TRACK6-SCOPE-DRIFT-EVIDENCE.json",
+      "compared_file_count": 15,
+      "changed_paths": [],
+      "source_sha256": {
+        "projects/track5-integration/package/__init__.py": "eb06b190e5699071e778d954033b074468a10e37cf9127c72067728939eafe36",
+        "projects/track5-integration/package/__main__.py": "8c4d5127f3a4992f8b196f4d56b71fae7ae93063a211ae9dd4a4a74128c51dbe",
+        "projects/track5-integration/package/agentspec.py": "1925761977554dae8bc8bfe377df3c091d08e3c90275dca5df2b1e17f8fb4b61",
+        "projects/track5-integration/package/build_real.py": "b3815e589eff67aba47ad12f4bd5bf54d16155711790366dca8bcab5b5d532e5",
+        "projects/track5-integration/tests/test_component_loader.py": "413b76608bcbece1e7c7dc89ddc8ca6a8b9bba94037cff7e940a152c9b44c33e",
+        "projects/track5-integration/tests/test_component_transaction.py": "d34ba737268c7bfdf6ecee1be854892fe0038c374e16047adc7a443801aba3b9",
+        "projects/track5-integration/tests/test_distribution_copy.py": "5847ee6a58c3d6097f2be9cd344daf85f8352975878ac83926645fa32a5b4753",
+        "projects/track5-integration/tests/test_dynamic_entrypoint.py": "11eb241926833f17ae8339bd53842dd1da509ecf90fdd6be606044f6e3df2670",
+        "projects/track5-integration/tests/test_executable_entry.py": "f7f02e2986d4c19a60eb4d9e0960b83ffa124da3482de6d5a4f3fbd495590592",
+        "projects/track5-integration/tests/test_package_entry.py": "079305b733360c03b2f9afb9df231767c21a64734e29a6c8afcc526dee75ddf0",
+        "projects/track5-integration/tests/test_real_distribution.py": "55319d84d47dab51ef9fb6b789844203c478512e224ebf7b0ef4fc62fcd12e15",
+        "projects/track5-integration/tests/test_workflow_integration.py": "dc6de06b2d0f144d3fe0a1842efcf26d8c4527ece30ba71d2cc5b251fb6344f2",
+        "projects/track2-cli-enforce/agentspec.py": "bacca4436d49113b3de7afa3ad1577401292d8bcc7d5b8f4e405d447696e6001",
+        "projects/track4-blackboard-gate/blackboard.py": "6656613f9b3e01f103c78684adf5474e289bb7631c5d6fe49f0ad8c7c714393f",
+        "projects/track4-blackboard-gate/gate.py": "a07ddf0322d8c46270f6d9cff65f54501aa0e22cd5d243b10346fcd4f93df002"
+      }
+    }
+  },
+  "root_instance_comparison": {
+    "baseline": "coordinator/TRACK10-S3-EVIDENCE.json root_instance_after_shared_check",
+    "compared_file_count": 9,
+    "changed_paths": [],
+    "shared_lock_exists": false
+  },
+  "prior_cleanup_target_tests_diff": "",
+  "frozen_track2_track4_implementation_diff": "",
+  "new_candidate": {
+    "manifest": "projects/track12-e2e-tests/track6-cleanup-manifest.json",
+    "kind": "candidate_patch",
+    "target_written": false,
+    "replay_kind": "targeted_isolated_validation",
+    "source_patch_runner_hashes_match": true,
+    "patch_matches_four_method_candidate": true,
+    "worktree_test_method_count": 21,
+    "removed_method_count_in_worktree": 0,
+    "proposed_methods": {
+      "test_documented_authorization_modes_match_router": {
+        "line": 69,
+        "present_in_worktree": true,
+        "ast_same_as_head": true
+      },
+      "test_documented_boundaries_match_return_object_storage": {
+        "line": 88,
+        "present_in_worktree": true,
+        "ast_same_as_head": true
+      },
+      "test_documented_delivery_scope_matches_task_hierarchy": {
+        "line": 107,
+        "present_in_worktree": true,
+        "ast_same_as_head": true
+      },
+      "test_shell_commands_match_supported_test_entries": {
+        "line": 323,
+        "present_in_worktree": true,
+        "ast_same_as_head": true
+      }
+    },
+    "target_has_preexisting_unrelated_head_diff": true,
+    "coordinator_applied_patch": false
+  },
+  "track3_existing_directive": {
+    "path": "projects/track12-e2e-tests/AUTOMATION.md",
+    "lines": "88-103",
+    "target_methods_still_present": [
+      "test_progress.ProgressTests.test_module_summary_counts_match_managed_template_mappings",
+      "test_readme.ReadmeTests.test_conflicting_managed_source_hardlinks_are_documented",
+      "test_readme.ReadmeTests.test_documented_workflow_and_exit_contract_are_present",
+      "test_readme.ReadmeTests.test_hardlink_merge_behavior_is_documented",
+      "test_readme.ReadmeTests.test_independent_template_links_resolve_to_existing_files",
+      "test_readme.ReadmeTests.test_install_targets_match_installer_mapping",
+      "test_readme.ReadmeTests.test_recovery_documentation_preserves_verified_limits",
+      "test_readme.ReadmeTests.test_source_sync_hardlink_alias_behavior_is_documented",
+      "test_templates.TemplateTests.test_all_entry_templates_reference_spec_and_registration"
+    ],
+    "actual_target_diff": ""
+  },
+  "candidate_self_report_only": {
+    "source": "projects/track12-e2e-tests/track6-replay-validation.json",
+    "before": {
+      "cmd": "python3 -B verify_track6_cleanup.py",
+      "exit": 0,
+      "tests": 21,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "output_tail": ".....................\n----------------------------------------------------------------------\nRan 21 tests in 1.058s\n\nOK\n"
+    },
+    "after": {
+      "cmd": "python3 -B verify_track6_cleanup.py",
+      "exit": 0,
+      "tests": 17,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "output_tail": ".................\n----------------------------------------------------------------------\nRan 17 tests in 0.931s\n\nOK\n"
+    },
+    "not_executed_by_current_coordinator": true,
+    "not_actual_cleanup_or_speedup": true,
+    "track12_own_two_tests_not_executed_by_coordinator": true
+  },
+  "correction_deduplication": {
+    "directive_path": "projects/track12-e2e-tests/AUTOMATION.md",
+    "effective_lines": [
+      94,
+      96,
+      102,
+      103
+    ],
+    "already_covers_no_next_track_no_new_candidates_no_main_session_application": true,
+    "new_directive_appended": false,
+    "permission_retry": false
+  },
+  "source_sha256_before": {
+    "projects/track12-e2e-tests/PROGRESS.md": "3b9f4bc4ee8666c1c13c74b1ef4f91c6a29c09d2cfbcbbf4b42a4a1223e05672",
+    "projects/track12-e2e-tests/AUTOMATION.md": "2309f3318ec66952211f0558964e1a1cbb230f656fdf78081252cf1cd842c832",
+    "projects/track12-e2e-tests/TRACK6-CLEANUP.md": "f24f683e2336f70bcbd2988c750c3fbceafb805f3ec3db0230645750bee1a318",
+    "projects/track12-e2e-tests/track6-cleanup-manifest.json": "de0dbc49a75947222da2149aa784f86c125c6a299cd588e593e9abe72ad645ac",
+    "projects/track12-e2e-tests/track6-doc-cleanup.patch": "e305d5dbb8060e0956a97488d69fbbf533a8288d66c8fad944a71e3b1c47c17e",
+    "projects/track12-e2e-tests/verify_track6_cleanup.py": "b6348c1139ea855c9c73fc48189c9b986de567662dc64387b3683f490283c90b",
+    "projects/track12-e2e-tests/track6-replay-validation.json": "e80ce42b4bc8e31e0b246f61365f7bafb58366ad841fada5d7878696eccdacb9",
+    "projects/track6-demo/tests/test_demo_docs.py": "9974d9369c7e2948a1df0e6b379cd345e9c2e3c31049c9840ee26c6f19b27110",
+    "projects/track3-adapters/tests/test_readme.py": "dee82adecb65aa3d5f3da81794ede311785915f4a480427d46887a89a24e79c0",
+    "projects/track3-adapters/tests/test_templates.py": "70367c1ddc0951219e9f117086b8b237c09833b7ab163a8819721717165a7447",
+    "projects/track3-adapters/tests/test_progress.py": "58e78c12687808855d148a64aa44fd38f4309943a493ed732ea18d4c291dfd28"
+  },
+  "current_coordinator_unittest_count": 0,
+  "full_suite_runs": 0,
+  "stage_status": "track12 BLOCKED",
+  "stage_acceptance_passed": false,
+  "stage_acceptance_commit": null,
+  "coordinator_edited_track_code_or_tests": false,
+  "contract_edited": false,
+  "excluded_from_commit": [
+    "coordinator/ROUNDS.md",
+    "all track12 candidates, replay outputs and existing untracked delivery files",
+    "all track code/tests/PROGRESS/AUTOMATION",
+    "logs/",
+    "state/",
+    ".codex-home/",
+    ".session-started",
+    "secrets",
+    "runtime projects and temporary directories"
+  ],
+  "source_sha256_after": {
+    "projects/track12-e2e-tests/PROGRESS.md": "3b9f4bc4ee8666c1c13c74b1ef4f91c6a29c09d2cfbcbbf4b42a4a1223e05672",
+    "projects/track12-e2e-tests/AUTOMATION.md": "2309f3318ec66952211f0558964e1a1cbb230f656fdf78081252cf1cd842c832",
+    "projects/track12-e2e-tests/TRACK6-CLEANUP.md": "f24f683e2336f70bcbd2988c750c3fbceafb805f3ec3db0230645750bee1a318",
+    "projects/track12-e2e-tests/track6-cleanup-manifest.json": "de0dbc49a75947222da2149aa784f86c125c6a299cd588e593e9abe72ad645ac",
+    "projects/track12-e2e-tests/track6-doc-cleanup.patch": "e305d5dbb8060e0956a97488d69fbbf533a8288d66c8fad944a71e3b1c47c17e",
+    "projects/track12-e2e-tests/verify_track6_cleanup.py": "b6348c1139ea855c9c73fc48189c9b986de567662dc64387b3683f490283c90b",
+    "projects/track12-e2e-tests/track6-replay-validation.json": "e80ce42b4bc8e31e0b246f61365f7bafb58366ad841fada5d7878696eccdacb9",
+    "projects/track6-demo/tests/test_demo_docs.py": "9974d9369c7e2948a1df0e6b379cd345e9c2e3c31049c9840ee26c6f19b27110",
+    "projects/track3-adapters/tests/test_readme.py": "dee82adecb65aa3d5f3da81794ede311785915f4a480427d46887a89a24e79c0",
+    "projects/track3-adapters/tests/test_templates.py": "70367c1ddc0951219e9f117086b8b237c09833b7ab163a8819721717165a7447",
+    "projects/track3-adapters/tests/test_progress.py": "58e78c12687808855d148a64aa44fd38f4309943a493ed732ea18d4c291dfd28"
+  },
+  "reviewed_sources_unchanged": true,
+  "coordination_commit": "5611bcb",
+  "validation": {
+    "git_diff_check_exit": 0,
+    "unittest_not_run": "scope correction deduplicated against existing instructions; actual cleanup target changes absent"
+  }
+}

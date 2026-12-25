@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-21",
+  "track": "track7-control-plane",
+  "scope": "S1 control-plane component acceptance; not S2/S3/S4 orchestration acceptance",
+  "head_before": "3100fdfe8de341498f8ca849f047840ab0acf38d",
+  "cwd": "projects/track7-control-plane",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-W",
+    "error::SyntaxWarning",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v",
+    "-k",
+    "test_healthcheck.HealthcheckTests.test_writable_workspace_and_required_file",
+    "-k",
+    "test_healthcheck.HealthcheckTests.test_missing_required_path_fails",
+    "-k",
+    "test_healthcheck.HealthcheckTests.test_cli_script_entrypoint_reports_json_and_process_exit_status",
+    "-k",
+    "test_adaptive_concurrency.AdaptiveConcurrencyTests.test_429_halves_and_opens_quiet_window",
+    "-k",
+    "test_adaptive_concurrency.AdaptiveConcurrencyTests.test_quiet_window_blocks_probe_then_recovers",
+    "-k",
+    "test_adaptive_concurrency.AdaptiveConcurrencyTests.test_invalid_bounds_rejected",
+    "-k",
+    "test_adaptive_concurrency.AdaptiveConcurrencyTests.test_maximum_is_a_hard_cap",
+    "-k",
+    "test_metrics_alert.MetricsAlertTests.test_low_metrics_emit_structured_alerts",
+    "-k",
+    "test_metrics_alert.MetricsAlertTests.test_threshold_values_are_healthy",
+    "-k",
+    "test_metrics_alert.MetricsAlertTests.test_invalid_metric_suppresses_threshold_alerts",
+    "-k",
+    "test_error_classifier.ErrorClassifierTests.test_known_statuses_have_structured_categories",
+    "-k",
+    "test_error_classifier.ErrorClassifierTests.test_success_is_not_retryable",
+    "-k",
+    "test_error_classifier.ErrorClassifierTests.test_auth_error_is_not_retryable",
+    "-k",
+    "test_error_classifier.ErrorClassifierTests.test_invalid_status_types_rejected",
+    "-k",
+    "test_control_plane_flow.ControlPlaneFlowTests"
+  ],
+  "environment": {
+    "TMPDIR": "projects/track7-control-plane",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code": 0,
+  "tests_run": 18,
+  "unittest_seconds": 0.559,
+  "wall_seconds": 0.759479,
+  "executed_tests": [
+    {
+      "id": "test_adaptive_concurrency.AdaptiveConcurrencyTests.test_429_halves_and_opens_quiet_window",
+      "file": "projects/track7-control-plane/tests/test_adaptive_concurrency.py",
+      "line": 969
+    },
+    {
+      "id": "test_adaptive_concurrency.AdaptiveConcurrencyTests.test_invalid_bounds_rejected",
+      "file": "projects/track7-control-plane/tests/test_adaptive_concurrency.py",
+      "line": 983
+    },
+    {
+      "id": "test_adaptive_concurrency.AdaptiveConcurrencyTests.test_maximum_is_a_hard_cap",
+      "file": "projects/track7-control-plane/tests/test_adaptive_concurrency.py",
+      "line": 987
+    },
+    {
+      "id": "test_adaptive_concurrency.AdaptiveConcurrencyTests.test_quiet_window_blocks_probe_then_recovers",
+      "file": "projects/track7-control-plane/tests/test_adaptive_concurrency.py",
+      "line": 976
+    },
+    {
+      "id": "test_control_plane_flow.ControlPlaneFlowTests.test_classified_responses_throttle_hold_and_recover_within_bounds",
+      "file": "projects/track7-control-plane/tests/test_control_plane_flow.py",
+      "line": 40
+    },
+    {
+      "id": "test_control_plane_flow.ControlPlaneFlowTests.test_invalid_json_status_preserves_controller_and_clock_baseline",
+      "file": "projects/track7-control-plane/tests/test_control_plane_flow.py",
+      "line": 163
+    },
+    {
+      "id": "test_control_plane_flow.ControlPlaneFlowTests.test_metric_findings_round_trip_with_classified_throttle_audit",
+      "file": "projects/track7-control-plane/tests/test_control_plane_flow.py",
+      "line": 85
+    },
+    {
+      "id": "test_control_plane_flow.ControlPlaneFlowTests.test_workspace_readiness_round_trips_with_control_plane_findings",
+      "file": "projects/track7-control-plane/tests/test_control_plane_flow.py",
+      "line": 120
+    },
+    {
+      "id": "test_error_classifier.ErrorClassifierTests.test_auth_error_is_not_retryable",
+      "file": "projects/track7-control-plane/tests/test_error_classifier.py",
+      "line": 69
+    },
+    {
+      "id": "test_error_classifier.ErrorClassifierTests.test_invalid_status_types_rejected",
+      "file": "projects/track7-control-plane/tests/test_error_classifier.py",
+      "line": 90
+    },
+    {
+      "id": "test_error_classifier.ErrorClassifierTests.test_known_statuses_have_structured_categories",
+      "file": "projects/track7-control-plane/tests/test_error_classifier.py",
+      "line": 36
+    },
+    {
+      "id": "test_error_classifier.ErrorClassifierTests.test_success_is_not_retryable",
+      "file": "projects/track7-control-plane/tests/test_error_classifier.py",
+      "line": 40
+    },
+    {
+      "id": "test_healthcheck.HealthcheckTests.test_cli_script_entrypoint_reports_json_and_process_exit_status",
+      "file": "projects/track7-control-plane/tests/test_healthcheck.py",
+      "line": 104
+    },
+    {
+      "id": "test_healthcheck.HealthcheckTests.test_missing_required_path_fails",
+      "file": "projects/track7-control-plane/tests/test_healthcheck.py",
+      "line": 45
+    },
+    {
+      "id": "test_healthcheck.HealthcheckTests.test_writable_workspace_and_required_file",
+      "file": "projects/track7-control-plane/tests/test_healthcheck.py",
+      "line": 38
+    },
+    {
+      "id": "test_metrics_alert.MetricsAlertTests.test_invalid_metric_suppresses_threshold_alerts",
+      "file": "projects/track7-control-plane/tests/test_metrics_alert.py",
+      "line": 181
+    },
+    {
+      "id": "test_metrics_alert.MetricsAlertTests.test_low_metrics_emit_structured_alerts",
+      "file": "projects/track7-control-plane/tests/test_metrics_alert.py",
+      "line": 11
+    },
+    {
+      "id": "test_metrics_alert.MetricsAlertTests.test_threshold_values_are_healthy",
+      "file": "projects/track7-control-plane/tests/test_metrics_alert.py",
+      "line": 17
+    }
+  ],
+  "source_sha256_before": {
+    "projects/track7-control-plane/adaptive_concurrency.py": "f4c35375fa45d0ed97346538730d4b23173903df469e3270fde9fdc9c1432494",
+    "projects/track7-control-plane/error_classifier.py": "a97ca4fb50e9d73ac814b279bf045672290c652c9a2fddb12bd44d66157bed28",
+    "projects/track7-control-plane/healthcheck.py": "dc3e7d4037771f41c2dd04f873878b45e737dc340f61f10f5d9251eb7f6035f1",
+    "projects/track7-control-plane/metrics_alert.py": "b7332058c1bf18d003881359bbad268e3694c9efee278b60739d573fdfedce92",
+    "projects/track7-control-plane/tests/test_adaptive_concurrency.py": "01f500ac7d0ad115474e0f2d65e52409f033f3cfcf95b8d8b82f2c4966c760b5",
+    "projects/track7-control-plane/tests/test_control_plane_flow.py": "038557aeb4b9b4d05c33da53635662530019a066141ac73768ffd68c9188f36b",
+    "projects/track7-control-plane/tests/test_discovery.py": "1d1514f42a658162f8e63efd04891fa401e441a0f7c56c8048c8a3ce9adea61c",
+    "projects/track7-control-plane/tests/test_error_classifier.py": "8ddbdeaf77b189900408ff3c8bbce84454c0854e6d8536e8c2deb9c1743357ad",
+    "projects/track7-control-plane/tests/test_healthcheck.py": "788a9ff55fe1628b1b6dd5e396122a0ab3f1c8cf09ae8d4a402800bae039643e",
+    "projects/track7-control-plane/tests/test_metrics_alert.py": "e18d88d8f68f3c8244bed5ee106dbd9d582572cec478638d136faa08097e8858"
+  },
+  "source_sha256_after": {
+    "projects/track7-control-plane/adaptive_concurrency.py": "f4c35375fa45d0ed97346538730d4b23173903df469e3270fde9fdc9c1432494",
+    "projects/track7-control-plane/error_classifier.py": "a97ca4fb50e9d73ac814b279bf045672290c652c9a2fddb12bd44d66157bed28",
+    "projects/track7-control-plane/healthcheck.py": "dc3e7d4037771f41c2dd04f873878b45e737dc340f61f10f5d9251eb7f6035f1",
+    "projects/track7-control-plane/metrics_alert.py": "b7332058c1bf18d003881359bbad268e3694c9efee278b60739d573fdfedce92",
+    "projects/track7-control-plane/tests/test_adaptive_concurrency.py": "01f500ac7d0ad115474e0f2d65e52409f033f3cfcf95b8d8b82f2c4966c760b5",
+    "projects/track7-control-plane/tests/test_control_plane_flow.py": "038557aeb4b9b4d05c33da53635662530019a066141ac73768ffd68c9188f36b",
+    "projects/track7-control-plane/tests/test_discovery.py": "1d1514f42a658162f8e63efd04891fa401e441a0f7c56c8048c8a3ce9adea61c",
+    "projects/track7-control-plane/tests/test_error_classifier.py": "8ddbdeaf77b189900408ff3c8bbce84454c0854e6d8536e8c2deb9c1743357ad",
+    "projects/track7-control-plane/tests/test_healthcheck.py": "788a9ff55fe1628b1b6dd5e396122a0ab3f1c8cf09ae8d4a402800bae039643e",
+    "projects/track7-control-plane/tests/test_metrics_alert.py": "e18d88d8f68f3c8244bed5ee106dbd9d582572cec478638d136faa08097e8858"
+  },
+  "sources_unchanged": true,
+  "stdout": "",
+  "stderr": "test_429_halves_and_opens_quiet_window (test_adaptive_concurrency.AdaptiveConcurrencyTests.test_429_halves_and_opens_quiet_window) ... ok\ntest_invalid_bounds_rejected (test_adaptive_concurrency.AdaptiveConcurrencyTests.test_invalid_bounds_rejected) ... ok\ntest_maximum_is_a_hard_cap (test_adaptive_concurrency.AdaptiveConcurrencyTests.test_maximum_is_a_hard_cap) ... ok\ntest_quiet_window_blocks_probe_then_recovers (test_adaptive_concurrency.AdaptiveConcurrencyTests.test_quiet_window_blocks_probe_then_recovers) ... ok\ntest_classified_responses_throttle_hold_and_recover_within_bounds (test_control_plane_flow.ControlPlaneFlowTests.test_classified_responses_throttle_hold_and_recover_within_bounds) ... ok\ntest_invalid_json_status_preserves_controller_and_clock_baseline (test_control_plane_flow.ControlPlaneFlowTests.test_invalid_json_status_preserves_controller_and_clock_baseline) ... ok\ntest_metric_findings_round_trip_with_classified_throttle_audit (test_control_plane_flow.ControlPlaneFlowTests.test_metric_findings_round_trip_with_classified_throttle_audit) ... ok\ntest_workspace_readiness_round_trips_with_control_plane_findings (test_control_plane_flow.ControlPlaneFlowTests.test_workspace_readiness_round_trips_with_control_plane_findings) ... ok\ntest_auth_error_is_not_retryable (test_error_classifier.ErrorClassifierTests.test_auth_error_is_not_retryable) ... ok\ntest_invalid_status_types_rejected (test_error_classifier.ErrorClassifierTests.test_invalid_status_types_rejected) ... ok\ntest_known_statuses_have_structured_categories (test_error_classifier.ErrorClassifierTests.test_known_statuses_have_structured_categories) ... ok\ntest_success_is_not_retryable (test_error_classifier.ErrorClassifierTests.test_success_is_not_retryable) ... ok\ntest_cli_script_entrypoint_reports_json_and_process_exit_status (test_healthcheck.HealthcheckTests.test_cli_script_entrypoint_reports_json_and_process_exit_status) ... ok\ntest_missing_required_path_fails (test_healthcheck.HealthcheckTests.test_missing_required_path_fails) ... ok\ntest_writable_workspace_and_required_file (test_healthcheck.HealthcheckTests.test_writable_workspace_and_required_file) ... ok\ntest_invalid_metric_suppresses_threshold_alerts (test_metrics_alert.MetricsAlertTests.test_invalid_metric_suppresses_threshold_alerts) ... ok\ntest_low_metrics_emit_structured_alerts (test_metrics_alert.MetricsAlertTests.test_low_metrics_emit_structured_alerts) ... ok\ntest_threshold_values_are_healthy (test_metrics_alert.MetricsAlertTests.test_threshold_values_are_healthy) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.559s\n\nOK\n",
+  "acceptance_passed": true,
+  "full_regression": {
+    "ran_this_round": false,
+    "reason": "Track already marked S1-READY; targeted acceptance only. 302-test full-suite claim in track PROGRESS is worker-reported, not rerun or counted as coordinator evidence."
+  }
+}

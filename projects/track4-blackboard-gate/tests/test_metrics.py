@@ -1,5 +1,6 @@
 from copy import deepcopy
 from datetime import datetime, timezone
+from html import unescape
 import json
 import unittest
 
@@ -67,6 +68,18 @@ class AttentionMetricsTests(unittest.TestCase):
         self.assertEqual(result["unique_decisions"], 2)
         self.assertEqual(result["no_progress_decisions"], 1)
         self.assertEqual(result["escalation_decisions"], 1)
+
+    def test_unrepresentable_idle_rejects_before_and_after_deduplication(self):
+        invalid = dict(self.stall(), idle_seconds=10 ** 1000)
+        for decisions in ([invalid], [self.stall(), invalid]):
+            with self.subTest(has_prior=len(decisions) > 1):
+                original = deepcopy(decisions)
+                with self.assertRaisesRegex(ValueError, "idle_seconds"):
+                    summarize_attention(decisions)
+                self.assertEqual(decisions, original)
+        valid = dict(self.stall(), idle_seconds=1e300)
+        self.assertEqual(summarize_attention([valid, self.stall()]),
+                         summarize_attention([self.stall()]))
 
 
 class BlackboardReportTests(unittest.TestCase):
@@ -144,3 +157,67 @@ Events: 8  |  Test pass rate: 50.0%  |  Blocked: 360.0s
                          [("二级-开发-01", "handed_off", "handoff"),
                           ("二级-测试-01", "done", "done")])
         self.assertEqual(sum(row["events"] for row in report["tasks"]), len(events))
+
+    def test_session_pipes_do_not_create_markdown_table_columns(self):
+        sessions = [
+            ("一级-审查|测试", "一级-审查&#124;测试"),
+            ("一级-审查\\|测试", "一级-审查&#92;&#124;测试"),
+        ]
+        for session, display in sessions:
+            with self.subTest(session=session):
+                report = summarize_blackboard(
+                    [self.event("progress", 0, session=session)], now=self.NOW)
+                before = deepcopy(report)
+                markdown = render_markdown(report)
+                rows = [line for line in markdown.splitlines()
+                        if line.startswith("| 一级-")]
+                self.assertEqual(rows, [
+                    f"| {display} | 1 | n/a | 0.0s |",
+                    f"| {display} | T-0001 | doing | progress | 1 |"])
+                self.assertEqual([len(row.split("|")) for row in rows], [6, 7])
+                self.assertEqual(report, before)
+
+    def test_markdown_session_markup_remains_literal_in_both_tables(self):
+        sessions = [
+            ("一级-<script>alert(1)</script>", "一级-&lt;script&gt;alert(1)&lt;/script&gt;"),
+            ("一级-审查&#124;测试", "一级-审查&amp;#124;测试"),
+            ("一级-<b>审查</b>&测试|", "一级-&lt;b&gt;审查&lt;/b&gt;&amp;测试&#124;"),
+        ]
+        for session, display in sessions:
+            with self.subTest(session=session):
+                report = summarize_blackboard(
+                    [self.event("progress", 0, session=session)], now=self.NOW)
+                before = deepcopy(report)
+                markdown = render_markdown(report)
+                rows = [line for line in markdown.splitlines()
+                        if line.startswith("| 一级-")]
+                self.assertEqual(len(rows), 2)
+                for row in rows:
+                    cell = row.split("|")[1].strip()
+                    self.assertEqual(cell, display)
+                    self.assertEqual(unescape(cell), session)
+                self.assertNotIn("<script>", markdown)
+                self.assertNotIn("<b>", markdown)
+                self.assertEqual(report, before)
+
+    def test_markdown_inline_syntax_cannot_reformat_session_names(self):
+        sessions = [
+            ("一级-[report](https://example.test)",
+             "一级-&#91;report&#93;(https://example.test)"),
+            ("一级-`code`", "一级-&#96;code&#96;"),
+            ("一级-**审查**", "一级-&#42;&#42;审查&#42;&#42;"),
+            ("一级-__审查__", "一级-&#95;&#95;审查&#95;&#95;"),
+            ("一级-~~审查~~", "一级-&#126;&#126;审查&#126;&#126;"),
+        ]
+        for session, display in sessions:
+            with self.subTest(session=session):
+                report = summarize_blackboard(
+                    [self.event("progress", 0, session=session)], now=self.NOW)
+                before = deepcopy(report)
+                rows = [line for line in render_markdown(report).splitlines()
+                        if line.startswith("| 一级-")]
+                self.assertEqual(len(rows), 2)
+                for row in rows:
+                    self.assertEqual(row.split("|")[1].strip(), display)
+                    self.assertEqual(unescape(display), session)
+                self.assertEqual(report, before)

@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import unittest
 
 from watchdog import find_stalled
@@ -34,6 +34,31 @@ class WatchdogTests(unittest.TestCase):
         self.assertEqual(find_stalled(exact, now=self.NOW, timeout_seconds=300), [])
         refreshed = exact + [self.event("progress", 7)]
         self.assertEqual(find_stalled(refreshed, now=self.NOW, timeout_seconds=180), [])
+
+    def test_fractional_microsecond_threshold_is_not_rounded_up(self):
+        start = self.NOW
+        event = dict(self.event("claim", 0), ts=start.isoformat())
+        for idle_us, threshold, expected in (
+                (1, 0.0000016, False), (2, 0.0000016, True),
+                (2, 0.000002, False), (3, 0.000002, True)):
+            with self.subTest(idle_us=idle_us, threshold=threshold):
+                result = find_stalled(
+                    [event], now=start + timedelta(microseconds=idle_us),
+                    timeout_seconds=threshold)
+                self.assertEqual(bool(result), expected)
+                if expected:
+                    self.assertGreater(result[0]["idle_seconds"], threshold)
+
+    def test_long_idle_keeps_microsecond_precision_at_threshold(self):
+        start = datetime(2000, 1, 1, tzinfo=timezone.utc)
+        event = dict(self.event("claim", 0), ts=start.isoformat())
+        seconds = 2 ** 34
+        for threshold in (seconds, float(seconds)):
+            for offset, expected in ((-1, False), (0, False), (1, True)):
+                with self.subTest(threshold=threshold, offset=offset):
+                    now = start + timedelta(seconds=seconds, microseconds=offset)
+                    result = find_stalled([event], now=now, timeout_seconds=threshold)
+                    self.assertEqual(bool(result), expected)
 
     def test_terminal_state_persists_until_new_progress(self):
         events = [self.event("claim", 0), self.event("blocked", 3),
